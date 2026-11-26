@@ -691,3 +691,46 @@ select option:checked{background-color:var(--accent);color:var(--accent-ink,#fff
 .catbar .tab{flex:none;padding:8px 14px;font-size:13px}
 .catrow .count{font-size:18px}
 }
+
+/* ===== melhorias: fundo da capa + tela de entrada ===== */
+#feat .hero-bg{inset:-12px;filter:blur(3px) saturate(1.35) contrast(1.08) brightness(.9);opacity:.85;animation:zkb 22s ease-in-out infinite alternate}
+#feat .hero-bg img{object-position:center 22%}
+@keyframes zkb{from{transform:scale(1.06) translate3d(0,0,0)}to{transform:scale(1.16) translate3d(-2%,-1.5%,0)}}
+:root:not([data-theme="light"]) #feat .hero::after{background:radial-gradient(120% 90% at 78% 40%,transparent 0,rgba(6,11,31,.35) 55%,rgba(6,11,31,.85) 100%),linear-gradient(90deg,rgba(6,11,31,.92) 6%,rgba(6,11,31,.55) 42%,rgba(6,11,31,.05) 75%),linear-gradient(0deg,var(--bg) 0,rgba(6,11,31,.5) 20%,transparent 50%)}
+#feat .hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:3px 3px;mix-blend-mode:overlay}
+
+.welcome .w-art{animation:zart 1.8s cubic-bezier(.2,.7,.2,1) both,zdrift 30s ease-in-out 1.8s infinite alternate;filter:saturate(1.15) contrast(1.05)}
+@keyframes zart{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
+@keyframes zdrift{from{transform:scale(1)}to{transform:scale(1.06) translateX(-1.5%)}}
+.welcome::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(40% 55% at 22% 52%,rgba(47,107,255,.22),transparent 70%)}
+.welcome .w-core>*{opacity:0;animation:zup .9s cubic-bezier(.2,.7,.2,1) forwards}
+.welcome .w-core>:nth-child(1){animation-delay:.35s}
+.welcome .w-core>:nth-child(2){animation-delay:.5s}
+.welcome .w-core>:nth-child(3){animation-delay:.7s}
+.welcome .w-core>:nth-child(4){animation-delay:.85s}
+.welcome .w-core>:nth-child(5){animation-delay:1s}
+@keyframes zup{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.welcome .w-hi{display:inline-flex;align-items:center;gap:12px;color:#9CC0FF}
+.welcome .w-hi::before{content:"";width:34px;height:2px;background:linear-gradient(90deg,transparent,#3B82F6);box-shadow:0 0 10px #3B82F6}
+.welcome .w-title{filter:drop-shadow(0 8px 30px rgba(0,0,0,.55)) drop-shadow(0 0 40px rgba(47,107,255,.25))}
+.welcome .w-title .z{animation:zglow 3.2s ease-in-out 1.4s infinite}
+@keyframes zglow{0%,100%{filter:drop-shadow(0 0 6px rgba(59,130,246,.5))}50%{filter:drop-shadow(0 0 22px rgba(96,165,250,.95))}}
+.welcome .w-go{position:relative;overflow:hidden}
+.welcome .w-go::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:zshine 3.5s ease-in-out 2s infinite}
+@keyframes zshine{0%,60%{left:-60%}100%{left:130%}}
+.welcome .w-btn{transition:transform .25s,border-color .25s,box-shadow .25s}
+.welcome .w-go:hover{box-shadow:0 0 0 1px rgba(120,170,255,.6),0 0 46px rgba(59,130,246,.85)}
+@media (prefers-reduced-motion:reduce){#feat .hero-bg,.welcome .w-art,.welcome .w-core>*,.welcome .w-title .z,.welcome .w-go::after{animation:none!important;opacity:1}}
+/* capa nítida à direita em vez de esticada e borrada */
+#feat .hero-bg{inset:0;filter:saturate(1.2) contrast(1.05);opacity:1}
+#feat .hero-bg img,#feat .hero-bg svg{left:auto;right:0;width:min(62%,760px);object-position:center 25%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(0deg,transparent 0,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(0deg,transparent 0,#000 30%);mask-composite:intersect}
+:root:not([data-theme="light"]) #feat .hero::after{background:linear-gradient(90deg,rgba(6,11,31,.95) 30%,rgba(6,11,31,.35) 60%,rgba(6,11,31,.1)),linear-gradient(0deg,var(--bg) 0,transparent 35%)}
+#feat .hero{background:radial-gradient(70% 90% at 80% 30%,rgba(47,107,255,.18),transparent 70%),var(--surface)}
+/* banner HD: imagem larga ocupa o fundo inteiro, nítida */
+#feat .hero.hd .hero-bg img{left:0;right:0;width:100%;object-position:center 30%;-webkit-mask-image:none;mask-image:none;animation:zfadein .8s ease}
+:root:not([data-theme="light"]) #feat .hero.hd::after{background:linear-gradient(90deg,rgba(6,11,31,.94) 18%,rgba(6,11,31,.55) 48%,rgba(6,11,31,.12) 80%),linear-gradient(0deg,var(--bg) 0,rgba(6,11,31,.35) 30%,transparent 60%)}
+@keyframes zfadein{from{opacity:0}to{opacity:1}}
+/* aproveitar a largura das telas grandes de PC */
+@media (min-width:1300px){
+.wrap,.topdock .topbar,#feat .hero-in,#feat .hero-bot{max-width:min(1640px,calc(100vw - 64px))}
+}

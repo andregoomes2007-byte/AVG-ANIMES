@@ -130,13 +130,14 @@ function achar(titulo){
 function lerStatus(v){v=String(v||"").trim().toLowerCase();
   if(v==="completed"||v==="2")return"C";if(v==="watching"||v==="currently watching"||v==="1")return"W";
   if(v==="plan to watch"||v==="6")return"P";return"X"}
+function temporadaDe(t){var m=/\b(\d+)(?:st|nd|rd|th)\s+season\b/i.exec(t)||/\bseason\s*(\d+)\b/i.exec(t);return m?+m[1]:1}
 function texto(no,tag){var e=no.getElementsByTagName(tag)[0];return e?e.textContent:""}
 function lerXml(txt){
   var doc=new DOMParser().parseFromString(txt,"text/xml");
   if(doc.getElementsByTagName("parsererror").length)throw new Error("xml");
   var nos=doc.getElementsByTagName("anime"),lista=[];
   for(var n=0;n<nos.length;n++){var no=nos[n],t=texto(no,"series_title");if(!t)continue;
-    lista.push({t:t,st:lerStatus(texto(no,"my_status")),nota:+texto(no,"my_score")||0,ep:+texto(no,"my_watched_episodes")||0})}
+    lista.push({t:t,temp:temporadaDe(t),st:lerStatus(texto(no,"my_status")),nota:+texto(no,"my_score")||0,ep:+texto(no,"my_watched_episodes")||0})}
   return lista;
 }
 function lerArquivo(f){
@@ -153,8 +154,8 @@ function casar(lista){
   lista.forEach(function(x){
     if(x.st==="X"){ign++;return}
     var i=achar(x.t);if(i===null){if(fora.indexOf(x.t)<0)fora.push(x.t);return}
-    var r=por[i]||(por[i]={C:false,W:false,P:false,nota:0,ep:0});
-    r[x.st]=true;r.nota=Math.max(r.nota,x.nota);r.ep=Math.max(r.ep,x.ep);
+    var r=por[i]||(por[i]={C:false,W:false,P:false,nota:0,ep:0,temp:1});
+    r[x.st]=true;r.nota=Math.max(r.nota,x.nota);if(x.st==="W"&&(x.temp>r.temp||(x.temp===r.temp&&x.ep>r.ep))){r.temp=x.temp;r.ep=x.ep}
   });
   return{por:por,fora:fora,ign:ign,total:lista.length};
 }
@@ -168,7 +169,7 @@ function resumo(m){
 function aplicar(m){
   Object.keys(m.por).forEach(function(k){var r=m.por[k],i=+k;
     if(r.C){if(!seen.has(i))seen.add(i);watching.delete(i);dropLater(i)}
-    else if(r.W){if(!seen.has(i)){watching.add(i);dropLater(i);if(r.ep>0){var t=epTotal(i);prog[i]=[t?Math.min(r.ep,t):r.ep,Math.floor(Date.now()/1000)]}}}
+    else if(r.W){if(!seen.has(i)){watching.add(i);dropLater(i);if(r.ep>0||r.temp>1)setProg(i,r.ep,r.temp)}}
     else if(r.P){if(!seen.has(i)&&!watching.has(i))later.add(i)}
     if(r.nota>0&&!rate[i])rate[i]=Math.max(1,Math.min(5,Math.round(r.nota/2)));
   });
@@ -185,7 +186,7 @@ function erro(t){$("ires").innerHTML='<p class="ierr"></p>';$("ires").firstChild
 function mostrar(m){
   var r=resumo(m);pend=m;
   var h='<p class="ires-t"><b>'+r.achados+'</b> dos '+m.total+' itens da sua lista foram encontrados no catálogo.</p>';
-  h+='<ul class="ires-l"><li><b>'+r.c+'</b> vão para <b>Assistidos</b></li><li><b>'+r.w+'</b> para <b>Assistindo</b> (com o episódio em que você parou)</li><li><b>'+r.p+'</b> para <b>Assistir mais tarde</b></li><li><b>'+r.n+'</b> notas (a nota de 10 vira estrelas de 1 a 5)</li></ul>';
+  h+='<ul class="ires-l"><li><b>'+r.c+'</b> vão para <b>Assistidos</b></li><li><b>'+r.w+'</b> para <b>Assistindo</b> (com a temporada e o episódio em que você parou)</li><li><b>'+r.p+'</b> para <b>Assistir mais tarde</b></li><li><b>'+r.n+'</b> notas (a nota de 10 vira estrelas de 1 a 5)</li></ul>';
   h+='<p class="note">Nada do que você já marcou aqui é apagado. Temporadas diferentes viram um anime só.</p>';
   if(m.fora.length){h+='<details class="ires-f"><summary>'+m.fora.length+' não encontrados (nomes diferentes ou fora do catálogo)</summary><ul></ul></details>'}
   h+='<div class="ires-b"><button type="button" class="fav on" id="iok"'+(r.achados?"":" disabled")+'>Importar agora</button><button type="button" class="fav" id="icancel">Cancelar</button></div>';

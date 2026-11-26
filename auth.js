@@ -110,7 +110,7 @@ function viewAccount(tab){
       sb.auth.updateUser({data:{display_name:n||null,bio:b||null,fav_anime:f||null,name_color:csel||null}}).then(function(x){if(x.error)return msg("Não foi possível salvar.");user=x.data.user;paintBtn();msg("Perfil salvo!",1)})};
     $("aout").onclick=function(){sb.auth.signOut()};
     $("adata").onclick=function(){var t=function(a){return a.map(function(i){return A[i]&&A[i].t}).filter(Boolean)},
-      d={email:user.email,perfil:md(),favoritos:t([...favs]),assistidos:t([...seen]),assistindo:t([...watching]),assistir_mais_tarde:t([...later]),episodio_atual:Object.keys(prog).map(function(k){return{anime:A[k]&&A[k].t,episodio:prog[k][0]}}),notas:Object.keys(rate).map(function(k){return{anime:A[k]&&A[k].t,nota:rate[k]}})},
+      d={email:user.email,perfil:md(),favoritos:t([...favs]),assistidos:t([...seen]),assistindo:t([...watching]),assistir_mais_tarde:t([...later]),onde_parei:Object.keys(prog).map(function(k){return{anime:A[k]&&A[k].t,temporada:prog[k][2]||1,episodio:prog[k][0]}}),notas:Object.keys(rate).map(function(k){return{anime:A[k]&&A[k].t,nota:rate[k]}})},
       b=new Blob([JSON.stringify(d,null,2)],{type:"application/json"}),u=URL.createObjectURL(b),l=document.createElement("a");
       l.href=u;l.download="meus-dados-animes-z.json";document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000)};
     $("adel").onclick=function(){
