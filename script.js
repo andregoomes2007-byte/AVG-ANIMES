@@ -13,8 +13,15 @@ const saveWatch=()=>{try{localStorage.setItem("watching",JSON.stringify([...watc
 let prog={};try{prog=JSON.parse(localStorage.getItem("prog")||"{}")}catch(e){}
 const saveProg=()=>{try{localStorage.setItem("prog",JSON.stringify(prog))}catch(e){}};
 const epAtual=i=>(prog[i]&&prog[i][0])||0;
-const epTotal=i=>{const n=A[i].ep;return A[i].f!=="Filme"&&typeof n==="number"?n:0};
-function setEp(i,n){const t=epTotal(i);n=Math.max(0,Math.min(t||9999,n));if(n)prog[i]=[n,Math.floor(Date.now()/1000)];else delete prog[i];saveProg()}
+const tempAtual=i=>Math.min((prog[i]&&prog[i][2])||1,tempMax(i));
+// temporadas que o catálogo conhece (-1 = não sabemos); só mostramos "de N episódios" quando há uma única temporada conhecida
+const tempInfo=i=>{const c=CUR[A[i].t];return c&&typeof c[0]==="number"?c[0]:-1};
+const mostraTemp=i=>A[i].f!=="Filme"&&tempInfo(i)!==1&&tempInfo(i)!==0;
+const tempMax=i=>tempInfo(i)>1?tempInfo(i):10;
+const epTotal=i=>{const n=A[i].ep;return A[i].f!=="Filme"&&tempInfo(i)===1&&typeof n==="number"?n:0};
+function setProg(i,ep,temp){const t=epTotal(i);ep=Math.max(0,Math.min(t||9999,ep));temp=Math.max(1,Math.min(tempMax(i),temp||1));if(ep>0||temp>1)prog[i]=[ep,Math.floor(Date.now()/1000),temp];else delete prog[i];saveProg()}
+const setEp=(i,n)=>setProg(i,n,tempAtual(i));
+const eplTxt=i=>{const e=epAtual(i),t=tempAtual(i);if(!watching.has(i)||(!e&&t<2))return"";return`<span class="epl">${t>1?"T"+t:""}${t>1&&e?" · ":""}${e?"Ep "+e+(epTotal(i)?" de "+epTotal(i):""):""}</span>`}
 let later=new Set();
 try{later=new Set(JSON.parse(localStorage.getItem("later")||"[]"))}catch(e){}
 const saveLater=()=>{try{localStorage.setItem("later",JSON.stringify([...later]))}catch(e){}};
@@ -97,7 +104,7 @@ function art(a){const s=capaSrc(a.t);if(s)return `<img src="${s}" alt="" loading
 let imgFila=null;const imgEspera=[];
 function carregarReserva(cb){if(typeof IMG!=="undefined")return cb();imgEspera.push(cb);if(imgFila)return;imgFila=document.createElement("script");imgFila.src="imagens.js?v=20261118";imgFila.onload=imgFila.onerror=()=>imgEspera.splice(0).forEach(f=>f());document.head.appendChild(imgFila)}
 document.addEventListener("error",e=>{const t=e.target;if(!t||t.tagName!=="IMG"||!t.dataset||t.dataset.k===undefined)return;const k=+t.dataset.k,troca=()=>{if(t.isConnected)t.outerHTML=artSvg(A[k])};TEMIMG.has(k)?carregarReserva(troca):troca()},true);
-const cardH=({a,i})=>`<div class="cardw${seen.has(i)?" seen":""}${watching.has(i)?" watching":""}" data-w="${i}"><button class="card" data-i="${i}"><div class="cover">${art(a)}<small>${a.f}</small>${a.mr?`<em class="mal">★ ${a.mr}</em>`:""}</div><div class="info"><h3>${a.t}</h3>${watching.has(i)&&epAtual(i)?`<span class="epl">Ep ${epAtual(i)}${epTotal(i)?" de "+epTotal(i):""}</span>`:""}<p>${a.g.join(", ")} · ${a.y}${rate[i]?" · ★ "+rate[i]:""}</p></div></button><span class="badge">Assistido</span><span class="wbadge">Assistindo</span><button class="eye" data-seen="${i}" aria-pressed="${seen.has(i)}" aria-label="Marcar ${a.t} como assistido" title="Marcar como assistido">${EYE}</button><button class="lbtn${later.has(i)?" on":""}" data-later="${i}" aria-pressed="${later.has(i)}" aria-label="Assistir ${a.t} mais tarde" title="Assistir mais tarde">${CLK}</button></div>`;
+const cardH=({a,i})=>`<div class="cardw${seen.has(i)?" seen":""}${watching.has(i)?" watching":""}" data-w="${i}"><button class="card" data-i="${i}"><div class="cover">${art(a)}<small>${a.f}</small>${a.mr?`<em class="mal">★ ${a.mr}</em>`:""}</div><div class="info"><h3>${a.t}</h3>${eplTxt(i)}<p>${a.g.join(", ")} · ${a.y}${rate[i]?" · ★ "+rate[i]:""}</p></div></button><span class="badge">Assistido</span><span class="wbadge">Assistindo</span><button class="eye" data-seen="${i}" aria-pressed="${seen.has(i)}" aria-label="Marcar ${a.t} como assistido" title="Marcar como assistido">${EYE}</button><button class="lbtn${later.has(i)?" on":""}" data-later="${i}" aria-pressed="${later.has(i)}" aria-label="Assistir ${a.t} mais tarde" title="Assistir mais tarde">${CLK}</button></div>`;
 function renderTabs(){
 const col={Todos:"#FFD23F",Favoritos:"#FF8FB1",Assistidos:"#34D399",Assistindo:"#FBBF24",[LT]:"#60A5FA"},cnt={Favoritos:favs.size,Assistidos:seen.size,Assistindo:watching.size,[LT]:later.size};
 // se um gênero foi escolhido na janela de gêneros, ele aparece como mais uma aba selecionada
@@ -135,7 +142,9 @@ const ja=new Set([...favs,...seen,...watching,...later]),pts=new Map(),porq=[];
 sem.forEach(({i,w},n)=>{const sim=similares(i,60).filter(x=>!ja.has(x.j));sim.forEach(({j,s})=>pts.set(j,(pts.get(j)||0)+s*w));
 if(n<2)porq.push({i,fav:favs.has(i)||(rate[i]||0)>=4,items:sim.slice(0,14).map(x=>x.j)})});
 return{geral:[...pts].sort((x,y)=>y[1]-x[1]).slice(0,12).map(x=>x[0]),porq}}
-const rowHtml=(t,sub,items)=>`<section class="rowsec" data-k="${t.replace(/"/g,"&quot;")}"><div class="rowhead"><h2 class="sec">${t}${sub?` <small>${sub}</small>`:""}</h2><div class="rowarr"><button data-rowprev aria-label="Voltar em ${t}">‹</button><button data-rownext aria-label="Avançar em ${t}">›</button></div></div><div class="row">${items.map(cardH).join("")}</div></section>`;
+// "Ver todos": cada fileira abre a lista completa já filtrada
+const VER={"Continue assistindo":"cont","Mais bem avaliados":"top","Para maratonar rápido":"curtos","Filmes para uma noite":"filmes","Ação e aventura":"acao","Romance e dia a dia":"romance","Mistério e terror":"misterio"};
+const rowHtml=(t,sub,items)=>`<section class="rowsec" data-k="${t.replace(/"/g,"&quot;")}"><div class="rowhead"><h2 class="sec">${t}${sub?` <small>${sub}</small>`:""}</h2><div class="rowtools">${VER[t]?`<button type="button" class="verall" data-ver="${VER[t]}" aria-label="Ver todos: ${t}">Ver todos</button>`:""}<div class="rowarr"><button data-rowprev aria-label="Voltar em ${t}">‹</button><button data-rownext aria-label="Avançar em ${t}">›</button></div></div></div><div class="row">${items.map(cardH).join("")}</div></section>`;
 // fileiras horizontais (cada anime aparece em uma só); guarda a posição da rolagem ao redesenhar
 function renderRow(){const box=$("rows"),old={};box.querySelectorAll(".rowsec").forEach(x=>{old[x.dataset.k]=x.querySelector(".row").scrollLeft});
 const all=A.map((a,i)=>({a,i})).filter(x=>!x.a.hid),used=new Set(),out=[],it=l=>l.map(i=>({a:A[i],i}));
@@ -148,7 +157,14 @@ ROWS.forEach(([t,sub,f])=>{const r=all.filter(x=>f(x)&&!used.has(x.i)).sort((x,y
 box.innerHTML=out.join("");
 box.querySelectorAll(".rowsec").forEach(x=>{x.querySelector(".row").scrollLeft=old[x.dataset.k]||0})}
 let FEAT=[],hi=0;
-function drawNav(){$("nav").innerHTML=[["home","Home"],["TV","Séries"],["Filme","Filmes"],["gen","Gêneros"]].map(([k,n])=>`<button data-nav="${k}" class="${(k==="home"&&!fmt)||k===fmt?"on":""}">${n}</button>`).join("")}
+const irCatalogo=()=>{const c=$("catalogo");if(c&&c.scrollIntoView)c.scrollIntoView({behavior:"smooth",block:"start"})};
+function verTodos(k){
+const M={top:{sort:"mal"},curtos:{fmt:"TV",len:"curto",minr:7.5,sort:"mal"},filmes:{fmt:"Filme",minr:7.5,sort:"mal"},acao:{g:["Ação"],minr:7.5,sort:"mal"},romance:{g:["Romance"],minr:7.5,sort:"mal"},misterio:{g:["Suspense"],minr:7.5,sort:"mal"}};
+query="";$("q").value="";tab="Todos";minr=0;stt="";len="";yr="";fmt="";gsel=[];sortBy="az";
+if(k==="cont")tab="Assistindo";else{const m=M[k];if(!m)return;fmt=m.fmt||"";len=m.len||"";minr=m.minr||0;gsel=m.g||[];sortBy=m.sort}
+$("fmt").value=fmt;$("len").value=len;$("minr").value=minr?String(minr):"";$("yr").value="";$("stt").value="";$("sort").value=sortBy;
+lim=60;renderTabs();renderGrid(1);drawNav();setTimeout(irCatalogo,60)}
+function drawNav(){$("nav").innerHTML=[["home","Home"],["TV","Séries"],["Filme","Filmes"],["gen","Gêneros"],["lista","Minha lista"]].map(([k,n])=>`<button data-nav="${k}" class="${(k==="home"&&!fmt)||k===fmt?"on":""}">${n}</button>`).join("")}
 function drawHero(){const a=A[FEAT[hi]];if(!a)return;const tx=a.sin||a.syn||"";
 const st=[a.mr?`★ ${a.mr}`:"",epTxt(a),a.mp&&a.mp<=200?`Popularidade #${a.mp}`:""].filter(Boolean);
 const th=[0,1,2,3,4].map(k=>(hi+k)%FEAT.length).filter((k,j,r)=>r.indexOf(k)===j).map(k=>`<button class="hero-th${k===hi?" on":""}" data-hi="${k}" aria-label="${A[FEAT[k]].t}">${art(A[FEAT[k]])}</button>`).join("");
@@ -164,8 +180,8 @@ if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({tit
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,()=>prompt("Copie o link:",url));else prompt("Copie o link:",url)}
 function drawModal(){
 hashAnime(cur);
-const a=A[cur],on=favs.has(cur),tot=epTotal(cur),ne=epAtual(cur);
-const stepper=watching.has(cur)&&a.f!=="Filme"?`<div class="epbox"><span>Episódio atual</span><button type="button" data-epm aria-label="Voltar um episódio"${ne?"":" disabled"}>−</button><b>${ne||"—"}</b><button type="button" data-epp aria-label="Avançar um episódio"${tot&&ne>=tot?" disabled":""}>+</button>${tot?`<small>de ${tot}</small>`:""}${tot&&ne>=tot?`<button type="button" class="lnk" data-epdone>Terminei: marcar como assistido</button>`:""}</div>`:"";
+const a=A[cur],on=favs.has(cur),tot=epTotal(cur),ne=epAtual(cur),te=tempAtual(cur);
+const stepper=watching.has(cur)&&a.f!=="Filme"?`<div class="epbox">${mostraTemp(cur)?`<label class="ep-g"><span>Temporada</span><select data-ts aria-label="Temporada">${Array.from({length:tempMax(cur)},(_,k)=>`<option value="${k+1}"${k+1===te?" selected":""}>${k+1}</option>`).join("")}</select></label>`:""}<div class="ep-g"><span>Episódio</span><button type="button" data-epm aria-label="Voltar um episódio"${ne?"":" disabled"}>−</button><input type="number" class="ep-in" data-epi min="0" max="${tot||999}" inputmode="numeric" placeholder="—" value="${ne||""}" aria-label="Episódio atual"><button type="button" data-epp aria-label="Avançar um episódio"${tot&&ne>=tot?" disabled":""}>+</button>${tot?`<small>de ${tot}</small>`:""}</div>${tot&&ne>=tot?`<button type="button" class="lnk" data-epdone>Terminei: marcar como assistido</button>`:""}</div>`:"";
 const mal=`https://myanimelist.net/search/all?q=${encodeURIComponent(a.t)}`;
 const tags=`<div class="tags">${a.g.map(g=>`<span>${g}</span>`).join("")}</div>`;
 const rows=[["Ano",a.y],["Estúdio",a.s],["Episódios",epTxt(a)],["Temporadas",a.se?`${a.se} ${a.se===1?"temporada":"temporadas"}`:""],["Situação",a.stt||""],["Duração por episódio",a.du||""],["Formato",a.f],["Nota no MyAnimeList",a.mr?"★ "+a.mr:""],["Ranking no MAL",a.mk?"#"+a.mk:""],["Popularidade",a.mp?"#"+a.mp:""]].filter(r=>r[1]);
@@ -179,7 +195,8 @@ $("modal").innerHTML=`<div class="mhead">${art(a)}<button class="close" aria-lab
 }
 function closeModal(){$("ov").classList.remove("open");hashAnime(null)}
 
-$("q").addEventListener("input",e=>{query=e.target.value;lim=60;renderGrid(1)});
+$("q").addEventListener("input",e=>{const antes=query.trim();query=e.target.value;lim=60;renderGrid(1);if(!antes&&query.trim()&&scrollY>40)scrollTo({top:0,behavior:"smooth"})});
+$("brand").onclick=()=>{document.querySelector('[data-nav="home"]').click();scrollTo({top:0,behavior:"smooth"})};
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;tab=b.dataset.t;lim=60;renderTabs();renderGrid(1)});
 $("grid").addEventListener("click",e=>{if(e.target.closest("[data-more]")){lim+=60;renderGrid(1);return}const s=e.target.closest("[data-seen]");if(s)return toggleSeen(+s.dataset.seen);const lb=e.target.closest("[data-later]");if(lb)return toggleLater(+lb.dataset.later);const c=e.target.closest("[data-i]");if(c)openModal(+c.dataset.i)});
 $("ov").addEventListener("click",e=>{
@@ -215,13 +232,23 @@ $("rnd").onclick=()=>{const r=list(),p=r.filter(x=>!seen.has(x.i)),c=p.length?p:
 FEAT=A.filter(a=>a.sin&&!a.hid).map(a=>a.id);hi=Math.floor(Math.random()*FEAT.length);drawHero();drawNav();
 if(typeof matchMedia!=="function"||!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{if(!document.hidden&&!$("hero").matches(":hover")){hi=(hi+1)%FEAT.length;drawHero()}},8000);
 $("hero").addEventListener("click",e=>{const g=e.target.closest("[data-hero]");if(g)return openModal(+g.dataset.hero);const w=e.target.closest("[data-herow]");if(w){const i=+w.dataset.herow;watching.has(i)?watching.delete(i):watching.add(i);if(watching.has(i))dropLater(i);saveWatch();drawHero();renderTabs();renderGrid();return}const t=e.target.closest("[data-hi]");if(t){hi=+t.dataset.hi;drawHero();return}if(e.target.closest("[data-heronext]")){hi=(hi+1)%FEAT.length;drawHero()}else if(e.target.closest("[data-heroprev]")){hi=(hi-1+FEAT.length)%FEAT.length;drawHero()}});
-$("nav").addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(!b)return;const v=b.dataset.nav;if(v==="gen"){if($("tabs").scrollIntoView)$("tabs").scrollIntoView({behavior:"smooth",block:"center"});return}if(v==="home"){query="";$("q").value="";minr=0;stt="";len="";gsel=[];yr="";sortBy="az";["minr","stt","len","yr"].forEach(k=>{$(k).value=""});$("sort").value="az"}fmt=v==="home"?"":v;$("fmt").value=fmt;tab="Todos";lim=60;renderTabs();renderGrid(1);drawNav()});
-$("rows").addEventListener("click",e=>{const ar=e.target.closest("[data-rowprev],[data-rownext]");if(ar){const r=ar.closest(".rowsec").querySelector(".row");r.scrollBy({left:(ar.hasAttribute("data-rownext")?1:-1)*r.clientWidth*.85,behavior:"smooth"});return}const s=e.target.closest("[data-seen]");if(s)return toggleSeen(+s.dataset.seen);const lb=e.target.closest("[data-later]");if(lb)return toggleLater(+lb.dataset.later);const c=e.target.closest("[data-i]");if(c)openModal(+c.dataset.i)});
+$("nav").addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(!b)return;const v=b.dataset.nav;if(v==="gen"){if($("tabs").scrollIntoView)$("tabs").scrollIntoView({behavior:"smooth",block:"center"});return}if(v==="lista"){query="";$("q").value="";tab="Favoritos";lim=60;renderTabs();renderGrid(1);setTimeout(irCatalogo,60);return}if(v==="home"){query="";$("q").value="";minr=0;stt="";len="";gsel=[];yr="";sortBy="az";["minr","stt","len","yr"].forEach(k=>{$(k).value=""});$("sort").value="az"}fmt=v==="home"?"":v;$("fmt").value=fmt;tab="Todos";lim=60;renderTabs();renderGrid(1);drawNav()});
+$("rows").addEventListener("click",e=>{const vv=e.target.closest("[data-ver]");if(vv){verTodos(vv.dataset.ver);return}
+const ar=e.target.closest("[data-rowprev],[data-rownext]");if(ar){const r=ar.closest(".rowsec").querySelector(".row");r.scrollBy({left:(ar.hasAttribute("data-rownext")?1:-1)*r.clientWidth*.85,behavior:"smooth"});return}const s=e.target.closest("[data-seen]");if(s)return toggleSeen(+s.dataset.seen);const lb=e.target.closest("[data-later]");if(lb)return toggleLater(+lb.dataset.later);const c=e.target.closest("[data-i]");if(c)openModal(+c.dataset.i)});
 $("home").onclick=()=>{document.documentElement.classList.add("intro");const w=$("welcome");w.classList.add("out");w.style.display="grid";void w.offsetWidth;w.classList.remove("out");$("enter").focus();if(typeof scrollTo==="function")scrollTo(0,0)};
 if(document.querySelectorAll)document.querySelectorAll(".w-go").forEach(b=>b.onclick=$("enter").onclick);
 // "Minha lista" na entrada: abre o catálogo já na aba Favoritos
-if($("wlist"))$("wlist").onclick=()=>{$("enter").onclick();tab="Favoritos";lim=60;renderTabs();renderGrid(1)};
+if($("wlist"))$("wlist").onclick=()=>{$("enter").onclick();tab="Favoritos";lim=60;renderTabs();renderGrid(1);setTimeout(irCatalogo,500)};
 if(typeof window!=="undefined"&&!(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion:reduce)").matches))$("welcome").addEventListener("pointermove",e=>{$("scene").style.transform=`scale(1.06) translate(${(e.clientX/innerWidth-.5)*-16}px,${(e.clientY/innerHeight-.5)*-9}px)`});
+// temporada (lista) e episódio (campo): mudam o ponto em que você parou
+$("ov").addEventListener("change",e=>{
+if(e.target.matches("[data-ts]")){setProg(cur,0,+e.target.value);drawModal();renderGrid()}
+else if(e.target.matches("[data-epi]")){setEp(cur,parseInt(e.target.value,10)||0);drawModal();renderGrid()}});
+// entrada suave dos cards quando aparecem na tela (desligada para quem prefere menos movimento)
+const revela=(()=>{if(!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return()=>{};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"});
+return()=>{document.querySelectorAll(".cardw:not(.rv)").forEach((c,i)=>{c.style.setProperty("--d",(i%6)*45+"ms");c.classList.add("rv");io.observe(c)})}})();
+(function(){const g=renderGrid,r=renderRow;renderGrid=function(){const x=g.apply(this,arguments);revela();return x};renderRow=function(){const x=r.apply(this,arguments);revela();return x}})();
 renderTabs();renderGrid();updateProg();$("enter").focus();
 // link direto para um anime: ...#a=123 abre a janela dele; pular a entrada
 function linkAnime(){const m=/^#a=(\d+)$/.exec(location.hash);return m&&A[+m[1]]&&!A[+m[1]].hid?+m[1]:null}
