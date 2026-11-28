@@ -220,7 +220,6 @@ if(e.target.closest("[data-fav]")){favs.has(cur)?favs.delete(cur):favs.add(cur);
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 if($("ns"))$("ns").textContent=NV;
-$("enter").onclick=()=>{document.documentElement.classList.remove("intro");$("welcome").classList.add("out");wt=setTimeout(()=>{$("welcome").style.display="none"},550)};
 $("sort").onchange=e=>{sortBy=e.target.value;lim=60;renderGrid(1)};
 $("fmt").onchange=e=>{fmt=e.target.value;lim=60;renderGrid(1);drawNav()};
 $("yr").onchange=e=>{yr=e.target.value;lim=60;renderGrid(1)};
@@ -231,7 +230,7 @@ $("clr").onclick=()=>{minr=0;stt="";len="";gsel=[];fmt="";yr="";["minr","stt","l
 const setTheme=t=>{document.documentElement.dataset.theme=t;$("th").checked=t==="light";try{localStorage.setItem("theme",t)}catch(e){}};
 $("th").onchange=()=>setTheme($("th").checked?"light":"dark");
 let th0="dark";try{th0=localStorage.getItem("theme")||"dark"}catch(e){}setTheme(th0);
-let wt;
+
 if(typeof window!=="undefined"){window.addEventListener("scroll",()=>$("up").classList.toggle("show",window.scrollY>700),{passive:true});$("up").onclick=()=>window.scrollTo({top:0,behavior:"smooth"})}
 $("rnd").onclick=()=>{const r=list(),p=r.filter(x=>!seen.has(x.i)),c=p.length?p:r;if(c.length)openModal(c[Math.floor(Math.random()*c.length)].i)};
 FEAT=A.filter(a=>a.sin&&!a.hid).map(a=>a.id);hi=Math.floor(Math.random()*FEAT.length);drawHero();drawNav();
@@ -240,11 +239,6 @@ $("hero").addEventListener("click",e=>{const g=e.target.closest("[data-hero]");i
 $("nav").addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(!b)return;const v=b.dataset.nav;if(v==="gen"){if($("tabs").scrollIntoView)$("tabs").scrollIntoView({behavior:"smooth",block:"center"});return}if(v==="lista"){query="";$("q").value="";tab="Favoritos";lim=60;renderTabs();renderGrid(1);setTimeout(irCatalogo,60);return}if(v==="home"){query="";$("q").value="";minr=0;stt="";len="";gsel=[];yr="";sortBy="az";["minr","stt","len","yr"].forEach(k=>{$(k).value=""});$("sort").value="az"}fmt=v==="home"?"":v;$("fmt").value=fmt;tab="Todos";lim=60;renderTabs();renderGrid(1);drawNav()});
 $("rows").addEventListener("click",e=>{const vv=e.target.closest("[data-ver]");if(vv){verTodos(vv.dataset.ver);return}
 const ar=e.target.closest("[data-rowprev],[data-rownext]");if(ar){const r=ar.closest(".rowsec").querySelector(".row");r.scrollBy({left:(ar.hasAttribute("data-rownext")?1:-1)*r.clientWidth*.85,behavior:"smooth"});return}const s=e.target.closest("[data-seen]");if(s)return toggleSeen(+s.dataset.seen);const lb=e.target.closest("[data-later]");if(lb)return toggleLater(+lb.dataset.later);const c=e.target.closest("[data-i]");if(c)openModal(+c.dataset.i)});
-$("home").onclick=()=>{document.documentElement.classList.add("intro");const w=$("welcome");w.classList.add("out");w.style.display="grid";void w.offsetWidth;w.classList.remove("out");$("enter").focus();if(typeof scrollTo==="function")scrollTo(0,0)};
-if(document.querySelectorAll)document.querySelectorAll(".w-go").forEach(b=>b.onclick=$("enter").onclick);
-// "Minha lista" na entrada: abre o catálogo já na aba Favoritos
-if($("wlist"))$("wlist").onclick=()=>{$("enter").onclick();tab="Favoritos";lim=60;renderTabs();renderGrid(1);setTimeout(irCatalogo,500)};
-if(typeof window!=="undefined"&&!(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion:reduce)").matches))$("welcome").addEventListener("pointermove",e=>{$("scene").style.transform=`scale(1.06) translate(${(e.clientX/innerWidth-.5)*-16}px,${(e.clientY/innerHeight-.5)*-9}px)`});
 // temporada (lista) e episódio (campo): mudam o ponto em que você parou
 $("ov").addEventListener("change",e=>{
 if(e.target.matches("[data-ts]")){setProg(cur,0,+e.target.value);drawModal();renderGrid()}
@@ -254,10 +248,10 @@ const revela=(()=>{if(!("IntersectionObserver"in window)||matchMedia("(prefers-r
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"});
 return()=>{document.querySelectorAll(".cardw:not(.rv)").forEach((c,i)=>{c.style.setProperty("--d",(i%6)*45+"ms");c.classList.add("rv");io.observe(c)})}})();
 (function(){const g=renderGrid,r=renderRow;renderGrid=function(){const x=g.apply(this,arguments);revela();return x};renderRow=function(){const x=r.apply(this,arguments);revela();return x}})();
-renderTabs();renderGrid();updateProg();$("enter").focus();
-// link direto para um anime: ...#a=123 abre a janela dele; pular a entrada
+renderTabs();renderGrid();updateProg();
+// link direto para um anime: ...#a=123 abre a janela dele
 function linkAnime(){const m=/^#a=(\d+)$/.exec(location.hash);return m&&A[+m[1]]&&!A[+m[1]].hid?+m[1]:null}
-(function(){const i=linkAnime();if(i===null)return;$("enter").onclick();openModal(i)})();
+(function(){const i=linkAnime();if(i!==null)openModal(i)})();
 window.addEventListener("hashchange",()=>{const i=linkAnime();if(i!==null){if(cur!==i||!$("ov").classList.contains("open")){cur=i;mtab="sinopse";drawModal();$("ov").classList.add("open")}}else if(!location.hash)$("ov").classList.remove("open")});
 
 // botão "Filtros": abre e fecha o painel de filtros

@@ -36,6 +36,4 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-nav=gen]");if(!b)return;e.stopPropagation();openPicker(false)},true);
 // filtro de vários gêneros
 $("gmulti").onclick=function(){openPicker(true)};
-// botão "Gêneros" da tela de boas-vindas: entra no catálogo e abre a lista
-document.querySelectorAll(".w-go").forEach(function(b){if(b.textContent.trim()==="Gêneros")b.addEventListener("click",function(){setTimeout(function(){openPicker(false)},450)})});
 })();
