@@ -12,6 +12,11 @@ const saveWatch=()=>{try{localStorage.setItem("watching",JSON.stringify([...watc
 // episódio em que você parou: prog[posição]=[episódio, momento]
 let prog={};try{prog=JSON.parse(localStorage.getItem("prog")||"{}")}catch(e){}
 const saveProg=()=>{try{localStorage.setItem("prog",JSON.stringify(prog))}catch(e){}};
+// um anime não fica "assistido" e "assistindo" ao mesmo tempo
+function comecarAssistir(i){if(seen.has(i)){seen.delete(i);saveSeen()}watching.add(i);dropLater(i);saveWatch()}
+function terminouDeAssistir(i){if(watching.delete(i))saveWatch();if(prog[i]){delete prog[i];saveProg()}}
+// limpeza de dados antigos: quem já está em assistidos não fica em assistindo nem guarda o episódio
+(function(){let w=false,p=false;[...watching].forEach(i=>{if(seen.has(i)){watching.delete(i);w=true}});if(w)saveWatch();Object.keys(prog).forEach(k=>{if(seen.has(+k)){delete prog[k];p=true}});if(p)saveProg()})();
 const epAtual=i=>(prog[i]&&prog[i][0])||0;
 const tempAtual=i=>Math.min((prog[i]&&prog[i][2])||1,tempMax(i));
 // temporadas que o catálogo conhece (-1 = não sabemos); só mostramos "de N episódios" quando há uma única temporada conhecida
@@ -125,7 +130,7 @@ function syncLater(i){document.querySelectorAll(`[data-later="${i}"]`).forEach(b
 function toggleLater(i){later.has(i)?later.delete(i):later.add(i);saveLater();syncLater(i);renderTabs();if(tab===LT)renderGrid()}
 // quem já foi assistido ou está sendo assistido sai da lista de "mais tarde"
 function dropLater(i){if(later.delete(i)){saveLater();syncLater(i)}}
-function toggleSeen(i){seen.has(i)?seen.delete(i):seen.add(i);if(seen.has(i))dropLater(i);saveSeen();document.querySelectorAll(`[data-w="${i}"]`).forEach(w=>{w.classList.toggle("seen",seen.has(i));const ey=w.querySelector(".eye");ey.setAttribute("aria-pressed",seen.has(i));ey.classList.remove("pop");void ey.offsetWidth;ey.classList.add("pop")});renderTabs();updateProg();if(tab==="Assistidos"||tab===LT)renderGrid()}
+function toggleSeen(i){const eraAssistindo=watching.has(i);seen.has(i)?seen.delete(i):seen.add(i);if(seen.has(i)){dropLater(i);terminouDeAssistir(i)}saveSeen();document.querySelectorAll(`[data-w="${i}"]`).forEach(w=>{w.classList.toggle("seen",seen.has(i));const ey=w.querySelector(".eye");ey.setAttribute("aria-pressed",seen.has(i));ey.classList.remove("pop");void ey.offsetWidth;ey.classList.add("pop")});renderTabs();updateProg();if(eraAssistindo||tab==="Assistidos"||tab===LT||tab==="Assistindo")renderGrid()}
 const ROWS=[
 ["Mais bem avaliados","entre os mais populares",x=>x.a.mr&&x.a.mp&&x.a.mp<4000],
 ["Para maratonar rápido","séries com até 13 episódios",x=>x.a.f!=="Filme"&&x.a.ep>=1&&x.a.ep<=13&&x.a.mr>=7.7],
@@ -181,7 +186,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeT
 function drawModal(){
 hashAnime(cur);
 const a=A[cur],on=favs.has(cur),tot=epTotal(cur),ne=epAtual(cur),te=tempAtual(cur);
-const stepper=watching.has(cur)&&a.f!=="Filme"?`<div class="epbox">${mostraTemp(cur)?`<label class="ep-g"><span>Temporada</span><select data-ts aria-label="Temporada">${Array.from({length:tempMax(cur)},(_,k)=>`<option value="${k+1}"${k+1===te?" selected":""}>${k+1}</option>`).join("")}</select></label>`:""}<div class="ep-g"><span>Episódio</span><button type="button" data-epm aria-label="Voltar um episódio"${ne?"":" disabled"}>−</button><input type="number" class="ep-in" data-epi min="0" max="${tot||999}" inputmode="numeric" placeholder="—" value="${ne||""}" aria-label="Episódio atual"><button type="button" data-epp aria-label="Avançar um episódio"${tot&&ne>=tot?" disabled":""}>+</button>${tot?`<small>de ${tot}</small>`:""}</div>${tot&&ne>=tot?`<button type="button" class="lnk" data-epdone>Terminei: marcar como assistido</button>`:""}</div>`:"";
+const stepper=watching.has(cur)&&!seen.has(cur)&&a.f!=="Filme"?`<div class="epbox">${mostraTemp(cur)?`<label class="ep-g"><span>Temporada</span><select data-ts aria-label="Temporada">${Array.from({length:tempMax(cur)},(_,k)=>`<option value="${k+1}"${k+1===te?" selected":""}>${k+1}</option>`).join("")}</select></label>`:""}<div class="ep-g"><span>Episódio</span><button type="button" data-epm aria-label="Voltar um episódio"${ne?"":" disabled"}>−</button><input type="number" class="ep-in" data-epi min="0" max="${tot||999}" inputmode="numeric" placeholder="—" value="${ne||""}" aria-label="Episódio atual"><button type="button" data-epp aria-label="Avançar um episódio"${tot&&ne>=tot?" disabled":""}>+</button>${tot?`<small>de ${tot}</small>`:""}</div>${tot&&ne>=tot?`<button type="button" class="lnk" data-epdone>Terminei: marcar como assistido</button>`:""}</div>`:"";
 const mal=`https://myanimelist.net/search/all?q=${encodeURIComponent(a.t)}`;
 const tags=`<div class="tags">${a.g.map(g=>`<span>${g}</span>`).join("")}</div>`;
 const rows=[["Ano",a.y],["Estúdio",a.s],["Episódios",epTxt(a)],["Temporadas",a.se?`${a.se} ${a.se===1?"temporada":"temporadas"}`:""],["Situação",a.stt||""],["Duração por episódio",a.du||""],["Formato",a.f],["Nota no MyAnimeList",a.mr?"★ "+a.mr:""],["Ranking no MAL",a.mk?"#"+a.mk:""],["Popularidade",a.mp?"#"+a.mp:""]].filter(r=>r[1]);
@@ -209,7 +214,7 @@ if(e.target.closest("[data-epm]")){setEp(cur,epAtual(cur)-1);drawModal();renderG
 if(e.target.closest("[data-epdone]")){watching.delete(cur);saveWatch();if(!seen.has(cur))toggleSeen(cur);drawModal();renderTabs();renderGrid();return}
 const sh=e.target.closest("[data-share]");if(sh){compartilhar(cur,sh);return}
 if(e.target.closest("[data-latermodal]")){toggleLater(cur);drawModal();return}
-if(e.target.closest("[data-watching]")){watching.has(cur)?watching.delete(cur):watching.add(cur);if(watching.has(cur))dropLater(cur);saveWatch();drawModal();renderTabs();renderGrid();return}
+if(e.target.closest("[data-watching]")){if(watching.has(cur)){watching.delete(cur);saveWatch()}else comecarAssistir(cur);drawModal();renderTabs();renderGrid();updateProg();return}
 if(e.target.closest("[data-seenm]")){toggleSeen(cur);drawModal();return}
 if(e.target.closest("[data-fav]")){favs.has(cur)?favs.delete(cur):favs.add(cur);saveFavs();drawModal();renderTabs();renderGrid()}
 });
@@ -231,7 +236,7 @@ if(typeof window!=="undefined"){window.addEventListener("scroll",()=>$("up").cla
 $("rnd").onclick=()=>{const r=list(),p=r.filter(x=>!seen.has(x.i)),c=p.length?p:r;if(c.length)openModal(c[Math.floor(Math.random()*c.length)].i)};
 FEAT=A.filter(a=>a.sin&&!a.hid).map(a=>a.id);hi=Math.floor(Math.random()*FEAT.length);drawHero();drawNav();
 if(typeof matchMedia!=="function"||!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{if(!document.hidden&&!$("hero").matches(":hover")){hi=(hi+1)%FEAT.length;drawHero()}},8000);
-$("hero").addEventListener("click",e=>{const g=e.target.closest("[data-hero]");if(g)return openModal(+g.dataset.hero);const w=e.target.closest("[data-herow]");if(w){const i=+w.dataset.herow;watching.has(i)?watching.delete(i):watching.add(i);if(watching.has(i))dropLater(i);saveWatch();drawHero();renderTabs();renderGrid();return}const t=e.target.closest("[data-hi]");if(t){hi=+t.dataset.hi;drawHero();return}if(e.target.closest("[data-heronext]")){hi=(hi+1)%FEAT.length;drawHero()}else if(e.target.closest("[data-heroprev]")){hi=(hi-1+FEAT.length)%FEAT.length;drawHero()}});
+$("hero").addEventListener("click",e=>{const g=e.target.closest("[data-hero]");if(g)return openModal(+g.dataset.hero);const w=e.target.closest("[data-herow]");if(w){const i=+w.dataset.herow;if(watching.has(i)){watching.delete(i);saveWatch()}else comecarAssistir(i);drawHero();renderTabs();updateProg();renderGrid();renderTabs();renderGrid();return}const t=e.target.closest("[data-hi]");if(t){hi=+t.dataset.hi;drawHero();return}if(e.target.closest("[data-heronext]")){hi=(hi+1)%FEAT.length;drawHero()}else if(e.target.closest("[data-heroprev]")){hi=(hi-1+FEAT.length)%FEAT.length;drawHero()}});
 $("nav").addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(!b)return;const v=b.dataset.nav;if(v==="gen"){if($("tabs").scrollIntoView)$("tabs").scrollIntoView({behavior:"smooth",block:"center"});return}if(v==="lista"){query="";$("q").value="";tab="Favoritos";lim=60;renderTabs();renderGrid(1);setTimeout(irCatalogo,60);return}if(v==="home"){query="";$("q").value="";minr=0;stt="";len="";gsel=[];yr="";sortBy="az";["minr","stt","len","yr"].forEach(k=>{$(k).value=""});$("sort").value="az"}fmt=v==="home"?"":v;$("fmt").value=fmt;tab="Todos";lim=60;renderTabs();renderGrid(1);drawNav()});
 $("rows").addEventListener("click",e=>{const vv=e.target.closest("[data-ver]");if(vv){verTodos(vv.dataset.ver);return}
 const ar=e.target.closest("[data-rowprev],[data-rownext]");if(ar){const r=ar.closest(".rowsec").querySelector(".row");r.scrollBy({left:(ar.hasAttribute("data-rownext")?1:-1)*r.clientWidth*.85,behavior:"smooth"});return}const s=e.target.closest("[data-seen]");if(s)return toggleSeen(+s.dataset.seen);const lb=e.target.closest("[data-later]");if(lb)return toggleLater(+lb.dataset.later);const c=e.target.closest("[data-i]");if(c)openModal(+c.dataset.i)});

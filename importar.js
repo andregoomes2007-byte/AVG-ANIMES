@@ -168,7 +168,7 @@ function resumo(m){
 }
 function aplicar(m){
   Object.keys(m.por).forEach(function(k){var r=m.por[k],i=+k;
-    if(r.C){if(!seen.has(i))seen.add(i);watching.delete(i);dropLater(i)}
+    if(r.C){if(!seen.has(i))seen.add(i);watching.delete(i);delete prog[i];dropLater(i)}
     else if(r.W){if(!seen.has(i)){watching.add(i);dropLater(i);if(r.ep>0||r.temp>1)setProg(i,r.ep,r.temp)}}
     else if(r.P){if(!seen.has(i)&&!watching.has(i))later.add(i)}
     if(r.nota>0&&!rate[i])rate[i]=Math.max(1,Math.min(5,Math.round(r.nota/2)));

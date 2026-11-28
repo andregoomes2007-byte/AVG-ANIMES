@@ -150,9 +150,10 @@ function sync(){
     union(d.seen,[...seen]).forEach(function(i){seen.add(i)});
     union(d.watching,[...watching]).forEach(function(i){watching.add(i)});
     union(d.later,[...later]).forEach(function(i){later.add(i)});
-    seen.forEach(function(i){later.delete(i)});watching.forEach(function(i){later.delete(i)});
+    seen.forEach(function(i){later.delete(i);watching.delete(i)});watching.forEach(function(i){later.delete(i)});
     Object.assign(rate,d.rate||{},rate);
     Object.keys(d.prog||{}).forEach(function(k){if(!prog[k]||(d.prog[k][1]||0)>(prog[k][1]||0))prog[k]=d.prog[k]});
+    seen.forEach(function(i){delete prog[i]});
     saveFavs();saveSeen();saveWatch();saveLater();saveRate();saveProg();
     applying=false;
     renderTabs();renderGrid(1);updateProg();
