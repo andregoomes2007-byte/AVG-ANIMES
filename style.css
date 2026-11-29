@@ -669,3 +669,31 @@ select option:checked{background-color:var(--accent);color:var(--accent-ink,#fff
 }
 /* telas muito estreitas (até 340 px): tira o desenho do avatar do botão da conta para tudo caber numa linha */
 @media (max-width:340px){#acc .avt{display:none}.topdock .tb{padding:4px 7px}.brand{font-size:16px}}
+
+/* ===== celular: botões do banner e janela do anime mais compactos ===== */
+@media (max-width:760px){
+#feat .hero-btns{gap:8px}
+#feat .hero-btns .hbtn{padding:7px 16px;font-size:13px;border-width:1.5px;border-radius:7px;line-height:1.2}
+}
+@media (max-width:560px){
+.mtop{grid-template-columns:86px 1fr;gap:10px 12px;padding:14px 12px 8px}
+.mposter{width:86px;border-radius:9px}
+.mtop h2{font-size:18px;margin:0 0 6px;padding-right:36px}
+.mmeta{font-size:12px;margin:0 0 6px}
+.mscore{margin:0 0 6px}.mscore b{font-size:20px}.mscore span{font-size:11.5px}
+.mtop .tags span{font-size:11.5px;padding:2px 8px}
+.mtop .close,.mtop>.close{width:32px;height:32px;font-size:20px;top:8px;right:8px}
+.mact{gap:6px}
+.mact .stars .star{font-size:22px;padding:0 1px}
+.mact .epbox{padding:6px 10px;gap:4px 14px;border-radius:12px}
+.mact .epbox .ep-g{gap:6px}
+.mact .epbox .ep-g>span,.mact .epbox>span{min-width:0;font-size:12px}
+.mact .epbox select{height:28px;font-size:12.5px;padding:0 6px;border-radius:9px}
+.mact .epbox input{height:28px;width:44px;font-size:13px;border-radius:9px;padding:0}
+.mact .epbox button:not(.lnk){width:28px;height:28px;font-size:17px}
+.mact .fav{flex:1 1 auto;padding:6px 12px;font-size:12.5px;border-width:1.5px;line-height:1.25;text-align:center}
+.mtop~.mbody{padding:6px 14px 18px}
+.mtabs{gap:6px;padding:2px 2px 0;margin-bottom:8px}
+.mtab{padding:5px 14px;font-size:13px;border-width:1.2px}
+.mbody p{font-size:14.5px;line-height:1.5}
+}
