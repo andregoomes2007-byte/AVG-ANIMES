@@ -111,6 +111,7 @@ function carregarReserva(cb){if(typeof IMG!=="undefined")return cb();imgEspera.p
 document.addEventListener("error",e=>{const t=e.target;if(!t||t.tagName!=="IMG"||!t.dataset||t.dataset.k===undefined)return;const k=+t.dataset.k,troca=()=>{if(t.isConnected)t.outerHTML=artSvg(A[k])};TEMIMG.has(k)?carregarReserva(troca):troca()},true);
 const cardH=({a,i})=>`<div class="cardw${seen.has(i)?" seen":""}${watching.has(i)?" watching":""}" data-w="${i}"><button class="card" data-i="${i}"><div class="cover">${art(a)}<small>${a.f}</small>${a.mr?`<em class="mal">★ ${a.mr}</em>`:""}</div><div class="info"><h3>${a.t}</h3>${eplTxt(i)}<p>${a.g.join(", ")} · ${a.y}${rate[i]?" · ★ "+rate[i]:""}</p></div></button><span class="badge">Assistido</span><span class="wbadge">Assistindo</span><button class="eye" data-seen="${i}" aria-pressed="${seen.has(i)}" aria-label="Marcar ${a.t} como assistido" title="Marcar como assistido">${EYE}</button><button class="lbtn${later.has(i)?" on":""}" data-later="${i}" aria-pressed="${later.has(i)}" aria-label="Assistir ${a.t} mais tarde" title="Assistir mais tarde">${CLK}</button></div>`;
 function renderTabs(){
+drawNav();
 const col={Todos:"#FFD23F",Favoritos:"#FF8FB1",Assistidos:"#34D399",Assistindo:"#FBBF24",[LT]:"#60A5FA"},cnt={Favoritos:favs.size,Assistidos:seen.size,Assistindo:watching.size,[LT]:later.size};
 // se um gênero foi escolhido na janela de gêneros, ele aparece como mais uma aba selecionada
 const all=tabs.includes(tab)?tabs:tabs.concat(tab);
@@ -169,7 +170,7 @@ query="";$("q").value="";tab="Todos";minr=0;stt="";len="";yr="";fmt="";gsel=[];s
 if(k==="cont")tab="Assistindo";else{const m=M[k];if(!m)return;fmt=m.fmt||"";len=m.len||"";minr=m.minr||0;gsel=m.g||[];sortBy=m.sort}
 $("fmt").value=fmt;$("len").value=len;$("minr").value=minr?String(minr):"";$("yr").value="";$("stt").value="";$("sort").value=sortBy;
 lim=60;renderTabs();renderGrid(1);drawNav();setTimeout(irCatalogo,60)}
-function drawNav(){$("nav").innerHTML=[["home","Home"],["TV","Séries"],["Filme","Filmes"],["gen","Gêneros"],["lista","Minha lista"]].map(([k,n])=>`<button data-nav="${k}" class="${(k==="home"&&!fmt)||k===fmt?"on":""}">${n}</button>`).join("")}
+function drawNav(){const mine=["Favoritos","Assistidos","Assistindo",LT].includes(tab);$("nav").innerHTML=[["home","Home"],["TV","Séries"],["Filme","Filmes"],["gen","Gêneros"],["lista","Minha lista"]].map(([k,n])=>`<button data-nav="${k}" class="${(k==="home"&&!fmt&&!mine)||(k==="lista"&&mine)||k===fmt?"on":""}">${n}</button>`).join("")}
 function drawHero(){const a=A[FEAT[hi]];if(!a)return;const tx=a.sin||a.syn||"";
 const st=[a.mr?`★ ${a.mr}`:"",epTxt(a),a.mp&&a.mp<=200?`Popularidade #${a.mp}`:""].filter(Boolean);
 const th=[0,1,2,3,4].map(k=>(hi+k)%FEAT.length).filter((k,j,r)=>r.indexOf(k)===j).map(k=>`<button class="hero-th${k===hi?" on":""}" data-hi="${k}" aria-label="${A[FEAT[k]].t}">${art(A[FEAT[k]])}</button>`).join("");
