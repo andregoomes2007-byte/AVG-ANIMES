@@ -1,4 +1,4 @@
-/* ZANIME: código do site. Os dados ficam em dados.js e as imagens em imagens.js (carregados antes deste arquivo). */
+/* ZANIME: código do site. Os dados ficam em dados.js (carregado antes deste arquivo) e as capas na pasta capas/. */
 const LT="Assistir mais tarde";
 const tabs=["Todos","Favoritos","Assistidos","Assistindo",LT];
 let tab="Todos",query="",favs=new Set(),sortBy="az",fmt="",yr="",lim=60,minr=0,stt="",len="",gsel=[];
@@ -76,7 +76,6 @@ const PAL={"Ação":["#FF5A36","#7A0E2E","#FFD23F"],"Aventura":["#14B8A6","#134E
 function hsh(s){let n=2166136261;for(const c of s){n^=c.charCodeAt(0);n=Math.imul(n,16777619)}return n>>>0}
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function artSvg(a){
-if(typeof IMG!=="undefined"&&IMG[a.t])return `<img src="${IMG[a.t]}" alt="">`;
 const r=rng(hsh(a.t)),g=a.g[0],p=PAL[g]||PAL["Aventura"],ac=a.g[1]&&PAL[a.g[1]]?PAL[a.g[1]][2]:p[2];
 const R=(x,y)=>+(x+r()*(y-x)).toFixed(1),id="g"+hsh(a.t);
 const sx=R(80,220),sy=R(80,170),sr=R(34,64);
@@ -102,13 +101,11 @@ return s+`<text x="150" y="300" text-anchor="middle" font-family="Dela Gothic On
 const CLK=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
 const EYE=`<svg class="e-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="e-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.9 10.9 0 0112 19C5 19 1 12 1 12a18.5 18.5 0 015.1-5.9M9.9 5.1A10.9 10.9 0 0112 5c7 0 11 7 11 7a18.5 18.5 0 01-2.2 3.2M1 1l22 22"/></svg>`;
 function epTxt(a){if(a.f==="Filme")return"1 filme";const n=a.ep;return !n?"":typeof n==="number"?`${n} ${n===1?"episódio":"episódios"}`:n}
-// capa: 1) arquivo da pasta capas/  2) imagem embutida (imagens.js)  3) imagem do MyAnimeList  4) desenho gerado por código
-function capaSrc(t){const f=typeof CAPA!=="undefined"&&CAPA[t];return f?"capas/"+f:(typeof IMG!=="undefined"&&IMG[t])||""}
+// capa: 1) arquivo da pasta capas/  2) imagem do MyAnimeList  3) desenho gerado por código
+function capaSrc(t){const f=typeof CAPA!=="undefined"&&CAPA[t];return f?"capas/"+f:""}
 function art(a){const s=capaSrc(a.t);if(s)return `<img src="${s}" alt="" loading="lazy" decoding="async" data-k="${a.id}">`;return a.img?`<img src="${a.img}" alt="" loading="lazy" referrerpolicy="no-referrer" data-k="${a.id}">`:artSvg(a)}
-// imagens.js (8,6 MB) é só a reserva: baixa uma vez, e apenas se alguma capa da pasta capas/ não abrir
-let imgFila=null;const imgEspera=[];
-function carregarReserva(cb){if(typeof IMG!=="undefined")return cb();imgEspera.push(cb);if(imgFila)return;imgFila=document.createElement("script");imgFila.src="imagens.js?v=20261118";imgFila.onload=imgFila.onerror=()=>imgEspera.splice(0).forEach(f=>f());document.head.appendChild(imgFila)}
-document.addEventListener("error",e=>{const t=e.target;if(!t||t.tagName!=="IMG"||!t.dataset||t.dataset.k===undefined)return;const k=+t.dataset.k,troca=()=>{if(t.isConnected)t.outerHTML=artSvg(A[k])};TEMIMG.has(k)?carregarReserva(troca):troca()},true);
+// se uma imagem não abrir, troca pelo desenho gerado por código
+document.addEventListener("error",e=>{const t=e.target;if(!t||t.tagName!=="IMG"||!t.dataset||t.dataset.k===undefined)return;if(t.isConnected)t.outerHTML=artSvg(A[+t.dataset.k])},true);
 const cardH=({a,i})=>`<div class="cardw${seen.has(i)?" seen":""}${watching.has(i)?" watching":""}" data-w="${i}"><button class="card" data-i="${i}"><div class="cover">${art(a)}<small>${a.f}</small>${a.mr?`<em class="mal">★ ${a.mr}</em>`:""}</div><div class="info"><h3>${a.t}</h3>${eplTxt(i)}<p>${a.g.join(", ")} · ${a.y}${rate[i]?" · ★ "+rate[i]:""}</p></div></button><span class="badge">Assistido</span><span class="wbadge">Assistindo</span><button class="eye" data-seen="${i}" aria-pressed="${seen.has(i)}" aria-label="Marcar ${a.t} como assistido" title="Marcar como assistido">${EYE}</button><button class="lbtn${later.has(i)?" on":""}" data-later="${i}" aria-pressed="${later.has(i)}" aria-label="Assistir ${a.t} mais tarde" title="Assistir mais tarde">${CLK}</button></div>`;
 function renderTabs(){
 drawNav();
