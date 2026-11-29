@@ -600,12 +600,15 @@ select option:checked{background-color:var(--accent);color:var(--accent-ink,#fff
 .wrap,.topdock .topbar,#feat .hero-in,#feat .hero-bot{max-width:min(1640px,calc(100vw - 64px))}
 }
 
-/* círculo do tempo do banner (5 s) */
+/* círculo do tempo do banner (5 s): clique para pausar/retomar */
 .hero-arr{align-items:center}
-.hero-ring{width:38px;height:38px;display:inline-block;margin-right:6px;flex:none}
+.hero-arr button.hero-ring{position:relative;width:38px;height:38px;padding:0;margin-right:6px;border:0;border-radius:50%;background:none;cursor:pointer;flex:none}
 .hero-ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
 .hero-ring circle{fill:none;stroke-width:3.5}
-.hero-ring .rb{stroke:rgba(255,255,255,.28)}
-.hero-ring .rf{stroke:var(--hi);stroke-linecap:round;stroke-dasharray:94.25;stroke-dashoffset:94.25;animation:heroring 5s linear forwards}
-@keyframes heroring{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.hero-ring{display:none}}
+.hero-ring .rb{stroke:rgba(255,255,255,.3)}
+.hero-ring .rf{stroke:var(--hi);stroke-linecap:round;stroke-dasharray:94.25;stroke-dashoffset:94.25}
+.hero-ring .hp{position:absolute;inset:0;margin:auto;width:10px;height:12px;opacity:0;background:linear-gradient(90deg,#fff 0 3px,transparent 3px 7px,#fff 7px 10px)}
+.hero-ring:hover .hp,.hero-ring:focus-visible .hp{opacity:.9}
+.hero-ring.pz .hp{opacity:.9;background:none;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff}
+.hero-ring.pz .rf{opacity:.45}
+.hero-ring:focus-visible{outline:2px solid #fff;outline-offset:2px}
