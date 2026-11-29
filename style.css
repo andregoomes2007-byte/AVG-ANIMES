@@ -599,3 +599,13 @@ select option:checked{background-color:var(--accent);color:var(--accent-ink,#fff
 @media (min-width:1300px){
 .wrap,.topdock .topbar,#feat .hero-in,#feat .hero-bot{max-width:min(1640px,calc(100vw - 64px))}
 }
+
+/* círculo do tempo do banner (5 s) */
+.hero-arr{align-items:center}
+.hero-ring{width:38px;height:38px;display:inline-block;margin-right:6px;flex:none}
+.hero-ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.hero-ring circle{fill:none;stroke-width:3.5}
+.hero-ring .rb{stroke:rgba(255,255,255,.28)}
+.hero-ring .rf{stroke:var(--hi);stroke-linecap:round;stroke-dasharray:94.25;stroke-dashoffset:94.25;animation:heroring 5s linear forwards}
+@keyframes heroring{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.hero-ring{display:none}}
