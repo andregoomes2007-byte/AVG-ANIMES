@@ -612,3 +612,60 @@ select option:checked{background-color:var(--accent);color:var(--accent-ink,#fff
 .hero-ring.pz .hp{opacity:.9;background:none;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff}
 .hero-ring.pz .rf{opacity:.45}
 .hero-ring:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* ===== celular: layout compacto (só vale em telas de até 760 px; o "Modo PC" não é afetado) ===== */
+@media (max-width:760px){
+/* cabeçalho: logo, conta, Modo PC e tema na mesma linha; busca e menu logo abaixo */
+.topdock .topbar{padding:8px 12px 4px;gap:6px;row-gap:6px;align-items:center}
+.brand{font-size:17px;margin-right:auto}
+.topdock .tb{padding:4px 8px;font-size:11.5px;line-height:1.3;border-width:1px}
+#acc .avt{width:17px;height:17px;margin-right:4px;font-size:10px}
+.topdock .tswitch{font-size:9.5px;margin-left:0}
+.topdock .tsearch{order:2;flex:1 1 100%;height:36px}
+.topdock .tsearch input{font-size:14px}
+.topdock .nav{order:3;flex:1 1 100%;justify-content:space-between;gap:2px;margin:0;padding:0 0 4px;overflow:visible}
+.topdock .nav button{padding:5px 9px;font-size:12.5px}
+
+/* banner: textos menores e miniaturas sempre inteiras, com as setas ao lado do "Em alta" */
+#feat .hero{min-height:430px;margin-top:6px}
+#feat .hero-in{padding:30px 16px 4px}
+#feat .hero h2{font-size:clamp(28px,9vw,38px)}
+#feat .hero p{font-size:14px}
+#feat .hero-bot{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:8px 16px 16px;flex-wrap:nowrap}
+#feat .hero-lbl{grid-column:1;grid-row:1;width:auto;font-size:14px}
+#feat .hero-arr{grid-column:2;grid-row:1;gap:6px;align-items:center}
+#feat .hero-arr button{width:30px;height:30px;border-radius:7px;font-size:17px}
+#feat .hero-arr button.hero-ring{width:30px;height:30px;margin-right:2px;border-radius:50%}
+#feat .hero-ths{grid-column:1/-1;grid-row:2;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;overflow:visible}
+#feat .hero-th{flex:none;width:auto;border-width:1.5px;border-radius:5px}
+
+/* fileiras e grade: menos espaço vertical entre os animes */
+.sec{font-size:17px}
+#feat .sec{margin:12px 0 4px}
+.rowhead{margin:12px 0 0;gap:8px}
+.rowsec{margin-top:0}
+.rowsec .row{gap:7px;padding:6px 4px 4px}
+.rowsec .row .cardw{flex:0 0 100px}
+.rowtools .verall{height:28px;padding:0 10px;font-size:11.5px}
+.grid{gap:7px 6px;padding-bottom:28px}
+.cardw .info{padding:4px 5px 5px}
+
+/* barra do catálogo, abas e filtros menores */
+.catbar{margin:14px 0 8px}
+.catrow{gap:8px}
+.catrow .count{font-size:16px;margin:0}
+.catact{width:100%;display:flex;gap:8px}
+.sbtn{height:36px;padding:0 12px;font-size:13px;white-space:nowrap;gap:6px}
+.sbtn svg{width:15px;height:15px}
+.catbar .tabs{margin:8px -4px 0;padding:0 4px 4px;gap:6px}
+.catbar .tab{padding:5px 11px;font-size:12px;border-width:1.5px}
+.panel{padding:12px;border-radius:14px;margin-top:8px}
+.filters{gap:8px 10px}
+.filters label{font-size:10px;gap:4px}
+.filters select{height:34px;font-size:13px;border-radius:10px}
+.factions{gap:8px;padding-top:10px}
+.factions .tb2{padding:6px 12px;font-size:12px}
+.up{width:38px;height:38px;right:12px;bottom:14px}
+}
+/* telas muito estreitas (até 340 px): tira o desenho do avatar do botão da conta para tudo caber numa linha */
+@media (max-width:340px){#acc .avt{display:none}.topdock .tb{padding:4px 7px}.brand{font-size:16px}}
