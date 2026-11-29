@@ -9,6 +9,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Exo+2:ital,wght@1,500;1,800;1,900&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261221">
+<style>
+/* evita o "piscar": esconde a página até o catálogo estar montado (o fundo continua visível) */
+html.boot .topdock,html.boot .wrap,html.boot .up{visibility:hidden}
+/* reserva o lugar do botão Entrar (ele só aparece quando o login carrega) */
+#acc[hidden]{display:inline-block;visibility:hidden}
+</style>
+<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},4000)</script>
 </head>
 <body>
 <div class="topdock"><div class="topbar"><button class="brand zlogo" id="brand" type="button" aria-label="ANIMES Z: voltar ao topo do catálogo"><span class="a">ANIMES</span><span class="z">Z</span></button><nav class="nav" id="nav" aria-label="Navegação"></nav><div class="search tsearch">
@@ -41,6 +48,7 @@
 <script src="capas.js?v=20261208"></script>
 <script src="hdmap.js?v=1"></script>
 <script src="hd.js?v=2"></script>
+<script>document.documentElement.classList.remove("boot")</script>
 <script src="privacidade.js?v=20261209"></script>
 <script src="config.js?v=20261029"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
