@@ -2,15 +2,28 @@
 (function(){
 "use strict";
 var M=window.HDMAP||{},loaded={};
+// endereços repetidos entre animes diferentes são erro do mapa: nesses casos o site usa a capa do próprio anime
+var uso={};
+function conta(u){if(u)uso[u]=(uso[u]||0)+1}
+try{A.forEach(function(a){if(a.hid)return;var v=M[a.t];if(v){conta(v.b);conta(v.p)}})}catch(e){}
+function ok(u){return u&&uso[u]===1?u:""}
 function pre(u){if(!u||loaded[u])return;var i=new Image();i.referrerPolicy="no-referrer";i.src=u;loaded[u]=i}
-function get(a){return a&&M[a.t]||{b:"",p:""}}
+function get(a){var v=a&&M[a.t];return v?{b:ok(v.b),p:ok(v.p)}:{b:"",p:""}}
 function warm(){try{var c=navigator.connection;if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||"")))return;for(var d=1;d<=2;d++){var a=A[FEAT[(hi+d+FEAT.length)%FEAT.length]],v=get(a);pre(v.b);pre(v.p)}}catch(e){}}
+// troca a imagem pela HD; se ela não abrir, volta para a capa original do anime (em vez de ficar vazio)
+function troca(img,url){
+  if(!img||!url)return;
+  var orig=img.getAttribute("src"),k=img.getAttribute("data-k");
+  img.removeAttribute("data-k");   // evita que o site troque a imagem por um desenho enquanto testamos a HD
+  img.onerror=function(){img.onerror=null;if(k!==null)img.setAttribute("data-k",k);if(orig)img.src=orig;var h=document.getElementById("hero");if(h&&img.closest(".hero-bg"))h.classList.remove("hd")};
+  img.onload=function(){img.onload=null;if(k!==null)img.setAttribute("data-k",k)};
+  img.loading="eager";img.referrerPolicy="no-referrer";img.src=url}
 function hd(){
   try{var a=A[FEAT[hi]],h=document.getElementById("hero");if(!a||!h)return;var v=get(a);
     var bg=h.querySelector(".hero-bg img"),cv=h.querySelector(".hero-cover img");
     h.classList.toggle("hd",!!v.b);
-    if(v.b&&bg){bg.loading="eager";bg.referrerPolicy="no-referrer";bg.src=v.b}
-    if(v.p&&cv){cv.loading="eager";cv.referrerPolicy="no-referrer";cv.src=v.p}
+    if(v.b)troca(bg,v.b);
+    if(v.p)troca(cv,v.p);
     warm()}catch(e){}}
 var oh=window.drawHero;
 if(typeof oh==="function"){window.drawHero=function(){oh.apply(this,arguments);hd()};hd()}
