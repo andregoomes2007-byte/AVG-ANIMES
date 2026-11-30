@@ -697,3 +697,22 @@ select option:checked{background-color:var(--accent);color:var(--accent-ink,#fff
 .mtab{padding:5px 14px;font-size:13px;border-width:1.2px}
 .mbody p{font-size:14.5px;line-height:1.5}
 }
+
+/* ===== celular: botões do banner na linha do "Em alta", título menor, janela sem esticar e sem rolar o fundo ===== */
+.hero-btns2{display:none}
+.overlay,.modal{overscroll-behavior:contain}
+@media (max-width:760px){
+#feat .hero-txt .hero-btns{display:none}
+#feat .hero-bot .hero-btns2{display:flex;grid-column:1;grid-row:1;gap:8px;flex-wrap:nowrap}
+#feat .hero-bot .hero-btns2 .hbtn{white-space:nowrap;padding:6px 12px;font-size:12.5px}
+#feat .hero-bot .hero-btns2{min-width:0}
+#feat .hero-lbl{display:none}
+#feat .hero{min-height:340px}
+#feat .hero h2{font-size:clamp(20px,6.4vw,26px);line-height:1.12;margin:2px 0 8px}
+#feat .hero-meta{font-size:12px}
+/* trava a rolagem da página enquanto uma janela está aberta (a rolagem fica só dentro da janela) */
+html:has(.overlay.open),html:has(.overlay.open) body{overflow:hidden}
+}
+@media (max-width:560px){
+.mact .fav{flex:0 0 auto}
+}
