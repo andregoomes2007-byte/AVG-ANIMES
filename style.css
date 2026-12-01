@@ -716,3 +716,21 @@ html:has(.overlay.open),html:has(.overlay.open) body{overflow:hidden}
 @media (max-width:560px){
 .mact .fav{flex:0 0 auto}
 }
+
+/* Ajuste visual: cabeçalho em degradê e enquadramento HD mais baixo. */
+:root{
+  --header-gradient:linear-gradient(110deg,var(--h1) 0%,var(--surface) 48%,var(--bg) 100%);
+  --header-fade:linear-gradient(180deg,color-mix(in srgb,var(--bg) 86%,transparent),transparent);
+  --hero-hd-position:12%;
+}
+:root[data-theme="light"]{
+  --header-gradient:linear-gradient(110deg,var(--tag) 0%,var(--surface) 48%,var(--bg) 100%);
+  --header-fade:linear-gradient(180deg,color-mix(in srgb,var(--bg) 86%,transparent),transparent);
+}
+.topdock{background:var(--header-gradient);border-bottom:0}
+.topdock::after{content:"";position:absolute;top:100%;left:0;right:0;height:48px;background:var(--header-fade);pointer-events:none}
+#feat .hero.hd .hero-bg img{object-position:center var(--hero-hd-position)}
+@media (max-width:760px){
+  .topdock{position:relative}
+  .topdock::after{height:30px}
+}
