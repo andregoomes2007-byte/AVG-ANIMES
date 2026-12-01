@@ -15,14 +15,18 @@ function troca(img,url){
   if(!img||!url)return;
   var orig=img.getAttribute("src"),k=img.getAttribute("data-k");
   img.removeAttribute("data-k");   // evita que o site troque a imagem por um desenho enquanto testamos a HD
-  img.onerror=function(){img.onerror=null;if(k!==null)img.setAttribute("data-k",k);if(orig)img.src=orig;var h=document.getElementById("hero");if(h&&img.closest(".hero-bg"))h.classList.remove("hd")};
+  img.onerror=function(){img.onerror=null;if(k!==null)img.setAttribute("data-k",k);if(orig)img.src=orig;var h=document.getElementById("hero");if(h&&img.closest(".hero-bg")){h.classList.remove("hd");var bf=h.querySelector(".hero-fill");if(bf)bf.remove()}};
   img.onload=function(){img.onload=null;if(k!==null)img.setAttribute("data-k",k)};
   img.loading="eager";img.referrerPolicy="no-referrer";img.src=url}
 function hd(){
   try{var a=A[FEAT[hi]],h=document.getElementById("hero");if(!a||!h)return;var v=get(a);
-    var bg=h.querySelector(".hero-bg img"),cv=h.querySelector(".hero-cover img");
+    var bg=h.querySelector(".hero-bg"),cv=h.querySelector(".hero-cover img");
     h.classList.toggle("hd",!!v.b);
-    if(v.b)troca(bg,v.b);
+    if(v.b&&bg){
+      // fundo desfocado (preenche as bordas) + imagem inteira, sem cortes
+      var f=document.createElement("img");f.className="hero-fill";f.alt="";f.setAttribute("aria-hidden","true");f.referrerPolicy="no-referrer";f.src=v.b;
+      var mi=bg.querySelector("img");if(!mi){bg.innerHTML="";mi=document.createElement("img");mi.alt="";bg.appendChild(mi)}
+      mi.classList.add("hero-main");bg.insertBefore(f,bg.firstChild);troca(mi,v.b)}
     if(v.p)troca(cv,v.p);
     warm()}catch(e){}}
 var oh=window.drawHero;
