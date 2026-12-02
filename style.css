@@ -736,3 +736,21 @@ html:has(.overlay.open),html:has(.overlay.open) body{overflow:hidden}
 }
 
 .hero-cover{aspect-ratio:550/780}
+
+/* ===== quadrado da temporada / episódio: compacto, tudo numa linha e só do tamanho do conteúdo ===== */
+.mact .epbox{width:fit-content;max-width:100%;padding:8px 12px;gap:6px 18px;border-radius:12px;margin:6px 0 2px}
+.epbox .ep-g{gap:8px}
+.epbox .ep-g>span{min-width:0;font-size:13.5px}
+.epbox .ep-g select{height:30px;min-width:0;padding:0 26px 0 10px;border-radius:10px;font-size:13.5px}
+.epbox button:not(.lnk){width:30px;height:30px;font-size:18px}
+.epbox .ep-in{width:54px;height:30px;font-size:14px;border-radius:10px}
+.epbox small{font-size:12px}
+.epbox b{font-size:15px;min-width:22px}
+@media (max-width:560px){
+.mact .epbox{padding:6px 10px;gap:4px 12px}
+.epbox .ep-g{gap:6px}
+.epbox .ep-g>span{font-size:12px}
+.epbox .ep-g select{height:28px;font-size:12.5px;padding:0 22px 0 8px}
+.epbox button:not(.lnk){width:28px;height:28px;font-size:17px}
+.epbox .ep-in{width:44px;height:28px;font-size:13px}
+}
