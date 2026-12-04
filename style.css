@@ -754,3 +754,18 @@ html:has(.overlay.open),html:has(.overlay.open) body{overflow:hidden}
 .epbox button:not(.lnk){width:28px;height:28px;font-size:17px}
 .epbox .ep-in{width:44px;height:28px;font-size:13px}
 }
+
+/* ===== botões redondos dos cartões (olho e relógio): menores e discretos ===== */
+.cardw .eye,.cardw .lbtn,.cardw .eye[aria-pressed="true"]{width:22px;height:22px;border:1px solid rgba(255,255,255,.35);background:rgba(6,12,36,.5);box-shadow:none;right:5px}
+.cardw .eye{top:5px}.cardw .lbtn{top:31px}
+.cardw .eye svg,.cardw .lbtn svg{width:12px;height:12px}
+.cardw .lbtn.on,.cardw .eye[aria-pressed="true"]{background:#2563EB;border-color:#93c5fd}
+@media (max-width:700px){
+.cardw .eye,.cardw .lbtn,.cardw .eye[aria-pressed="true"]{width:22px;height:22px;right:4px;opacity:.85}
+.cardw .eye{top:4px}.cardw .lbtn{top:30px}
+}
+/* no PC (mouse): só aparecem ao passar o mouse no cartão, ou quando estão ligados */
+@media (hover:hover) and (pointer:fine){
+.cardw .eye:not([aria-pressed="true"]),.cardw .lbtn:not(.on){opacity:0;transform:scale(.85);transition:opacity .15s,transform .15s}
+.cardw:hover .eye,.cardw:hover .lbtn,.cardw:focus-within .eye,.cardw:focus-within .lbtn{opacity:1;transform:none}
+}
