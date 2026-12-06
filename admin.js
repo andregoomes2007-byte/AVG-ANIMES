@@ -239,7 +239,11 @@ function checar(){
   var au=window.AVG_AUTH;
   if(!au||!au.user||!au.sb){isAdmin=false;secret=null;botao();return}
   var uid=au.user.id;
-  au.sb.from("admins").select("user_id,palavra").eq("user_id",uid).maybeSingle().then(function(r){
+  function consulta(cols){return au.sb.from("admins").select(cols).eq("user_id",uid).maybeSingle()}
+  consulta("user_id,palavra").then(function(r){
+    if(r&&r.error)return consulta("user_id");   // banco ainda sem a coluna "palavra" (SQL antigo): vale a palavra padrão
+    return r;
+  }).then(function(r){
     isAdmin=!!(r&&r.data&&!r.error&&au.user&&au.user.id===uid);
     secret=isAdmin?String(r.data.palavra||PADRAO).trim().toLowerCase():null;
     botao();
