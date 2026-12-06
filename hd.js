@@ -25,9 +25,9 @@ function hd(){
     if(v.b&&bg)troca(bg.querySelector("img"),v.b);
     if(v.p)troca(cv,v.p);
     warm()}catch(e){}}
-// carrossel só com banners HD aprovados (HDTOP), embaralhados a cada visita
+// carrossel só com banners HD aprovados (HDTOP), de todo o catálogo, embaralhados a cada visita
 try{var T=window.HDTOP||[],pos={};T.forEach(function(t,i){pos[t]=i});
-  var f=FEAT.filter(function(id){var a=A[id];return a&&pos[a.t]!==undefined&&ok((M[a.t]||{}).b)});
+  var f=A.filter(function(a){return !a.hid&&!a.nofeat&&(a.sin||a.syn)&&pos[a.t]!==undefined&&ok((M[a.t]||{}).b)}).map(function(a){return a.id});
   if(f.length>=5){for(var i=f.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=f[i];f[i]=f[j];f[j]=t}FEAT=f;hi=0}}catch(e){}
 var oh=window.drawHero;
 if(typeof oh==="function"){window.drawHero=function(){oh.apply(this,arguments);hd()};window.drawHero()}

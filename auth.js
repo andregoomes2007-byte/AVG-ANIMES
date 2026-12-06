@@ -4,6 +4,7 @@
 var C=window.AVG_CONFIG,btn=document.getElementById("acc");
 if(!btn||!C||!C.url||!C.key||!window.supabase)return; // sem config: o botão nem aparece
 var sb=window.supabase.createClient(C.url,C.key),user=null,applying=false,timer=null;
+window.AVG_AUTH={get sb(){return sb},get user(){return user}};   // usado pelo painel do administrador (admin.js)
 btn.hidden=false;
 
 /* ---------- janela ---------- */
@@ -207,6 +208,7 @@ Storage.prototype.setItem=function(k,v){orig.call(this,k,v);
 sb.auth.onAuthStateChange(function(ev,s){
   var was=user&&user.id;user=s?s.user:null;
   paintBtn();
+  try{window.dispatchEvent(new Event("avg-auth"))}catch(e){}
   if(ev==="PASSWORD_RECOVERY")return viewNewPass();
   if(user&&user.id!==was)sync();
 });
