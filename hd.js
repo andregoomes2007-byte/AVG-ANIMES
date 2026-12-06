@@ -27,7 +27,10 @@ function hd(){
     warm()}catch(e){}}
 // carrossel só com banners HD aprovados (HDTOP), de todo o catálogo, embaralhados a cada visita
 try{var T=window.HDTOP||[],pos={};T.forEach(function(t,i){pos[t]=i});
-  var f=A.filter(function(a){return !a.hid&&!a.nofeat&&(a.sin||a.syn)&&pos[a.t]!==undefined&&ok((M[a.t]||{}).b)}).map(function(a){return a.id});
+  var base=A.filter(function(a){return !a.hid&&(a.sin||a.syn)&&pos[a.t]!==undefined&&ok((M[a.t]||{}).b)}).map(function(a){return a.id});
+  window.AVG_CARROSSEL={base:base.slice()};   // o painel do administrador usa esta lista para mostrar o que já está no carrossel
+  var f=base.filter(function(id){return !A[id].nofeat});          // "nofeat" = tirado pelo administrador
+  A.forEach(function(a){if(a.featon&&!a.hid&&f.indexOf(a.id)<0)f.push(a.id)});   // "featon" = colocado pelo administrador
   if(f.length>=5){for(var i=f.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=f[i];f[i]=f[j];f[j]=t}FEAT=f;hi=0}}catch(e){}
 var oh=window.drawHero;
 if(typeof oh==="function"){window.drawHero=function(){oh.apply(this,arguments);hd()};window.drawHero()}

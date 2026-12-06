@@ -8,11 +8,11 @@
 "use strict";
 var KEY="avg_cfg";
 var GEN=["Ação","Aventura","Comédia","Drama","Fantasia","Romance","Sci-Fi","Suspense","Terror","Esporte","Slice of Life","Mecha","Sobrenatural"];
-function vazio(){return{v:1,hidden:[],edits:{},nofeat:[],notice:"",footer:""}}
+function vazio(){return{v:1,hidden:[],edits:{},nofeat:[],featOn:[],notice:"",footer:""}}
 function ints(l){var o=[];(Array.isArray(l)?l:[]).forEach(function(x){x=+x;if(isFinite(x)&&x>=0&&x%1===0&&o.indexOf(x)<0)o.push(x)});return o.sort(function(a,b){return a-b})}
 function norm(c){
   c=c&&typeof c==="object"?c:{};var o=vazio();
-  o.hidden=ints(c.hidden);o.nofeat=ints(c.nofeat);
+  o.hidden=ints(c.hidden);o.nofeat=ints(c.nofeat);o.featOn=ints(c.featOn);
   o.notice=typeof c.notice==="string"?c.notice.slice(0,300):"";o.footer=typeof c.footer==="string"?c.footer.slice(0,300):"";
   var e=c.edits&&typeof c.edits==="object"?c.edits:{};
   Object.keys(e).forEach(function(k){
@@ -40,6 +40,7 @@ A.forEach(function(a,i){ORIG[i]={syn:a.sin||a.syn||"",g:(a.g||[]).slice(),s:a.s|
 function aplicar(cfg){
   cfg.hidden.forEach(function(i){if(A[i])A[i].hid=true});
   cfg.nofeat.forEach(function(i){if(A[i])A[i].nofeat=true});
+  cfg.featOn.forEach(function(i){if(A[i])A[i].featon=true});
   Object.keys(cfg.edits).forEach(function(k){
     var a=A[+k],e=cfg.edits[k];if(!a)return;
     if(e.syn){var t=esc(e.syn);a.syn=t;a.tr=1;if(a.sin)a.sin=t}
@@ -75,27 +76,47 @@ window.addEventListener("load",function(){
 
 /* ---- a partir daqui: só para o administrador ---- */
 var PADRAO="adminz";
-var isAdmin=false,secret=null,revealed=(function(){try{return sessionStorage.getItem("avg_adm")==="1"}catch(e){return false}})(),draft=null,dirty=false,tab="ocultar",q="",filtro="todos",sel=null,limite=60,ov=null,btn=null;
+var filtroCar="todos",isAdmin=false,secret=null,revealed=(function(){try{return sessionStorage.getItem("avg_adm")==="1"}catch(e){return false}})(),draft=null,dirty=false,tab="ocultar",q="",filtro="todos",sel=null,limite=60,ov=null,btn=null;
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function nome(i){return A[i]?A[i].t:"#"+i}
 function setHidden(i,on){var k=draft.hidden.indexOf(i);if(on&&k<0)draft.hidden.push(i);if(!on&&k>-1)draft.hidden.splice(k,1);draft.hidden.sort(function(a,b){return a-b});marca()}
-function setNofeat(i,on){var k=draft.nofeat.indexOf(i);if(on&&k<0)draft.nofeat.push(i);if(!on&&k>-1)draft.nofeat.splice(k,1);marca()}
+function baseCar(){return(window.AVG_CARROSSEL&&window.AVG_CARROSSEL.base)||[]}
+function noCarrossel(id){   // está no carrossel? (padrão do site + o que você tirou/colocou)
+  var dentro=baseCar().indexOf(id)>-1;
+  return dentro?draft.nofeat.indexOf(id)<0:draft.featOn.indexOf(id)>-1;
+}
+function setCarrossel(id,on){
+  var lista=baseCar().indexOf(id)>-1?draft.nofeat:draft.featOn,dentro=baseCar().indexOf(id)>-1;
+  var alvo=dentro?!on:on;   // no padrão: "tirado" = não marcado; fora do padrão: "colocado" = marcado
+  var k=lista.indexOf(id);if(alvo&&k<0)lista.push(id);if(!alvo&&k>-1)lista.splice(k,1);lista.sort(function(x,y){return x-y});marca()
+}
 function marca(){dirty=JSON.stringify(norm(draft))!==JSON.stringify(lerCache());status(dirty?"Há alterações ainda não salvas.":"");var s=ov&&ov.querySelector(".adm-save");if(s)s.disabled=!dirty}
 function status(t,erro){var s=ov&&ov.querySelector(".adm-status");if(s){s.textContent=t||"";s.className="adm-status"+(erro?" err":"")}}
 function achar(){
-  var t=q.trim().toLowerCase(),out=[];
+  var t=q.trim().toLowerCase(),out=[],car=tab==="carrossel";
   for(var i=0;i<A.length;i++){
-    var ocu=draft.hidden.indexOf(i)>-1||ORIG[i].hid;
-    if(filtro==="ocultos"&&!ocu)continue;if(filtro==="visiveis"&&ocu)continue;
+    if(car){
+      var dentro=noCarrossel(i);
+      if(filtroCar==="sim"&&!dentro)continue;if(filtroCar==="nao"&&dentro)continue;
+    }else{
+      var ocu=draft.hidden.indexOf(i)>-1||ORIG[i].hid;
+      if(filtro==="ocultos"&&!ocu)continue;if(filtro==="visiveis"&&ocu)continue;
+    }
     if(t&&A[i].t.toLowerCase().indexOf(t)<0&&String(A[i].y).indexOf(t)<0)continue;
     out.push(i);
   }
+  if(car&&!t)out.sort(function(x,y){return(noCarrossel(y)?1:0)-(noCarrossel(x)?1:0)||x-y});   // os que já estão no carrossel vêm primeiro
   return out;
 }
-function busca(onchange,withFilter){
+function busca(onchange,tipo){
   var w=el("div","adm-tools"),inp=el("input");inp.type="search";inp.placeholder="Buscar pelo nome ou ano";inp.value=q;inp.setAttribute("aria-label","Buscar anime");
   inp.oninput=function(){q=inp.value;limite=60;onchange(true)};w.appendChild(inp);
-  if(withFilter){var s=el("select");[["todos","Todos"],["visiveis","Visíveis"],["ocultos","Ocultos"]].forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];s.appendChild(op)});s.value=filtro;s.setAttribute("aria-label","Filtrar");s.onchange=function(){filtro=s.value;limite=60;onchange()};w.appendChild(s)}
+  if(tipo){
+    var s=el("select"),ops=tipo==="car"?[["todos","Todos"],["sim","No carrossel"],["nao","Fora do carrossel"]]:[["todos","Todos"],["visiveis","Visíveis"],["ocultos","Ocultos"]];
+    ops.forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];s.appendChild(op)});
+    s.value=tipo==="car"?filtroCar:filtro;s.setAttribute("aria-label","Filtrar");
+    s.onchange=function(){if(tipo==="car")filtroCar=s.value;else filtro=s.value;limite=60;onchange()};w.appendChild(s);
+  }
   return w;
 }
 function lista(render,redo){   // linhas de anime (só a lista é redesenhada, o campo de busca fica)
@@ -106,10 +127,10 @@ function lista(render,redo){   // linhas de anime (só a lista é redesenhada, o
   if(todos.length>limite){var m=el("button","tb2 ghost","Mostrar mais ("+(todos.length-limite)+")");m.type="button";m.onclick=function(){limite+=60;redo()};box.appendChild(m)}
   return box;
 }
-function abaLista(body,render,comFiltro){
+function abaLista(body,render,tipo){
   var holder=el("div");
   function redo(){holder.textContent="";holder.appendChild(lista(render,redo))}
-  body.appendChild(busca(redo,comFiltro));body.appendChild(holder);redo();
+  body.appendChild(busca(redo,tipo));body.appendChild(holder);redo();
 }
 function linhaOcultar(box,id){
   var fixo=ORIG[id].hid,on=fixo||draft.hidden.indexOf(id)>-1;
@@ -121,15 +142,16 @@ function linhaOcultar(box,id){
   box.appendChild(r);
 }
 function linhaCarrossel(box,id){
-  var on=draft.nofeat.indexOf(id)>-1;
-  var r=el("label","adm-row"),cb=el("input");cb.type="checkbox";cb.checked=on;
-  cb.onchange=function(){setNofeat(id,cb.checked);t.classList.toggle("off",cb.checked)};
-  var t=el("span","adm-t"+(on?" off":""),A[id].t);var y=el("small",null,A[id].y||"");
+  var oc=draft.hidden.indexOf(id)>-1||ORIG[id].hid,on=!oc&&noCarrossel(id),hd=baseCar().indexOf(id)>-1;
+  var r=el("label","adm-row"),cb=el("input");cb.type="checkbox";cb.checked=on;cb.disabled=oc;
+  cb.onchange=function(){setCarrossel(id,cb.checked);t.classList.toggle("dim",!cb.checked)};
+  var t=el("span","adm-t"+(on?"":" dim"),A[id].t);
+  var y=el("small",null,oc?"oculto do catálogo":(hd?"banner HD":"usa a capa como fundo"));
   r.appendChild(cb);r.appendChild(t);r.appendChild(y);box.appendChild(r);
 }
 function campo(rot,input){var l=el("label","af",rot);l.appendChild(input);return l}
 function formEditar(box){
-  box.appendChild(busca(function(f){if(f)desenharLista()},false));
+  box.appendChild(busca(function(f){if(f)desenharLista()},null));
   var lst=el("div","adm-pick");box.appendChild(lst);
   function desenharLista(){
     lst.textContent="";var todos=achar().slice(0,8);
@@ -187,14 +209,15 @@ function formBackup(box){
     }).catch(function(){status("Não consegui trocar a palavra: sem conexão.",true)});
   };
   var wp=el("div","adm-btns");wp.appendChild(pw);wp.appendChild(bp);box.appendChild(wp);
-  box.appendChild(el("p","note",draft.hidden.length+" oculto(s) · "+Object.keys(draft.edits).length+" editado(s) · "+draft.nofeat.length+" fora do carrossel"));
+  box.appendChild(el("p","note",draft.hidden.length+" oculto(s) · "+Object.keys(draft.edits).length+" editado(s) · "+draft.nofeat.length+" tirado(s) e "+draft.featOn.length+" colocado(s) no carrossel"));
 }
 function desenhar(){
   if(!ov)return;var body=ov.querySelector(".adm-body");body.textContent="";
   ov.querySelectorAll(".adm-tab").forEach(function(b){var on=b.dataset.t===tab;b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false")});
-  if(tab==="ocultar"){body.appendChild(el("p","note","Marque os animes que devem sumir do catálogo para todo mundo."));abaLista(body,linhaOcultar,true)}
+  if(tab==="ocultar"){body.appendChild(el("p","note","Marque os animes que devem sumir do catálogo para todo mundo."));abaLista(body,linhaOcultar,"ocu")}
   else if(tab==="editar")formEditar(body);
-  else if(tab==="carrossel"){body.appendChild(el("p","note","Marque os animes que não devem aparecer no carrossel do topo."));abaLista(body,linhaCarrossel,false)}
+  else if(tab==="carrossel"){var base=baseCar(),n=0;for(var i=0;i<A.length;i++)if(draft.hidden.indexOf(i)<0&&!ORIG[i].hid&&noCarrossel(i))n++;
+    body.appendChild(el("p","note","Marcado = aparece no carrossel do topo. Desmarque para tirar e marque outros para colocar. Agora: "+n+" anime(s) no carrossel (os que não têm banner HD usam a capa como fundo, com menos qualidade)."));abaLista(body,linhaCarrossel,"car")}
   else if(tab==="textos")formTextos(body);
   else formBackup(body);
   var s=ov.querySelector(".adm-save");if(s)s.disabled=!dirty;
