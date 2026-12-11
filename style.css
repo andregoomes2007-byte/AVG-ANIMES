@@ -844,3 +844,6 @@ html:has(.overlay.open),html:has(.overlay.open) body{overflow:hidden}
 .authbox .abtn{width:100%;padding:10px 16px;font-size:14px}
 .afoot{margin-top:16px;padding-top:12px;gap:4px 14px;font-size:12.5px}
 }
+
+/* ===== janelas nunca mais altas que a área visível (celulares com barras do navegador que sobem e descem) ===== */
+.modal{max-height:calc(100% - 8px);max-height:min(92vh,calc(100% - 8px))}
