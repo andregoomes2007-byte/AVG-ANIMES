@@ -823,3 +823,24 @@ html:has(.overlay.open),html:has(.overlay.open) body{overflow:hidden}
 @media (max-width:560px){.adm-hide{position:static;display:block;margin:-6px 0 10px;padding:0;font-size:11.5px}.admbox h2{padding-right:34px}}
 
 .adm-t.dim{opacity:.6}
+
+/* ===== celular: janelas (perfil, política, painel...) com o botão de fechar sempre à vista + perfil mais compacto ===== */
+.overlay{z-index:60}   /* as janelas ficam acima da barra do topo: antes ela cobria a parte de cima da janela, inclusive o título e o X */
+.authbox>.close,.mbody>.close{position:sticky!important;top:8px!important;right:auto!important;float:right;margin:-6px -6px 0 8px;width:36px;height:36px;font-size:20px;z-index:5}   /* o X acompanha a rolagem da janela */
+@media (max-width:560px){
+.authbox h2{font-size:19px;margin:0 0 10px}
+.atabs{gap:18px;margin:0 0 14px}
+.awho{gap:12px;margin:0 0 4px}
+.avt.big{width:60px;height:60px;font-size:26px}
+.awn{font-size:17px}.awb{font-size:13px}
+.alk{gap:14px;margin:4px 0 0;font-size:13px}
+.sh{font-size:13px;margin:14px 0 8px}
+.pre{grid-template-columns:repeat(auto-fill,34px);gap:6px;margin:0 0 14px}
+.pre1{width:34px;height:34px}
+.ncs{gap:7px;margin:-2px 0 12px}
+.authbox .af{font-size:13px;margin:0 0 10px}
+.authbox .af input,.authbox .af textarea{padding:8px 12px;font-size:14px;border-radius:12px;margin-top:4px}
+.authbox .af textarea{min-height:44px}
+.authbox .abtn{width:100%;padding:10px 16px;font-size:14px}
+.afoot{margin-top:16px;padding-top:12px;gap:4px 14px;font-size:12.5px}
+}
