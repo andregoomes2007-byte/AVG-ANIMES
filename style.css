@@ -900,3 +900,55 @@ html.kb body{padding-bottom:0}
 .topdock .tsearch svg{top:11px}
 .topdock .topbar{padding-bottom:14px}
 }
+
+/* ===== banner do celular: só título e gêneros no alto; o resto fica em "Ver detalhes" ===== */
+.hgen{display:none}
+@media (max-width:700px){
+#feat .hero{min-height:480px}
+#feat .hero-in{justify-content:flex-start!important;align-items:flex-start!important;padding:20px 18px 0!important}
+#feat .hero-txt{width:100%;max-width:none}
+#feat .hero-meta,#feat .hero p,#feat .hero-st{display:none!important}
+#feat .hero h2{font-size:19px!important;line-height:1.15!important;margin:0 0 8px!important;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hgen{display:flex;flex-wrap:wrap;gap:5px;margin:0}
+.hgen span{padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+:root:not([data-theme="light"]) #feat .hero::after,#feat .hero::after{inset:0;height:auto;z-index:0;background:linear-gradient(180deg,rgba(6,11,31,.82) 0,rgba(6,11,31,.4) 24%,transparent 44%),linear-gradient(0deg,rgba(6,11,31,.9) 0,rgba(6,11,31,.4) 22%,transparent 40%)}
+}
+
+/* ===== cards mais limpos: capa, nota e título ===== */
+.cardw .info{padding:10px 4px 6px;gap:3px}
+.cardw .info h3{font-weight:700;font-size:15px;line-height:1.3;letter-spacing:.005em}
+.cardw .info p.myr{display:block;margin:0;font-size:11px;font-weight:700;color:#FBBF24}
+.cardw .cover .mal{background:rgba(6,11,31,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);color:#FFD23F;font-weight:700}
+.cardw .cover small{background:rgba(6,11,31,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14)}
+@media (hover:none){
+.cardw .eye,.cardw .lbtn,.cardw .eye[aria-pressed="true"]{width:22px;height:22px;border:0;box-shadow:none;background:rgba(6,11,31,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:.78}
+.cardw .eye svg,.cardw .lbtn svg{width:12px;height:12px}
+.cardw .eye[aria-pressed="true"],.cardw .lbtn.on{background:#2563EB;opacity:1}
+}
+@media (max-width:700px){.cardw .info h3{font-size:12px}}
+
+/* ===== banner com mais acabamento: barrinha de progresso na miniatura, troca com fade e movimento suave ===== */
+@keyframes hbgin{from{opacity:0}}
+@keyframes htxtin{from{opacity:0;transform:translateY(12px)}}
+@keyframes hop{from{opacity:0}}
+#hero[data-swap="1"] .hero-bg{animation:hbgin .9s ease both,zkb 22s ease-in-out infinite alternate}
+#hero[data-swap="1"] .hero-txt{animation:htxtin .7s cubic-bezier(.2,.8,.2,1) .12s both}
+#hero[data-swap="1"] .hero-cover{animation:hop .9s ease .2s both}
+#feat .hero-bg{will-change:transform}
+.hero-th::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--hi);border-radius:0 3px 3px 0;z-index:2;transition:width .25s}
+.hero-th.on::after{width:calc(var(--hp,0)*100%);transition:none}
+.hero-th{transition:opacity .3s,border-color .3s,transform .3s}
+.hero-th:hover{opacity:1;transform:translateY(-2px)}
+#feat .hero-arr button.hero-ring{width:34px;height:34px;margin-right:4px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#feat .hero-ring svg{display:none}
+#feat .hero-ring .hp{opacity:.95}
+#feat .hero-ring:hover{background:rgba(255,255,255,.26)}
+@media (max-width:700px){#feat .hero-arr button.hero-ring{width:30px;height:30px}}
+@media (prefers-reduced-motion:reduce){#hero[data-swap="1"] .hero-bg,#hero[data-swap="1"] .hero-txt,#hero[data-swap="1"] .hero-cover,#feat .hero-bg{animation:none!important}}
+
+/* ===== carregamento elegante ===== */
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+html.fx .cover img:not(.ld),html.fx .hero-th img:not(.ld),html.fx .mhead img:not(.ld){opacity:0}
+html.fx .cover img.ld,html.fx .hero-th img.ld,html.fx .mhead img.ld{opacity:1;transition:opacity .55s ease,transform .5s}
+html.fx .cover:has(img:not(.ld))::before,html.fx .hero-th:has(img:not(.ld))::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.17) 50%,transparent 70%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+@media (prefers-reduced-motion:reduce){html.fx .cover:has(img:not(.ld))::before,html.fx .hero-th:has(img:not(.ld))::before{animation:none}html.fx .cover img.ld,html.fx .hero-th img.ld,html.fx .mhead img.ld{transition:none}}
