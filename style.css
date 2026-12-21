@@ -847,3 +847,18 @@ html:has(.overlay.open),html:has(.overlay.open) body{overflow:hidden}
 
 /* ===== janelas nunca mais altas que a área visível (celulares com barras do navegador que sobem e descem) ===== */
 .modal{max-height:calc(100% - 8px);max-height:min(92vh,calc(100% - 8px))}
+
+/* ===== barra de navegação de baixo (só celular; no "Modo PC" a tela passa de 700px e ela some) ===== */
+.bnav{display:none}
+@media (max-width:700px){
+.topdock .nav{display:none}
+.bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.bnav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;border:0;border-radius:14px;background:none;color:var(--muted);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bnav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bnav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bnav button.on{color:var(--accent);background:color-mix(in srgb,var(--accent) 20%,transparent)}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.up{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+html.kb .bnav{display:none}
+html.kb body{padding-bottom:0}
+}
