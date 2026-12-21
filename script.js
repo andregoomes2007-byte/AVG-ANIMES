@@ -214,10 +214,10 @@ $("modal").innerHTML=`<div class="mhead">${art(a)}<button class="close" aria-lab
 }
 function closeModal(){$("ov").classList.remove("open");hashAnime(null)}
 
-$("q").addEventListener("input",e=>{const antes=query.trim();query=e.target.value;lim=60;renderGrid(1);if(!antes&&query.trim()&&scrollY>40)scrollTo({top:0,behavior:"smooth"})});
+let _qt;$("q").addEventListener("input",e=>{const antes=query.trim();query=e.target.value;lim=60;clearTimeout(_qt);_qt=setTimeout(()=>renderGrid(1),140);if(!antes&&query.trim()&&scrollY>40)scrollTo({top:0,behavior:"smooth"})});
 $("brand").onclick=()=>{document.querySelector('[data-nav="home"]').click();scrollTo({top:0,behavior:"smooth"})};
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;tab=b.dataset.t;lim=60;renderTabs();renderGrid(1)});
-$("grid").addEventListener("click",e=>{if(e.target.closest("[data-more]")){lim+=60;renderGrid(1);return}const s=e.target.closest("[data-seen]");if(s)return toggleSeen(+s.dataset.seen);const lb=e.target.closest("[data-later]");if(lb)return toggleLater(+lb.dataset.later);const c=e.target.closest("[data-i]");if(c)openModal(+c.dataset.i)});
+$("grid").addEventListener("click",e=>{if(e.target.closest("[data-more]")){lim+=60;renderGrid(0);return}const s=e.target.closest("[data-seen]");if(s)return toggleSeen(+s.dataset.seen);const lb=e.target.closest("[data-later]");if(lb)return toggleLater(+lb.dataset.later);const c=e.target.closest("[data-i]");if(c)openModal(+c.dataset.i)});
 $("ov").addEventListener("click",e=>{
 if(e.target===$("ov")||e.target.closest(".close"))return closeModal();
 const so=e.target.closest("[data-open]");if(so){cur=+so.dataset.open;mtab="similar";drawModal();$("ov").scrollTop=0;$("modal").scrollTop=0;return}
@@ -279,3 +279,20 @@ function draw(){const pc=isPc();b.hidden=false;b.textContent=pc?"Modo celular":"
 vp.content=pc?"width=1100, viewport-fit=cover":"width=device-width, initial-scale=1, viewport-fit=cover"}
 b.addEventListener("click",()=>{try{localStorage.setItem("layout",isPc()?"mobile":"pc")}catch(e){}draw()});
 draw()})();
+
+/* card "pré-selecionado" ao encostar o dedo (no mouse isso é feito pelo :hover no CSS) */
+(function(){let cur=null,tm=0;const off=()=>{clearTimeout(tm);if(cur){cur.classList.remove("sel");cur=null}};
+document.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;const w=e.target.closest&&e.target.closest(".cardw");if(!w||e.target.closest(".eye,.lbtn")){off();return}off();cur=w;w.classList.add("sel")},{passive:true});
+const soltar=()=>{clearTimeout(tm);tm=setTimeout(off,450)};
+document.addEventListener("pointerup",soltar,{passive:true});
+document.addEventListener("pointercancel",off,{passive:true});
+document.addEventListener("scroll",off,{passive:true,capture:true});
+})();
+
+/* engrenagem: janelinha de configurações gerais (tema e layout) */
+(function(){const b=$("cfg"),p=$("cfgp");if(!b||!p)return;
+const fecha=()=>{p.hidden=true;b.setAttribute("aria-expanded","false")};
+b.addEventListener("click",()=>{const abrir=p.hidden;p.hidden=!abrir;b.setAttribute("aria-expanded",String(abrir))});
+document.addEventListener("click",e=>{if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))fecha()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!p.hidden){fecha();b.focus()}});
+addEventListener("scroll",()=>{if(!p.hidden)fecha()},{passive:true})})();

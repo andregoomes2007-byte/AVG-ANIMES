@@ -862,3 +862,41 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 html.kb .bnav{display:none}
 html.kb body{padding-bottom:0}
 }
+
+/* ===== card pré-selecionado: borda branca + uma "mexidinha" (mouse: passar por cima; celular: encostar o dedo) ===== */
+:root{--selc:#fff}
+:root[data-theme="light"]{--selc:#0B1B4D}
+.cardw .card{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+@keyframes mexe{0%{transform:rotate(0) scale(1)}20%{transform:rotate(-1.8deg) scale(1.04)}45%{transform:rotate(1.5deg) scale(1.04)}70%{transform:rotate(-.7deg) scale(1.03)}100%{transform:rotate(0) scale(1.03)}}
+.cardw.sel .card,.cardw .card:focus-visible{border-color:var(--selc);box-shadow:0 0 0 2px var(--selc),0 0 22px color-mix(in srgb,var(--selc) 32%,transparent);transform:scale(1.03);animation:mexe .5s ease-out}
+.cardw .card:focus-visible{outline:0}
+@media (hover:hover){.cardw:hover .card{border-color:var(--selc);box-shadow:0 0 0 2px var(--selc),0 0 22px color-mix(in srgb,var(--selc) 32%,transparent);transform:scale(1.03);animation:mexe .5s ease-out}}
+@media (hover:none){.cardw:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.cardw.sel .card,.cardw:hover .card{animation:none!important}}
+/* folga nas fileiras para a borda do card selecionado não ser cortada */
+.rowsec .row{padding:12px 8px 14px;scroll-padding-inline:8px}
+
+/* ===== engrenagem + janelinha de configurações ===== */
+.cfgwrap{position:relative;flex:none}
+.topdock .tb.gear{width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center}
+.tb.gear svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.tb.gear:hover svg,.tb.gear[aria-expanded="true"] svg{transform:rotate(60deg)}
+.tb.gear[aria-expanded="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.cfgp{position:absolute;right:0;top:calc(100% + 10px);z-index:45;width:min(310px,calc(100vw - 24px));box-sizing:border-box;padding:14px 16px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:14px;animation:fade .15s}
+.cfgp[hidden]{display:none}
+.cfgp h3{margin:0;font-size:15px}
+.cfgrow{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.cfgrow>span{font-weight:700;font-size:14px;color:var(--ink)}
+.cfgrow small{display:block;margin-top:2px;font-weight:400;font-size:12px;color:var(--muted)}
+.cfgrow:has(#lay[hidden]){display:none}
+.topdock .cfgp .tb{padding:8px 14px;font-size:13px;white-space:nowrap}
+.topdock .cfgp .tswitch{font-size:15px;margin:0}
+@media (max-width:760px){
+.topdock .tb.gear{width:34px;height:34px}
+.tb.gear svg{width:19px;height:19px}
+/* a busca tinha 42 px dentro de uma caixa de 36 px e encostava no banner */
+.topdock .tsearch{height:40px}
+.topdock .tsearch input{height:40px}
+.topdock .tsearch svg{top:11px}
+.topdock .topbar{padding-bottom:14px}
+}
