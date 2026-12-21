@@ -603,15 +603,11 @@ select option:checked{background-color:var(--accent);color:var(--accent-ink,#fff
 /* círculo do tempo do banner (5 s): clique para pausar/retomar */
 .hero-arr{align-items:center}
 .hero-arr button.hero-ring{position:relative;width:38px;height:38px;padding:0;margin-right:6px;border:0;border-radius:50%;background:none;cursor:pointer;flex:none}
+.hero-arr span.hero-ring{display:block;position:relative;width:38px;height:38px;padding:0;margin-right:6px;border:0;border-radius:50%;background:none;cursor:default;pointer-events:none;flex:none}
 .hero-ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
 .hero-ring circle{fill:none;stroke-width:3.5}
 .hero-ring .rb{stroke:rgba(255,255,255,.3)}
 .hero-ring .rf{stroke:var(--hi);stroke-linecap:round;stroke-dasharray:94.25;stroke-dashoffset:94.25}
-.hero-ring .hp{position:absolute;inset:0;margin:auto;width:10px;height:12px;opacity:0;background:linear-gradient(90deg,#fff 0 3px,transparent 3px 7px,#fff 7px 10px)}
-.hero-ring:hover .hp,.hero-ring:focus-visible .hp{opacity:.9}
-.hero-ring.pz .hp{opacity:.9;background:none;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff}
-.hero-ring.pz .rf{opacity:.45}
-.hero-ring:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
 /* ===== celular: layout compacto (só vale em telas de até 760 px; o "Modo PC" não é afetado) ===== */
 @media (max-width:760px){
@@ -636,6 +632,7 @@ select option:checked{background-color:var(--accent);color:var(--accent-ink,#fff
 #feat .hero-arr{grid-column:2;grid-row:1;gap:6px;align-items:center}
 #feat .hero-arr button{width:30px;height:30px;border-radius:7px;font-size:17px}
 #feat .hero-arr button.hero-ring{width:30px;height:30px;margin-right:2px;border-radius:50%}
+#feat .hero-arr span.hero-ring{width:30px;height:30px;margin-right:2px;border-radius:50%}
 #feat .hero-ths{grid-column:1/-1;grid-row:2;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;overflow:visible}
 #feat .hero-th{flex:none;width:auto;border-width:1.5px;border-radius:5px}
 
@@ -935,15 +932,8 @@ html.kb body{padding-bottom:0}
 #hero[data-swap="1"] .hero-txt{animation:htxtin .7s cubic-bezier(.2,.8,.2,1) .12s both}
 #hero[data-swap="1"] .hero-cover{animation:hop .9s ease .2s both}
 #feat .hero-bg{will-change:transform}
-.hero-th::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--hi);border-radius:0 3px 3px 0;z-index:2;transition:width .25s}
-.hero-th.on::after{width:calc(var(--hp,0)*100%);transition:none}
 .hero-th{transition:opacity .3s,border-color .3s,transform .3s}
 .hero-th:hover{opacity:1;transform:translateY(-2px)}
-#feat .hero-arr button.hero-ring{width:34px;height:34px;margin-right:4px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-#feat .hero-ring svg{display:none}
-#feat .hero-ring .hp{opacity:.95}
-#feat .hero-ring:hover{background:rgba(255,255,255,.26)}
-@media (max-width:700px){#feat .hero-arr button.hero-ring{width:30px;height:30px}}
 @media (prefers-reduced-motion:reduce){#hero[data-swap="1"] .hero-bg,#hero[data-swap="1"] .hero-txt,#hero[data-swap="1"] .hero-cover,#feat .hero-bg{animation:none!important}}
 
 /* ===== carregamento elegante ===== */
