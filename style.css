@@ -1044,3 +1044,21 @@ html.fx .cover:has(img:not(.ld))::before,html.fx .hero-th:has(img:not(.ld))::bef
 /* Enquadramento sem distorcer a arte ou aplicar nitidez artificial. */
 #feat .hero-bg img,#feat .hero.hd .hero-bg img{object-position:var(--banner-position,50% 40%)}
 #feat .hero-th img{object-position:50% 40%;filter:none;transform:none}
+
+/* ===== celular: controles do banner compactos, sem espaço vazio e seção seguinte mais perto ===== */
+@media (max-width:700px){
+#feat .hero-bot{display:grid!important;grid-template-columns:minmax(0,1fr);gap:10px;padding:10px 16px 4px!important}
+#feat .hero-bot .hero-btns2{grid-column:1;grid-row:1;display:grid!important;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+#feat .hero-bot .hero-btns2 .hbtn{display:flex;align-items:center;justify-content:center;height:42px;padding:0 8px;font-size:14px;border-radius:12px;white-space:nowrap}
+#feat .hero-bot .hero-ths{grid-column:1;grid-row:2}
+/* anel e setas ficam no canto de baixo da imagem */
+#feat .hero-bot .hero-arr{position:absolute;right:10px;top:-40px;z-index:5;grid-column:auto;grid-row:auto;gap:6px}
+#feat .hero-arr button{width:28px;height:28px;border-radius:50%;background:rgba(6,11,31,.55);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:16px}
+#feat .hero-arr button.on{background:var(--hi);color:#04102E;border-color:var(--hi)}
+#feat .hero-arr span.hero-ring{width:28px;height:28px;margin:0;background:rgba(6,11,31,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#feat{margin-bottom:0}
+#rows{margin-top:0}
+#rows .rowsec:first-child{margin-top:0;padding-top:0}
+#rows .rowsec:first-child .rowhead{margin-top:2px}
+#rows .rowsec:first-child .rowhead .sec{margin-top:8px}
+}
