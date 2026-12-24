@@ -1045,20 +1045,29 @@ html.fx .cover:has(img:not(.ld))::before,html.fx .hero-th:has(img:not(.ld))::bef
 #feat .hero-bg img,#feat .hero.hd .hero-bg img{object-position:var(--banner-position,50% 40%)}
 #feat .hero-th img{object-position:50% 40%;filter:none;transform:none}
 
-/* ===== celular: controles do banner compactos, sem espaço vazio e seção seguinte mais perto ===== */
+/* ===== celular: a imagem se estende para baixo e os botões ficam dentro dela ===== */
 @media (max-width:700px){
-#feat .hero-bot{display:grid!important;grid-template-columns:minmax(0,1fr);gap:10px;padding:10px 16px 4px!important}
-#feat .hero-bot .hero-btns2{grid-column:1;grid-row:1;display:grid!important;grid-template-columns:1fr 1fr;gap:8px;width:100%}
-#feat .hero-bot .hero-btns2 .hbtn{display:flex;align-items:center;justify-content:center;height:42px;padding:0 8px;font-size:14px;border-radius:12px;white-space:nowrap}
-#feat .hero-bot .hero-ths{grid-column:1;grid-row:2}
-/* anel e setas ficam no canto de baixo da imagem */
-#feat .hero-bot .hero-arr{position:absolute;right:10px;top:-40px;z-index:5;grid-column:auto;grid-row:auto;gap:6px}
-#feat .hero-arr button{width:28px;height:28px;border-radius:50%;background:rgba(6,11,31,.55);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:16px}
+#feat .hero{grid-template-rows:calc(min(56.25vw,394px) + 64px) auto}
+#feat .hero-bg{aspect-ratio:auto!important;height:100%!important}
+#feat .hero-bot{display:contents!important}
+#feat .hero-bot .hero-btns2{grid-column:1;grid-row:1;align-self:end;justify-self:start;z-index:4;display:grid!important;grid-template-columns:1fr 1fr;gap:8px;width:calc(100% - 32px - 108px);margin:0 0 12px 16px}
+#feat .hero-bot .hero-btns2 .hbtn{display:flex;align-items:center;justify-content:center;height:40px;padding:0 6px;font-size:13.5px;border-radius:12px;white-space:nowrap}
+#feat .hero-bot .hero-arr{grid-column:1;grid-row:1;align-self:end;justify-self:end;position:static!important;z-index:4;margin:0 16px 18px 0;gap:6px}
+#feat .hero-arr button{width:28px;height:28px;border-radius:50%;background:rgba(11,13,18,.55);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:16px}
 #feat .hero-arr button.on{background:var(--hi);color:#04102E;border-color:var(--hi)}
-#feat .hero-arr span.hero-ring{width:28px;height:28px;margin:0;background:rgba(6,11,31,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#feat .hero-arr span.hero-ring{width:28px;height:28px;margin:0;background:rgba(11,13,18,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#feat .hero-bot .hero-ths{grid-column:1;grid-row:2;padding:10px 16px 4px}
+/* degradê de baixo, só para os botões ficarem legíveis sobre a imagem */
+#feat .hero::after,:root:not([data-theme="light"]) #feat .hero.hd::after,:root:not([data-theme="light"]) #feat .hero::after{inset:0 0 auto 0;bottom:auto;height:calc(min(56.25vw,394px) + 64px);z-index:2;background:linear-gradient(0deg,rgba(11,13,18,.88),rgba(11,13,18,.4) 26%,transparent 48%)}
 #feat{margin-bottom:0}
 #rows{margin-top:0}
 #rows .rowsec:first-child{margin-top:0;padding-top:0}
 #rows .rowsec:first-child .rowhead{margin-top:2px}
 #rows .rowsec:first-child .rowhead .sec{margin-top:8px}
+}
+@media (max-width:360px){
+#feat .hero-bot .hero-btns2{width:calc(100% - 24px - 96px);margin-left:12px;gap:6px}
+#feat .hero-bot .hero-btns2 .hbtn{font-size:12px;padding:0 4px}
+#feat .hero-bot .hero-arr{margin-right:12px;gap:4px}
+#feat .hero-arr button,#feat .hero-arr span.hero-ring{width:26px;height:26px}
 }
