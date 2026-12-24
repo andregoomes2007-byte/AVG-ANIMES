@@ -1005,14 +1005,42 @@ html.fx .cover:has(img:not(.ld))::before,html.fx .hero-th:has(img:not(.ld))::bef
 #feat .hero-in{flex:1 1 auto}
 }
 
-/* ===== banner do celular: sempre 16:9, a imagem preenche o quadro e o nome fica colado nela ===== */
-@media (max-width:700px){
-#feat .hero{display:flex!important;flex-direction:column;min-height:0!important;height:auto!important;margin-top:6px;overflow:hidden;-webkit-mask-image:none!important;mask-image:none!important}
-#feat .hero::before{display:none!important}
-#feat .hero-bg{position:relative!important;inset:auto!important;order:1;flex:none;width:100%;height:auto!important;aspect-ratio:16/9;transform:none!important;filter:none!important;overflow:hidden;background:var(--surface);-webkit-mask-image:none!important;mask-image:none!important}
-#feat .hero.hd .hero-bg img{position:absolute!important;inset:0;z-index:1;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;-webkit-mask-image:none!important;mask-image:none!important;animation:none!important}
-#feat .hero:not(.hd) .hero-bg img,#feat .hero:not(.hd) .hero-bg svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(2px)}
-#feat .hero-in{position:absolute!important;top:0;left:0;right:0;z-index:3;height:auto!important;flex:none!important;padding:14px 18px 0!important}
-:root:not([data-theme="light"]) #feat .hero::after,#feat .hero::after{inset:0 0 auto 0;bottom:auto;height:auto;aspect-ratio:16/9;z-index:2;background:linear-gradient(180deg,rgba(6,11,31,.78) 0,rgba(6,11,31,.3) 34%,transparent 58%)}
-#feat .hero-bot{order:2;position:relative;z-index:3;flex:none;padding:12px 18px 16px}
+/* Banners nítidos: sem ampliação animada nem filtros sobre a imagem original. */
+#feat .hero-bg{filter:none;transform:none;will-change:auto;animation:hbgin .6s ease both}
+#hero[data-swap="1"] .hero-bg{animation:hbgin .6s ease both}
+#feat .hero::before{display:none}
+
+/* Uma área única para todas as artes: sem mudar de tamanho conforme o anime.
+   A imagem preenche o espaço sem distorção; diferenças de proporção são recortadas. */
+#feat .hero-bg img,#feat .hero-bg svg,#feat .hero.hd .hero-bg img{inset:0;width:100%;height:100%;object-fit:cover;mask-image:none;-webkit-mask-image:none}
+@media (min-width:701px){
+  #feat .hero{height:clamp(430px,74vh,600px);min-height:0;max-height:600px}
+  #feat .hero-in{min-height:0;overflow:hidden}
+  #feat .hero-bot{flex:none}
+  #feat .hero h2{font-size:clamp(32px,4vw,64px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 }
+/* Celular: título no alto da arte, sem faixa vazia entre o nome e a imagem. */
+@media (max-width:700px){
+  #feat .hero{min-height:0;height:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:min(56.25vw,394px) auto;align-items:stretch;margin-top:0;mask-image:none;-webkit-mask-image:none;overflow:hidden}
+  #feat .hero-in{grid-column:1;grid-row:1;align-self:start;flex:none;width:100%;max-width:none;max-height:100%;overflow:hidden;margin:0;padding:14px 18px 28px!important;background:linear-gradient(180deg,rgba(6,11,31,.92),rgba(6,11,31,.55) 65%,transparent);animation:hbgin .6s ease both}
+  #feat .hero-txt{min-width:0}
+  #feat .hero h2{overflow-wrap:anywhere}
+  #feat .hero-bg{grid-column:1;grid-row:1;align-self:start;position:relative;inset:auto;width:100%;height:100%;min-height:0;aspect-ratio:16 / 9;flex:none;opacity:1;transform:none;background:var(--surface)}
+  #feat .hero-bg img,#feat .hero-bg svg,#feat .hero.hd .hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;mask-image:none;-webkit-mask-image:none;animation:none}
+  #feat .hero::after,:root:not([data-theme="light"]) #feat .hero.hd::after,:root:not([data-theme="light"]) #feat .hero::after{background:linear-gradient(0deg,var(--bg),transparent 12%);pointer-events:none}
+  #feat .hero-bot{grid-column:1;grid-row:2;flex:none;width:100%;max-width:none;padding:14px 18px 18px;gap:12px 8px}
+  #feat .hero-ths{min-width:0}
+  #feat .hero-th{min-width:0}
+}
+@media (max-width:360px){
+  #feat .hero-bot{grid-template-columns:minmax(0,1fr) auto;padding-inline:12px;column-gap:6px}
+  #feat .hero-bot .hero-btns2{gap:5px}
+  #feat .hero-bot .hero-btns2 .hbtn{padding:6px 8px;font-size:11px}
+  #feat .hero-arr{gap:4px}
+  #feat .hero-arr span.hero-ring{width:24px;height:24px;margin-right:0}
+  #feat .hero-arr button{width:28px;height:28px}
+}
+
+/* Enquadramento sem distorcer a arte ou aplicar nitidez artificial. */
+#feat .hero-bg img,#feat .hero.hd .hero-bg img{object-position:var(--banner-position,50% 40%)}
+#feat .hero-th img{object-position:50% 40%;filter:none;transform:none}
