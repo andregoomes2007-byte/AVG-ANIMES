@@ -1084,9 +1084,9 @@ html.fx .cover:has(img:not(.ld))::before,html.fx .hero-th:has(img:not(.ld))::bef
   :root:not([data-theme="light"]) body:has(#feat:not([hidden])) .topdock::before{
     content:"";position:absolute;inset:0;z-index:-1;
     background:rgba(11,13,18,.92);
-    animation:menu-escurece linear both;
-    animation-timeline:scroll();
-    animation-range:0 160px;
+       animation:menu-escurece linear both!important;
+    animation-timeline:scroll()!important;
+    animation-range:0 160px!important;
   }
 }
 }
