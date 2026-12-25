@@ -25,7 +25,7 @@ const ARQ_REL = path.join(RAIZ, 'relatorio-semanal.md');
 const APLICAR = process.argv.includes('--apply');
 const LIMITE = Number((process.argv.find(a => a.startsWith('--limite=')) || '').split('=')[1]) || Infinity;
 const MAX_MUDANCAS = Number(process.env.MAX_MUDANCAS || 60);   // trava de segurança
-const BASE = process.env.JIKAN_BASE || 'https://api.jikan.moe/v4';
+const BASE = process.env.JIKAN_BASE || 'https://api.tenrai.org/v1';
 const ESPERA = Number(process.env.DELAY_MS ?? 1100);           // a Jikan aceita ~60 pedidos por minuto
 const SIT = { 'Finished Airing': 'F', 'Currently Airing': 'A', 'Not yet aired': 'N' };
 const SIT_TXT = { F: 'Finalizado', A: 'Em exibição', N: 'Ainda não estreou' };
