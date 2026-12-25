@@ -1072,3 +1072,22 @@ html.fx .cover:has(img:not(.ld))::before,html.fx .hero-th:has(img:not(.ld))::bef
 #feat .hero-bot .hero-arr{margin-right:12px;gap:4px}
 #feat .hero-arr button,#feat .hero-arr span.hero-ring{width:20px;height:20px}
 }
+/* ===== Menu transparente na tela inicial (computador) ===== */
+@supports (animation-timeline:scroll()){
+@media (min-width:1101px){
+  :root:not([data-theme="light"]) body:has(#feat:not([hidden])) .topdock{
+    margin-bottom:-62px;
+    background:linear-gradient(180deg,rgba(6,11,31,.75),transparent)!important;
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+    border-bottom-color:transparent!important;
+  }
+  :root:not([data-theme="light"]) body:has(#feat:not([hidden])) .topdock::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:rgba(11,13,18,.92);
+    animation:menu-escurece linear both;
+    animation-timeline:scroll();
+    animation-range:0 160px;
+  }
+}
+}
+@keyframes menu-escurece{from{opacity:0}to{opacity:1}}
