@@ -1090,4 +1090,6 @@ html.fx .cover:has(img:not(.ld))::before,html.fx .hero-th:has(img:not(.ld))::bef
   }
 }
 }
+/* tira a capa grande da frente do carrossel */
+#feat .hero-cover{display:none!important}
 @keyframes menu-escurece{from{opacity:0}to{opacity:1}}
