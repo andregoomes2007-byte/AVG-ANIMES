@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 jobs:
   capas:
     runs-on: ubuntu-latest
@@ -19,3 +20,8 @@ jobs:
           git commit -m "Capas baixadas para o repositório"
           git pull --rebase
           git push
+
+      - name: Republicar o site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
