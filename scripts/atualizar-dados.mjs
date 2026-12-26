@@ -10,18 +10,18 @@
   sinopses, notas, traduções nem nos animes que você ajustou à mão no bloco CUR
   (exceto séries de 1 temporada com número fechado de episódios).
 
-  Uso:   node atualizar-dados.mjs            -> só simula e mostra o relatório
-         node atualizar-dados.mjs --apply    -> grava as mudanças
+  Uso:   node scripts/atualizar-dados.mjs            -> só simula e mostra o relatório
+         node scripts/atualizar-dados.mjs --apply    -> grava as mudanças
 */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const RAIZ = process.env.RAIZ_SITE || path.dirname(fileURLToPath(import.meta.url));   // o script fica na raiz do site, junto do dados.js
-const ARQ_DADOS = path.join(RAIZ, 'dados.js');
+const RAIZ = process.env.RAIZ_SITE || path.join(path.dirname(fileURLToPath(import.meta.url)), '..');   // o script fica em scripts/, a raiz do site é a pasta de cima
+const ARQ_DADOS = path.join(RAIZ, 'dados', 'dados.js');
 const ARQ_INDEX = path.join(RAIZ, 'index.html');
-const ARQ_CACHE = path.join(RAIZ, 'mal-ids.json');
-const ARQ_REL = path.join(RAIZ, 'relatorio-semanal.md');
+const ARQ_CACHE = path.join(RAIZ, 'dados', 'mal-ids.json');
+const ARQ_REL = path.join(RAIZ, 'dados', 'relatorio-semanal.md');
 const APLICAR = process.argv.includes('--apply');
 const LIMITE = Number((process.argv.find(a => a.startsWith('--limite=')) || '').split('=')[1]) || Infinity;
 const MAX_MUDANCAS = Number(process.env.MAX_MUDANCAS || 60);   // trava de segurança
