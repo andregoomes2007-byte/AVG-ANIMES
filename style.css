@@ -1093,3 +1093,6 @@ html.fx .cover:has(img:not(.ld))::before,html.fx .hero-th:has(img:not(.ld))::bef
 /* tira a capa grande da frente do carrossel */
 #feat .hero-cover{display:none!important}
 @keyframes menu-escurece{from{opacity:0}to{opacity:1}}
+
+/* meia estrela na sua nota */
+.stars .star.half{background:linear-gradient(90deg,#FBBF24 50%,#8A93A8 50%);-webkit-background-clip:text;background-clip:text;color:transparent!important}

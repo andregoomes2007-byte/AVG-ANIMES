@@ -171,7 +171,7 @@ function aplicar(m){
     if(r.C){if(!seen.has(i))seen.add(i);watching.delete(i);delete prog[i];dropLater(i)}
     else if(r.W){if(!seen.has(i)){watching.add(i);dropLater(i);if(r.ep>0||r.temp>1)setProg(i,r.ep,r.temp)}}
     else if(r.P){if(!seen.has(i)&&!watching.has(i))later.add(i)}
-    if(r.nota>0&&!rate[i])rate[i]=Math.max(1,Math.min(5,Math.round(r.nota/2)));
+    if(r.nota>0&&!rate[i])rate[i]=Math.max(.5,Math.min(5,Math.round(r.nota)/2));
   });
   saveSeen();saveWatch();saveLater();saveRate();saveProg();
   renderTabs();renderGrid(1);updateProg();
@@ -186,7 +186,7 @@ function erro(t){$("ires").innerHTML='<p class="ierr"></p>';$("ires").firstChild
 function mostrar(m){
   var r=resumo(m);pend=m;
   var h='<p class="ires-t"><b>'+r.achados+'</b> dos '+m.total+' itens da sua lista foram encontrados no catálogo.</p>';
-  h+='<ul class="ires-l"><li><b>'+r.c+'</b> vão para <b>Assistidos</b></li><li><b>'+r.w+'</b> para <b>Assistindo</b> (com a temporada e o episódio em que você parou)</li><li><b>'+r.p+'</b> para <b>Assistir mais tarde</b></li><li><b>'+r.n+'</b> notas (a nota de 10 vira estrelas de 1 a 5)</li></ul>';
+  h+='<ul class="ires-l"><li><b>'+r.c+'</b> vão para <b>Assistidos</b></li><li><b>'+r.w+'</b> para <b>Assistindo</b> (com a temporada e o episódio em que você parou)</li><li><b>'+r.p+'</b> para <b>Assistir mais tarde</b></li><li><b>'+r.n+'</b> notas (a nota de 10 vira estrelas de 0,5 a 5)</li></ul>';
   h+='<p class="note">Nada do que você já marcou aqui é apagado. Temporadas diferentes viram um anime só.</p>';
   if(m.fora.length){h+='<details class="ires-f"><summary>'+m.fora.length+' não encontrados (nomes diferentes ou fora do catálogo)</summary><ul></ul></details>'}
   h+='<div class="ires-b"><button type="button" class="fav on" id="iok"'+(r.achados?"":" disabled")+'>Importar agora</button><button type="button" class="fav" id="icancel">Cancelar</button></div>';
