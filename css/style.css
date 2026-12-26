@@ -1100,4 +1100,4 @@ html.fx .cover:has(img:not(.ld))::before,html.fx .hero-th:has(img:not(.ld))::bef
 }
 
 /* celular: sem setas no carrossel (dá para deslizar o dedo) */
-@media (max-width:700px){#feat .hero-arr button[data-heroprev],#feat .hero-arr button[data-heronext]{display:none}}
+@media (max-width:700px){#feat .hero-arr button[data-heroprev],#feat .hero-arr button[data-heronext]{display:none}#feat .hero{touch-action:pan-y pinch-zoom}}
