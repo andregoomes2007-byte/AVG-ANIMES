@@ -299,3 +299,8 @@ addEventListener("scroll",()=>{if(!p.hidden)fecha()},{passive:true})})();
 (function(){const R=document.documentElement,ok=e=>{const i=e.target;if(i&&i.tagName==="IMG")i.classList.add("ld")};
 document.addEventListener("load",ok,true);document.addEventListener("error",ok,true);
 document.querySelectorAll("img").forEach(i=>{if(i.complete)i.classList.add("ld")});R.classList.add("fx")})();
+
+// celular: deslizar o dedo no carrossel troca de anime
+{let x0=null,y0=0;
+$("hero").addEventListener("touchstart",e=>{x0=e.touches.length===1&&!e.target.closest(".hero-ths")?e.touches[0].clientX:null;y0=x0===null?0:e.touches[0].clientY},{passive:true});
+$("hero").addEventListener("touchend",e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;const b=$("hero").querySelector(dx<0?"[data-heronext]":"[data-heroprev]");if(b)b.click()},{passive:true});}

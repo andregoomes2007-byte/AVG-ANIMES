@@ -1098,3 +1098,6 @@ html.fx .cover:has(img:not(.ld))::before,html.fx .hero-th:has(img:not(.ld))::bef
 #feat .hero-bot{padding-bottom:8px}
 #rows .rowsec:first-child .rowhead .sec{margin-top:0}
 }
+
+/* celular: sem setas no carrossel (dá para deslizar o dedo) */
+@media (max-width:700px){#feat .hero-arr button[data-heroprev],#feat .hero-arr button[data-heronext]{display:none}}
