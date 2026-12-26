@@ -1104,6 +1104,6 @@ html.fx .cover:has(img:not(.ld))::before,html.fx .hero-th:has(img:not(.ld))::bef
 
 /* computador: banner mais alto e mostrando mais o topo da imagem */
 @media (min-width:701px){
-#feat .hero{height:clamp(500px,84vh,860px);max-height:860px}
+#feat .hero{height:clamp(440px,76vh,660px);max-height:660px}
 #feat .hero-bg img,#feat .hero.hd .hero-bg img{object-position:50% 12% !important}
 }
