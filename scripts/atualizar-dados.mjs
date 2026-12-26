@@ -61,7 +61,7 @@ async function jikan(rota) {
 
 /* ---------- ler o dados.js ---------- */
 const fonte = fs.readFileSync(ARQ_DADOS, 'utf8');
-const { A, META, CUR } = new Function(fonte + ';return {A,META,CUR}')();
+const { A, META, CUR, TR } = new Function(fonte + ';return {A,META,CUR,TR}')();
 const nA = A.length;
 
 /* ---------- identificação dos animes no MyAnimeList ---------- */
@@ -192,7 +192,7 @@ function aplicar(s, ops) {
 function esperado() {
   const M = JSON.parse(JSON.stringify(META)), C = JSON.parse(JSON.stringify(CUR));
   for (const o of ops) {
-    if (o.k === 'meta') M[o.t][o.campo] = o.valor; else if (o.k === 'cur') C[o.t] = o.valor; else M[o.t] = o.entrada;
+    if (o.k === 'meta') M[o.t][o.campo] = o.valor; else if (o.k === 'cur') C[o.t] = o.valor; else M[o.t] = TR[o.t] ? { ...o.entrada, y: TR[o.t] } : o.entrada;   // ao abrir o arquivo, a sinopse em português substitui a original
   }
   return { M, C };
 }
