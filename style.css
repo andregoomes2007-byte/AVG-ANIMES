@@ -1096,3 +1096,8 @@ html.fx .cover:has(img:not(.ld))::before,html.fx .hero-th:has(img:not(.ld))::bef
 
 /* meia estrela na sua nota */
 .stars .star.half{background:linear-gradient(90deg,#FBBF24 50%,#8A93A8 50%);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+
+/* capas: sem o botão de já assisti; o de assistir mais tarde some em quem você está assistindo */
+.cardw .eye{display:none!important}
+.cardw .lbtn{top:4px!important}
+.cardw.watching .lbtn{display:none!important}
