@@ -68,8 +68,8 @@ function stats(){var sv=[...seen],g={},ser=0,fil=0,eps=0;
   var rs=Object.values(rate).map(Number).filter(Boolean),avg=rs.length?(rs.reduce(function(x,y){return x+y},0)/rs.length).toFixed(1).replace(".",",")+" de 5":"-";
   var top=Object.keys(g).map(function(k){return[k,g[k]]}).sort(function(x,y){return y[1]-x[1]}).slice(0,4),mx=top.length?top[0][1]:1,pc=Math.round(seen.size/NV*100);
   function r(l,v){return'<div><dt>'+l+'</dt><dd>'+v+'</dd></div>'}
-  return'<div class="abig"><b>'+seen.size+'</b><span>animes assistidos</span></div>'+
-   '<dl class="akv">'+r("Séries",ser)+r("Filmes",fil)+r("Favoritos",favs.size)+r("Assistindo agora",watching.size)+r("Para assistir depois",later.size)+r("Animes avaliados",rs.length)+r("Sua nota média",avg)+r("Episódios (aprox.)",eps)+'</dl>'+
+  return'<div class="ahero"><div><b>'+seen.size+'</b><span>animes assistidos</span></div></div>'+
+   '<dl class="atiles">'+r("Séries",ser)+r("Filmes",fil)+r("Favoritos",favs.size)+r("Assistindo",watching.size)+r("Para depois",later.size)+r("Avaliados",rs.length)+r("Nota média",avg)+r("Episódios (aprox.)",eps)+'</dl>'+
    '<h3 class="sh">Gêneros que você mais assiste</h3>'+(top.length?top.map(function(t){return'<div class="agb"><span>'+t[0]+'</span><i style="width:'+Math.round(t[1]/mx*100)+'%"></i><em>'+t[1]+'</em></div>'}).join(""):'<p class="note">Marque o olhinho em alguns animes e volte aqui.</p>')}
 function viewAccount(tab){
   if(tab)tabNow=tab;

@@ -1104,3 +1104,12 @@ html.fx .cover:has(img:not(.ld))::before,html.fx .hero-th:has(img:not(.ld))::bef
 
 /* celular: sem setas no carrossel (dá para deslizar o dedo) */
 @media (max-width:700px){#feat .hero-arr button[data-heroprev],#feat .hero-arr button[data-heronext]{display:none}#feat .hero{touch-action:pan-y pinch-zoom}}
+
+/* estatísticas do perfil */
+.ahero{padding:16px;margin:0 0 10px;border-radius:14px;border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.ahero b{display:block;font-size:34px;line-height:1.1;color:var(--gold)}.ahero span{font-size:13px;opacity:.85}
+.atiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0}
+.atiles div{display:block;padding:10px 12px;border:1px solid color-mix(in srgb,var(--gold) 18%,transparent);border-radius:12px;background:color-mix(in srgb,var(--gold) 6%,transparent)}
+.atiles dt{font-size:12px;opacity:.75}
+.atiles dd{margin:4px 0 0;font-size:22px;font-weight:700;text-align:left}
+.authbox .agb i{height:6px;border-radius:3px}
