@@ -1101,3 +1101,9 @@ html.fx .cover:has(img:not(.ld))::before,html.fx .hero-th:has(img:not(.ld))::bef
 .cardw .eye{display:none!important}
 .cardw .lbtn{top:4px!important}
 .cardw.watching .lbtn{display:none!important}
+
+/* computador: banner mais alto e mostrando mais o topo da imagem */
+@media (min-width:701px){
+#feat .hero{height:clamp(500px,84vh,860px);max-height:860px}
+#feat .hero-bg img,#feat .hero.hd .hero-bg img{object-position:50% 12% !important}
+}
