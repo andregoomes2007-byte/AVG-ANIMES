@@ -29,6 +29,7 @@ function enhanceModal(){
     var cine=el("div","mcine");
     if(art)cine.appendChild(art.cloneNode(true));
     var bu=bannerUrl(a);if(bu){var bi=new Image();bi.alt="";bi.className="bn";bi.referrerPolicy="no-referrer";bi.onload=function(){bi.classList.add("on")};bi.src=bu;cine.appendChild(bi)}
+    else if(art&&art.tagName==="IMG"){var pc=cine.firstChild;pc.className="pc";upgrade(pc,a)}   // sem banner largo: a própria capa, nítida, ocupa o topo
     top.insertBefore(cine,top.firstChild);
     var IC={later:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',fav:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',seen:'<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>',share:'<circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8"/>'};
     act.querySelectorAll(".fav").forEach(function(b){
