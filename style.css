@@ -1107,3 +1107,9 @@ html.fx .cover:has(img:not(.ld))::before,html.fx .hero-th:has(img:not(.ld))::bef
 #feat .hero{height:clamp(440px,76vh,660px);max-height:660px}
 #feat .hero-bg img,#feat .hero.hd .hero-bg img{object-position:50% 12% !important}
 }
+
+/* computador: menos espaço entre as miniaturas e o Continue assistindo */
+@media (min-width:701px){
+#feat .hero-bot{padding-bottom:8px}
+#rows .rowsec:first-child .rowhead .sec{margin-top:0}
+}
