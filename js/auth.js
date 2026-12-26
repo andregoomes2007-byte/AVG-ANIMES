@@ -44,7 +44,9 @@ function nm(){return md().display_name||user.email.split("@")[0]}
 function avUrl(){var u=md().avatar_url||"";return u.indexOf(C.url+"/storage/v1/object/public/avatars/")===0?u:""}
 function presetOf(m){var n=m.avatar_preset;return Number.isInteger(n)&&PRE[n]?PRE[n]:null}
 function paint(el,p){el.textContent=p[0];el.style.background="linear-gradient(135deg,"+p[1]+","+p[2]+")"}
-function animeImg(){var t=md().avatar_anime;return t&&TOP.indexOf(t)>-1?capaSrc(t):""}
+function capaDe(t){var a=t&&A.find(function(x){return x.t===t&&!x.hid});return a?capaSrc(t)||a.img||"":""}
+function animeImg(){return capaDe(md().avatar_anime)}
+function banner(t){var el=$("abn"),u=capaDe(t);el.style.backgroundImage=u?'url("'+encodeURI(u)+'")':"";el.classList.toggle("on",!!u)}
 function ncol(){var n=md().name_color;return Number.isInteger(n)&&n>0&&NC[n]?NC[n]:""}
 function avEl(big){var u=avUrl(),ai=animeImg(),p=presetOf(md()),el;
   if(!u&&ai){el=document.createElement("img");el.src=ai;el.alt=""}
@@ -56,7 +58,7 @@ function paintBtn(){btn.textContent="";if(user){btn.appendChild(avEl(0));var sp=
 function cropSquare(file,cb,fail){
   createImageBitmap(file).then(function(bm){var n=Math.min(bm.width,bm.height),c=document.createElement("canvas");c.width=c.height=256;
     c.getContext("2d").drawImage(bm,(bm.width-n)/2,(bm.height-n)/2,n,n,0,0,256,256);c.toBlob(function(b){b?cb(b):fail()},"image/jpeg",.85)}).catch(fail)}
-function keep(){if($("adn"))dr={n:$("adn").value,b:$("abio").value,f:$("afa").value,c:csel}}
+function keep(){if($("adn"))dr={n:$("adn").value,b:$("abio").value,f:$("afa").value,bn:$("abnr").value,c:csel}}
 function upd(data,okMsg){return sb.auth.updateUser({data:data}).then(function(x){if(x.error){msg("Não foi possível salvar.");return}user=x.data.user;paintBtn();viewAccount();msg(okMsg,1)})}
 function badge(t,el){el.textContent="";var a=A.find(function(x){return x.t===t});if(!a)return;
   var k=document.createElement("span");k.className="avt";k.textContent=a.k||"★";k.style.background="linear-gradient(135deg,"+a.c[0]+","+a.c[1]+")";
@@ -75,22 +77,27 @@ function viewAccount(tab){
   var head='<div class="atabs"><button type="button" data-tab="p" class="'+(tabNow==="p"?"on":"")+'">Perfil</button><button type="button" data-tab="e" class="'+(tabNow==="e"?"on":"")+'">Estatísticas</button></div>';
   if(tabNow==="e"){keep();$("ab").innerHTML=head+stats()}
   else{
-    var d=dr||{n:m.display_name||"",b:m.bio||"",f:m.fav_anime||"",c:Number.isInteger(m.name_color)?m.name_color:0};dr=null;csel=d.c||0;
-    $("ab").innerHTML=head+'<div class="awho"><span id="avh"></span><div><div class="awn" id="wn"></div><div class="awb" id="wb"></div><div class="fb" id="fb"></div></div></div>'+
+    var d=dr||{n:m.display_name||"",b:m.bio||"",f:m.fav_anime||"",bn:m.banner_anime||"",c:Number.isInteger(m.name_color)?m.name_color:0};dr=null;csel=d.c||0;
+    $("ab").innerHTML=head+'<div id="abn" class="abn"><div class="awho"><span id="avh"></span><div><div class="awn" id="wn"></div><div class="awb" id="wb"></div><div class="fb" id="fb"></div></div></div></div>'+
+    '<h3 class="sh">Foto</h3>'+
     '<p class="alk"><button class="lnk" id="apic" type="button">Enviar foto</button><button class="lnk" id="arm" type="button">Remover foto</button><input id="afile" type="file" accept="image/jpeg,image/png,image/webp" hidden></p>'+
-    '<h3 class="sh">Capas de anime</h3><div class="pre" id="pre"></div>'+
-    '<label class="af">Nome de exibição<input id="adn" maxlength="30" autocomplete="nickname"></label><div class="ncs" id="ncs" role="group" aria-label="Cor do nome"></div>'+
+    '<div class="pre" id="pre"></div><label class="af">Ou a capa de qualquer anime<input id="aav" list="adl" maxlength="80" placeholder="Digite para buscar" autocomplete="off"></label>'+
+    '<h3 class="sh">Visual</h3><label class="af">Banner do perfil<input id="abnr" list="adl" maxlength="80" placeholder="Anime do fundo (vazio = sem banner)" autocomplete="off"></label><p class="note">Cor do nome</p><div class="ncs" id="ncs" role="group" aria-label="Cor do nome"></div>'+
+    '<h3 class="sh">Sobre você</h3>'+
+    '<label class="af">Nome de exibição<input id="adn" maxlength="30" autocomplete="nickname"></label>'+
     '<label class="af">Sobre você<textarea id="abio" maxlength="140" rows="2"></textarea></label>'+
     '<label class="af">Anime favorito<input id="afa" list="adl" maxlength="80" placeholder="Digite para buscar" autocomplete="off"></label><datalist id="adl"></datalist>'+
     '<button class="abtn" id="asave" type="button">Salvar perfil</button>'+
     '<div class="afoot"><span>Conectado como <b id="aem"></b></span><button class="lnk" id="aout" type="button">Sair</button><button class="lnk" id="adata" type="button">Baixar meus dados</button><a class="lnk" href="#" data-priv>Privacidade</a><button class="lnk danger" id="adel" type="button">Apagar conta</button></div>';
-    $("avh").appendChild(avEl(1));$("adn").value=d.n;$("abio").value=d.b;$("afa").value=d.f;$("aem").textContent=user.email;badge(d.f,$("fb"));
+    $("avh").appendChild(avEl(1));$("adn").value=d.n;$("abio").value=d.b;$("afa").value=d.f;$("abnr").value=d.bn;banner(d.bn);$("abnr").oninput=function(){banner(this.value)};$("aem").textContent=user.email;badge(d.f,$("fb"));
     $("wn").textContent=d.n||nm();$("wb").textContent=d.b;
     $("adn").oninput=function(){$("wn").textContent=this.value.trim()||nm()};$("abio").oninput=function(){$("wb").textContent=this.value};
     A.forEach(function(x){if(x.hid)return;var o=document.createElement("option");o.value=x.t;$("adl").appendChild(o)});
     TOP.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="pre1"+(m.avatar_anime===t&&!avUrl()?" on":"");b.title=t;b.setAttribute("aria-label",t);
       var cs=capaSrc(t);if(cs){var im=document.createElement("img");im.src=cs;im.alt="";b.appendChild(im)}else b.textContent=t.charAt(0);
-      b.onclick=function(){keep();sb.storage.from("avatars").remove([user.id+"/avatar.jpg"]).then(function(){upd({avatar_anime:t,avatar_url:null,avatar_preset:null},"Avatar atualizado!")})};$("pre").appendChild(b)});
+      b.onclick=function(){usarCapa(t)};$("pre").appendChild(b)});
+    function usarCapa(t){keep();sb.storage.from("avatars").remove([user.id+"/avatar.jpg"]).then(function(){upd({avatar_anime:t,avatar_url:null,avatar_preset:null},"Avatar atualizado!")})}
+    $("aav").onchange=function(){if(capaDe(this.value))usarCapa(this.value)};
     NC.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.className="nc"+(i===csel?" on":"");b.setAttribute("aria-label",i?"Cor "+i:"Cor padrão");if(c)b.style.background=c;else b.textContent="A";
       b.onclick=function(){csel=i;$("wn").style.color=c;document.querySelectorAll(".nc").forEach(function(x,j){x.classList.toggle("on",j===i)})};$("ncs").appendChild(b)});
     $("wn").style.color=NC[csel]||"";
@@ -107,8 +114,9 @@ function viewAccount(tab){
       },function(){msg("Não consegui ler essa imagem.")})};
     $("arm").onclick=function(){keep();sb.storage.from("avatars").remove([user.id+"/avatar.jpg"]).then(function(){upd({avatar_url:null,avatar_preset:null,avatar_anime:null},"Foto removida.")})};
     $("asave").onclick=function(){var n=$("adn").value.trim().slice(0,30),b=$("abio").value.trim().slice(0,140),f=$("afa").value.trim();
-      if(f&&!A.some(function(x){return x.t===f}))return msg("Escolha um anime da lista de sugestões.");
-      sb.auth.updateUser({data:{display_name:n||null,bio:b||null,fav_anime:f||null,name_color:csel||null}}).then(function(x){if(x.error)return msg("Não foi possível salvar.");user=x.data.user;paintBtn();msg("Perfil salvo!",1)})};
+      var bn=$("abnr").value.trim();
+      if([f,bn].some(function(v){return v&&!A.some(function(x){return x.t===v})}))return msg("Escolha um anime da lista de sugestões.");
+      sb.auth.updateUser({data:{display_name:n||null,bio:b||null,fav_anime:f||null,banner_anime:bn||null,name_color:csel||null}}).then(function(x){if(x.error)return msg("Não foi possível salvar.");user=x.data.user;paintBtn();msg("Perfil salvo!",1)})};
     $("aout").onclick=function(){sb.auth.signOut()};
     $("adata").onclick=function(){var t=function(a){return a.map(function(i){return A[i]&&A[i].t}).filter(Boolean)},
       d={email:user.email,perfil:md(),favoritos:t([...favs]),assistidos:t([...seen]),assistindo:t([...watching]),assistir_mais_tarde:t([...later]),onde_parei:Object.keys(prog).map(function(k){return{anime:A[k]&&A[k].t,temporada:prog[k][2]||1,episodio:prog[k][0]}}),notas:Object.keys(rate).map(function(k){return{anime:A[k]&&A[k].t,nota:rate[k]}})},
