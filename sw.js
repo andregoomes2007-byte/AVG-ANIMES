@@ -39,12 +39,14 @@ self.addEventListener("fetch",e=>{
   else if(u.origin===location.origin||u.hostname==="cdn.jsdelivr.net"||u.hostname==="fonts.googleapis.com")e.respondWith(redePrimeiro(req,u));
 });
 
-// só no aplicativo: baixa todas as capas (cerca de 21 MB) para aparecerem sem internet
+// só no aplicativo: baixa todas as capas e os banners do carrossel para aparecerem sem internet
 self.addEventListener("message",e=>{if(e.data!=="baixar-capas")return;
   e.waitUntil((async()=>{
-    const c=await caches.open(BASE),d=await c.match(new URL("dados/dados.js",location.href).href);if(!d)return;
-    const nomes=[...new Set((await d.text()).match(/\d+\.webp/g)||[])];
-    for(let i=0;i<nomes.length;i+=8)await Promise.all(nomes.slice(i,i+8).map(async n=>{
-      const url=new URL("capas/"+n,location.href).href;
+    const c=await caches.open(BASE),lista=[];
+    for(const [arq,re] of [["dados/dados.js",/\d+\.webp/g],["dados/hdmap.js",/banners\/\d+\.webp/g]]){
+      const d=await c.match(new URL(arq,location.href).href);if(!d)continue;
+      for(const n of new Set((await d.text()).match(re)||[]))lista.push(n.includes("/")?n:"capas/"+n)}
+    for(let i=0;i<lista.length;i+=8)await Promise.all(lista.slice(i,i+8).map(async n=>{
+      const url=new URL(n,location.href).href;
       if(!await c.match(url)){const r=await fetch(url).catch(()=>null);if(r&&r.ok)await c.put(url,r)}}));
   })())});

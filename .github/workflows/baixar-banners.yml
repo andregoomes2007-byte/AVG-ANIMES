@@ -1,0 +1,27 @@
+name: Baixar banners
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  banners:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: python3 scripts/baixar-banners.py
+      - name: Publicar os banners
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add banners dados/hdmap.js index.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Banners do carrossel salvos no repositório"
+          git pull --rebase
+          git push
+
+      - name: Republicar o site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
