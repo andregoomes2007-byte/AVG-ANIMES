@@ -1,0 +1,412 @@
+# Inspeção de temporadas e episódios
+
+Séries consultadas: 444 | iguais ao site: 43
+
+## Diferentes do site (4)
+- One Piece: site 0 temp. / mais de 1.100 ep. → encontrado 1 temp. / 1180 ep. (em exibição)
+- Trigun Stampede: site 1 temp. / 12 ep. → encontrado 2 temp. / 24 ep.
+- Detective Conan: site 0 temp. / mais de 1.100 ep. → encontrado 1 temp. / 1215 ep. (em exibição)
+- Rascal Does Not Dream of Bunny Girl Senpai: site 1 temp. / 13 ep. → encontrado 2 temp. / 26 ep.
+
+## Sem temporadas no site: sugestão (326)
+- One Punch Man: site ? temp. / 12 ep. → encontrado 3 temp. / 36 ep. (há temporada anunciada)
+- Demon Slayer: site ? temp. / 26 ep. → encontrado 5 temp. / 63 ep.
+- Jujutsu Kaisen: site ? temp. / 24 ep. → encontrado 3 temp. / 59 ep. (há temporada anunciada)
+- Chainsaw Man: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep. (há temporada anunciada)
+- My Hero Academia: site ? temp. / 13 ep. → encontrado 8 temp. / 170 ep.
+- Black Clover: site ? temp. / 170 ep. → encontrado 2 temp. / 183 ep. (há temporada anunciada)
+- Sword Art Online: site ? temp. / 25 ep. → encontrado 5 temp. / 96 ep.
+- Konosuba: site ? temp. / 10 ep. → encontrado 3 temp. / 31 ep. (há temporada anunciada)
+- Mob Psycho 100: site ? temp. / 12 ep. → encontrado 3 temp. / 37 ep.
+- Berserk: site ? temp. / 25 ep. → encontrado 3 temp. / 49 ep.
+- Gundam: The Witch from Mercury: site ? temp. / 12 ep. → encontrado 2 temp. / 24 ep.
+- Blue Exorcist: site ? temp. / 25 ep. → encontrado 5 temp. / 73 ep.
+- D.Gray-man: site ? temp. / 103 ep. → encontrado 2 temp. / 116 ep.
+- Gintama: site ? temp. / 201 ep. → encontrado 8 temp. / 367 ep.
+- A Place Further Than the Universe: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- Made in Abyss: site ? temp. / 13 ep. → encontrado 2 temp. / 25 ep.
+- Psycho-Pass: site ? temp. / 22 ep. → encontrado 4 temp. / 44 ep.
+- Terror in Resonance: site ? temp. / 11 ep. → encontrado 1 temp. / 11 ep.
+- Higurashi: When They Cry: site ? temp. / 26 ep. → encontrado 4 temp. / 89 ep.
+- Junji Ito Collection: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Hell's Paradise: site ? temp. / 13 ep. → encontrado 2 temp. / 25 ep.
+- Dorohedoro: site ? temp. / 12 ep. → encontrado 2 temp. / 23 ep.
+- Kaiju No. 8: site ? temp. / 12 ep. → encontrado 2 temp. / 23 ep.
+- Solo Leveling: site ? temp. / 12 ep. → encontrado 2 temp. / 25 ep.
+- Dandadan: site ? temp. / 12 ep. → encontrado 2 temp. / 24 ep. (há temporada anunciada)
+- Oshi no Ko: site ? temp. / 11 ep. → encontrado 3 temp. / 35 ep. (há temporada anunciada)
+- Bocchi the Rock!: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep. (há temporada anunciada)
+- Lycoris Recoil: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- Cyberpunk: Edgerunners: site ? temp. / 10 ep. → encontrado 2 temp. / 20 ep.
+- Blue Lock: site ? temp. / 24 ep. → encontrado 2 temp. / 38 ep. (há temporada anunciada)
+- Kuroko's Basketball: site ? temp. / 25 ep. → encontrado 3 temp. / 75 ep.
+- Hajime no Ippo: site ? temp. / 75 ep. → encontrado 3 temp. / 126 ep.
+- Yuri!!! on Ice: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Ping Pong the Animation: site ? temp. / 11 ep. → encontrado 1 temp. / 11 ep.
+- Captain Tsubasa: site ? temp. / 128 ep. → encontrado 3 temp. / 227 ep.
+- Run with the Wind: site ? temp. / 23 ep. → encontrado 1 temp. / 23 ep.
+- Given: site ? temp. / 11 ep. → encontrado 1 temp. / 11 ep.
+- Banana Fish: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Yona of the Dawn: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Ouran High School Host Club: site ? temp. / 26 ep. → encontrado 1 temp. / 26 ep.
+- Kamisama Kiss: site ? temp. / 13 ep. → encontrado 2 temp. / 25 ep.
+- Skip and Loafer: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep. (há temporada anunciada)
+- My Love Story!!: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Lovely Complex: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Maid Sama!: site ? temp. / 26 ep. → encontrado 1 temp. / 26 ep.
+- Nana: site ? temp. / 47 ep. → encontrado 1 temp. / 47 ep.
+- Kimi ni Todoke: site ? temp. / 25 ep. → encontrado 3 temp. / 42 ep.
+- Wotakoi: site ? temp. / 11 ep. → encontrado 1 temp. / 11 ep.
+- Rent-a-Girlfriend: site ? temp. / 12 ep. → encontrado 5 temp. / 60 ep. (há temporada anunciada)
+- The Quintessential Quintuplets: site ? temp. / 12 ep. → encontrado 2 temp. / 24 ep.
+- Domestic Girlfriend: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Nisekoi: site ? temp. / 20 ep. → encontrado 2 temp. / 32 ep.
+- Love, Chunibyo & Other Delusions: site ? temp. / 12 ep. → encontrado 2 temp. / 24 ep.
+- Plastic Memories: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- Mushishi: site ? temp. / 26 ep. → encontrado 3 temp. / 46 ep.
+- Natsume's Book of Friends: site ? temp. / 13 ep. → encontrado 7 temp. / 86 ep.
+- Barakamon: site ? temp. / 12 ep. → encontrado 2 temp. / 24 ep.
+- Yuru Camp: site ? temp. / 12 ep. → encontrado 3 temp. / 37 ep. (há temporada anunciada)
+- Non Non Biyori: site ? temp. / 12 ep. → encontrado 3 temp. / 36 ep.
+- Aria the Animation: site ? temp. / 13 ep. → encontrado 3 temp. / 52 ep.
+- K-On!: site ? temp. / 13 ep. → encontrado 2 temp. / 39 ep.
+- Lucky Star: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Nichijou: site ? temp. / 26 ep. → encontrado 1 temp. / 26 ep.
+- Silver Spoon: site ? temp. / 11 ep. → encontrado 2 temp. / 22 ep.
+- Grand Blue: site ? temp. / 12 ep. → encontrado 3 temp. / 36 ep. (há temporada anunciada)
+- Asobi Asobase: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Prison School: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- The Disastrous Life of Saiki K.: site ? temp. / 120 ep. → encontrado 3 temp. / 150 ep.
+- Kaiji: site ? temp. / 26 ep. → encontrado 2 temp. / 52 ep.
+- No Game No Life: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Overlord: site ? temp. / 13 ep. → encontrado 4 temp. / 52 ep.
+- Log Horizon: site ? temp. / 25 ep. → encontrado 3 temp. / 62 ep.
+- The Rising of the Shield Hero: site ? temp. / 25 ep. → encontrado 4 temp. / 62 ep. (há temporada anunciada)
+- Re:Creators: site ? temp. / 22 ep. → encontrado 1 temp. / 22 ep.
+- The Eminence in Shadow: site ? temp. / 20 ep. → encontrado 2 temp. / 32 ep.
+- Ascendance of a Bookworm: site ? temp. / 14 ep. → encontrado 4 temp. / 60 ep. (há temporada anunciada)
+- Ranking of Kings: site ? temp. / 23 ep. → encontrado 1 temp. / 23 ep.
+- Delicious in Dungeon: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep. (há temporada anunciada)
+- The Apothecary Diaries: site ? temp. / 24 ep. → encontrado 3 temp. / 60 ep. (há temporada anunciada)
+- Spice and Wolf: site ? temp. / 13 ep. → encontrado 2 temp. / 25 ep.
+- Girls' Last Tour: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Planetes: site ? temp. / 26 ep. → encontrado 1 temp. / 26 ep.
+- Space Brothers: site ? temp. / 99 ep. → encontrado 1 temp. / 99 ep.
+- Space Dandy: site ? temp. / 13 ep. → encontrado 2 temp. / 26 ep.
+- Outlaw Star: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Full Metal Panic!: site ? temp. / 24 ep. → encontrado 3 temp. / 49 ep.
+- Knights of Sidonia: site ? temp. / 12 ep. → encontrado 2 temp. / 24 ep.
+- Vivy: Fluorite Eye's Song: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- Eden of the East: site ? temp. / 11 ep. → encontrado 1 temp. / 11 ep.
+- Serial Experiments Lain: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- Ergo Proxy: site ? temp. / 23 ep. → encontrado 1 temp. / 23 ep.
+- Ghost in the Shell: Stand Alone Complex: site ? temp. / 26 ep. → encontrado 4 temp. / 76 ep.
+- Paranoia Agent: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- Haibane Renmei: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- Revolutionary Girl Utena: site ? temp. / 39 ep. → encontrado 1 temp. / 39 ep.
+- Sailor Moon: site ? temp. / 46 ep. → encontrado 5 temp. / 200 ep.
+- Little Witch Academia: site ? temp. / 25 ep. → encontrado 1 temp. / 25 ep.
+- Baccano!: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- Durarara!!: site ? temp. / 24 ep. → encontrado 4 temp. / 60 ep.
+- Black Lagoon: site ? temp. / 12 ep. → encontrado 2 temp. / 24 ep.
+- Golden Kamuy: site ? temp. / 12 ep. → encontrado 5 temp. / 62 ep.
+- Kingdom: site ? temp. / 38 ep. → encontrado 6 temp. / 155 ep.
+- Magi: site ? temp. / 25 ep. → encontrado 3 temp. / 63 ep.
+- Yu Yu Hakusho: site ? temp. / 112 ep. → encontrado 1 temp. / 112 ep.
+- Yu-Gi-Oh!: site ? temp. / 224 ep. → encontrado 4 temp. / 585 ep.
+- Pokémon: site ? temp. / 276 ep. → encontrado 12 temp. / 1234 ep.
+- Digimon Adventure: site ? temp. / 54 ep. → encontrado 3 temp. / 109 ep.
+- Doraemon: site ? temp. / 1787 ep. → encontrado 3 temp. / 2034 ep. (em exibição)
+- Crayon Shin-chan: site ? temp. / 0 ep. → encontrado 1 temp. / 200 ep. (em exibição)
+- Ranma ½: site ? temp. / 161 ep. → encontrado 1 temp. / 161 ep.
+- Urusei Yatsura: site ? temp. / 195 ep. → encontrado 1 temp. / 195 ep.
+- My Teen Romantic Comedy SNAFU: site ? temp. / 13 ep. → encontrado 3 temp. / 38 ep.
+- Classroom of the Elite: site ? temp. / 12 ep. → encontrado 4 temp. / 54 ep. (há temporada anunciada)
+- Kakegurui: site ? temp. / 12 ep. → encontrado 2 temp. / 24 ep.
+- Danganronpa: The Animation: site ? temp. / 13 ep. → encontrado 3 temp. / 36 ep.
+- Zom 100: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Hell Girl: site ? temp. / 26 ep. → encontrado 4 temp. / 84 ep.
+- Ghost Stories: site ? temp. / 19 ep. → encontrado 1 temp. / 19 ep.
+- Shiki: site ? temp. / 22 ep. → encontrado 1 temp. / 22 ep.
+- Mononoke: site ? temp. / 12 ep. → encontrado 2 temp. / 23 ep.
+- Moribito: Guardian of the Spirit: site ? temp. / 26 ep. → encontrado 1 temp. / 26 ep.
+- Odd Taxi: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- Sonny Boy: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Kids on the Slope: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Nodame Cantabile: site ? temp. / 23 ep. → encontrado 3 temp. / 45 ep.
+- Princess Jellyfish: site ? temp. / 11 ep. → encontrado 1 temp. / 11 ep.
+- Usagi Drop: site ? temp. / 11 ep. → encontrado 1 temp. / 11 ep.
+- Sound! Euphonium: site ? temp. / 13 ep. → encontrado 3 temp. / 39 ep.
+- Miss Kobayashi's Dragon Maid: site ? temp. / 13 ep. → encontrado 2 temp. / 25 ep.
+- Is the Order a Rabbit?: site ? temp. / 12 ep. → encontrado 3 temp. / 36 ep.
+- Cells at Work!: site ? temp. / 13 ep. → encontrado 2 temp. / 21 ep.
+- Bungo Stray Dogs: site ? temp. / 12 ep. → encontrado 5 temp. / 60 ep.
+- Black Butler: site ? temp. / 24 ep. → encontrado 5 temp. / 70 ep.
+- Seraph of the End: site ? temp. / 12 ep. → encontrado 2 temp. / 24 ep.
+- Tokyo Revengers: site ? temp. / 24 ep. → encontrado 4 temp. / 63 ep.
+- Land of the Lustrous: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Dororo: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Great Pretender: site ? temp. / 23 ep. → encontrado 2 temp. / 27 ep.
+- 91 Days: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Claymore: site ? temp. / 26 ep. → encontrado 1 temp. / 26 ep.
+- Heavenly Delusion: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- Wind Breaker: site ? temp. / 13 ep. → encontrado 2 temp. / 25 ep.
+- Blue Box: site ? temp. / 25 ep. → encontrado 2 temp. / 36 ep. (em exibição)
+- Mashle: site ? temp. / 12 ep. → encontrado 2 temp. / 24 ep. (há temporada anunciada)
+- Shaman King: site ? temp. / 64 ep. → encontrado 1 temp. / 64 ep.
+- Blood Blockade Battlefront: site ? temp. / 12 ep. → encontrado 2 temp. / 24 ep.
+- Katekyo Hitman Reborn!: site ? temp. / 203 ep. → encontrado 1 temp. / 203 ep.
+- Beelzebub: site ? temp. / 60 ep. → encontrado 1 temp. / 60 ep.
+- Zatch Bell!: site ? temp. / 150 ep. → encontrado 1 temp. / 150 ep.
+- Edens Zero: site ? temp. / 25 ep. → encontrado 2 temp. / 50 ep.
+- Undead Unluck: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep. (há temporada anunciada)
+- Tower of God: site ? temp. / 13 ep. → encontrado 3 temp. / 39 ep.
+- The God of High School: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- Noblesse: site ? temp. / 13 ep. → encontrado 2 temp. / 14 ep.
+- Ao Ashi: site ? temp. / 24 ep. → encontrado 2 temp. / 36 ep. (há temporada anunciada)
+- Major: site ? temp. / 26 ep. → encontrado 8 temp. / 204 ep.
+- Eyeshield 21: site ? temp. / 145 ep. → encontrado 1 temp. / 145 ep.
+- The Prince of Tennis: site ? temp. / 178 ep. → encontrado 6 temp. / 232 ep.
+- Days: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Giant Killing: site ? temp. / 26 ep. → encontrado 1 temp. / 26 ep.
+- Beyblade: site ? temp. / 51 ep. → encontrado 3 temp. / 154 ep.
+- Inazuma Eleven: site ? temp. / 127 ep. → encontrado 4 temp. / 268 ep.
+- Yo-kai Watch: site ? temp. / 214 ep. → encontrado 5 temp. / 460 ep.
+- Mobile Suit Gundam Wing: site ? temp. / 49 ep. → encontrado 1 temp. / 49 ep.
+- Mobile Suit Gundam SEED: site ? temp. / 50 ep. → encontrado 2 temp. / 100 ep.
+- Mobile Suit Gundam 00: site ? temp. / 25 ep. → encontrado 2 temp. / 50 ep.
+- Gundam: Iron-Blooded Orphans: site ? temp. / 25 ep. → encontrado 2 temp. / 50 ep.
+- Eureka Seven: site ? temp. / 50 ep. → encontrado 3 temp. / 79 ep.
+- RahXephon: site ? temp. / 26 ep. → encontrado 1 temp. / 26 ep.
+- The Vision of Escaflowne: site ? temp. / 26 ep. → encontrado 1 temp. / 26 ep.
+- Voltes V: site ? temp. / 40 ep. → encontrado 1 temp. / 40 ep.
+- Mazinger Z: site ? temp. / 92 ep. → encontrado 2 temp. / 148 ep.
+- UFO Robot Grendizer: site ? temp. / 74 ep. → encontrado 1 temp. / 74 ep.
+- Tsuki ga Kirei: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Say I Love You: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- Orange: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- ReLIFE: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- Ao Haru Ride: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Tonikaku Kawaii: site ? temp. / 12 ep. → encontrado 3 temp. / 28 ep.
+- The Dangers in My Heart: site ? temp. / 12 ep. → encontrado 2 temp. / 25 ep. (há temporada anunciada)
+- Komi Can't Communicate: site ? temp. / 12 ep. → encontrado 2 temp. / 24 ep.
+- Nagi no Asukara: site ? temp. / 26 ep. → encontrado 1 temp. / 26 ep.
+- Hanasaku Iroha: site ? temp. / 26 ep. → encontrado 1 temp. / 26 ep.
+- Golden Time: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- School Days: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Date A Live: site ? temp. / 12 ep. → encontrado 5 temp. / 58 ep.
+- Love Live! School Idol Project: site ? temp. / 13 ep. → encontrado 4 temp. / 52 ep.
+- Princess Tutu: site ? temp. / 38 ep. → encontrado 1 temp. / 38 ep.
+- Mermaid Melody Pichi Pichi Pitch: site ? temp. / 52 ep. → encontrado 2 temp. / 91 ep.
+- Magic Knight Rayearth: site ? temp. / 20 ep. → encontrado 2 temp. / 49 ep.
+- Tokyo Mew Mew: site ? temp. / 52 ep. → encontrado 1 temp. / 52 ep.
+- Magical Girl Lyrical Nanoha: site ? temp. / 13 ep. → encontrado 4 temp. / 64 ep.
+- Pretty Cure: site ? temp. / 49 ep. → encontrado 2 temp. / 96 ep.
+- Cutie Honey: site ? temp. / 25 ep. → encontrado 1 temp. / 25 ep.
+- Ojamajo Doremi: site ? temp. / 51 ep. → encontrado 4 temp. / 201 ep.
+- Fushigi Yuugi: site ? temp. / 52 ep. → encontrado 1 temp. / 52 ep.
+- Kyo Kara Maoh!: site ? temp. / 78 ep. → encontrado 2 temp. / 117 ep.
+- Gakuen Alice: site ? temp. / 26 ep. → encontrado 1 temp. / 26 ep.
+- Gabriel DropOut: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Pop Team Epic: site ? temp. / 12 ep. → encontrado 2 temp. / 23 ep.
+- Excel Saga: site ? temp. / 26 ep. → encontrado 1 temp. / 26 ep.
+- Hayate the Combat Butler: site ? temp. / 52 ep. → encontrado 4 temp. / 101 ep.
+- The Melancholy of Haruhi Suzumiya: site ? temp. / 14 ep. → encontrado 2 temp. / 28 ep.
+- Hidamari Sketch: site ? temp. / 12 ep. → encontrado 4 temp. / 49 ep.
+- Sgt. Frog: site ? temp. / 358 ep. → encontrado 1 temp. / 358 ep.
+- Chi's Sweet Home: site ? temp. / 104 ep. → encontrado 5 temp. / 296 ep.
+- Monthly Girls' Nozaki-kun: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Hinamatsuri: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Goblin Slayer: site ? temp. / 12 ep. → encontrado 2 temp. / 24 ep.
+- Is It Wrong to Try to Pick Up Girls in a Dungeon?: site ? temp. / 13 ep. → encontrado 6 temp. / 74 ep. (há temporada anunciada)
+- Isekai Quartet: site ? temp. / 12 ep. → encontrado 3 temp. / 35 ep.
+- Saga of Tanya the Evil: site ? temp. / 12 ep. → encontrado 2 temp. / 24 ep.
+- Grimgar of Fantasy and Ash: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- The Devil Is a Part-Timer!: site ? temp. / 13 ep. → encontrado 3 temp. / 37 ep.
+- The Twelve Kingdoms: site ? temp. / 45 ep. → encontrado 1 temp. / 45 ep.
+- The Irregular at Magic High School: site ? temp. / 26 ep. → encontrado 3 temp. / 52 ep.
+- A Certain Magical Index: site ? temp. / 24 ep. → encontrado 3 temp. / 74 ep.
+- A Certain Scientific Railgun: site ? temp. / 24 ep. → encontrado 3 temp. / 73 ep. (há temporada anunciada)
+- Fate/Apocrypha: site ? temp. / 25 ep. → encontrado 1 temp. / 25 ep.
+- Fate/Grand Order: Babylonia: site ? temp. / 21 ep. → encontrado 1 temp. / 21 ep.
+- Darker than Black: site ? temp. / 25 ep. → encontrado 2 temp. / 37 ep.
+- Guilty Crown: site ? temp. / 22 ep. → encontrado 1 temp. / 22 ep.
+- Akudama Drive: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Spy Classroom: site ? temp. / 12 ep. → encontrado 2 temp. / 24 ep.
+- Ghost Hunt: site ? temp. / 25 ep. → encontrado 1 temp. / 25 ep.
+- Master Keaton: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Pluto: site ? temp. / 8 ep. → encontrado 1 temp. / 8 ep.
+- Maison Ikkoku: site ? temp. / 96 ep. → encontrado 1 temp. / 96 ep.
+- Touch: site ? temp. / 101 ep. → encontrado 1 temp. / 101 ep.
+- Cat's Eye: site ? temp. / 73 ep. → encontrado 1 temp. / 73 ep.
+- City Hunter: site ? temp. / 51 ep. → encontrado 4 temp. / 140 ep.
+- Fist of the North Star: site ? temp. / 109 ep. → encontrado 5 temp. / 198 ep.
+- Saint Seiya: site ? temp. / 114 ep. → encontrado 3 temp. / 224 ep.
+- Dr. Slump: site ? temp. / 74 ep. → encontrado 1 temp. / 74 ep.
+- Yawara!: site ? temp. / 124 ep. → encontrado 1 temp. / 124 ep.
+- Mawaru Penguindrum: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- The Tatami Galaxy: site ? temp. / 11 ep. → encontrado 2 temp. / 17 ep.
+- Welcome to the NHK: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Shirobako: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Bakuman: site ? temp. / 25 ep. → encontrado 3 temp. / 75 ep.
+- Skip Beat!: site ? temp. / 25 ep. → encontrado 1 temp. / 25 ep.
+- Special A: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Vampire Knight: site ? temp. / 13 ep. → encontrado 2 temp. / 26 ep.
+- Gakkougurashi!: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Btooom!: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Future Diary: site ? temp. / 26 ep. → encontrado 1 temp. / 26 ep.
+- Deadman Wonderland: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Trinity Blood: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Blood+: site ? temp. / 50 ep. → encontrado 1 temp. / 50 ep.
+- Rosario + Vampire: site ? temp. / 13 ep. → encontrado 2 temp. / 26 ep.
+- Umineko: When They Cry: site ? temp. / 26 ep. → encontrado 1 temp. / 26 ep.
+- Keijo!!!!!!!!: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Welcome to the Ballroom: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Tsurune: site ? temp. / 13 ep. → encontrado 2 temp. / 26 ep.
+- Yowamushi Pedal: site ? temp. / 38 ep. → encontrado 5 temp. / 137 ep.
+- Cross Game: site ? temp. / 50 ep. → encontrado 1 temp. / 50 ep.
+- SK8 the Infinity: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep. (há temporada anunciada)
+- Beck: Mongolian Chop Squad: site ? temp. / 26 ep. → encontrado 1 temp. / 26 ep.
+- Carole & Tuesday: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Sing Yesterday for Me: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Shangri-La Frontier: site ? temp. / 25 ep. → encontrado 2 temp. / 50 ep. (há temporada anunciada)
+- Jellyfish Can't Swim in the Night: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Ya Boy Kongming!: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Call of the Night: site ? temp. / 13 ep. → encontrado 2 temp. / 25 ep.
+- Insomniacs After School: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- My Happy Marriage: site ? temp. / 12 ep. → encontrado 2 temp. / 25 ep.
+- The Journey of Elaina: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Summer Time Rendering: site ? temp. / 25 ep. → encontrado 1 temp. / 25 ep.
+- Orb: On the Movements of the Earth: site ? temp. / 25 ep. → encontrado 1 temp. / 25 ep.
+- Girls Band Cry: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- Tsukimichi: Moonlit Fantasy: site ? temp. / 12 ep. → encontrado 2 temp. / 37 ep. (há temporada anunciada)
+- Wistoria: Wand and Sword: site ? temp. / 12 ep. → encontrado 2 temp. / 24 ep. (há temporada anunciada)
+- Gachiakuta: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep. (há temporada anunciada)
+- Takopi's Original Sin: site ? temp. / 6 ep. → encontrado 1 temp. / 6 ep.
+- Kowloon Generic Romance: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- Medalist: site ? temp. / 13 ep. → encontrado 2 temp. / 22 ep.
+- Slayers: site ? temp. / 26 ep. → encontrado 5 temp. / 104 ep.
+- Love Hina: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Vandread: site ? temp. / 13 ep. → encontrado 2 temp. / 26 ep.
+- Dirty Pair: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Nadia: The Secret of Blue Water: site ? temp. / 39 ep. → encontrado 1 temp. / 39 ep.
+- Samurai Deeper Kyo: site ? temp. / 26 ep. → encontrado 1 temp. / 26 ep.
+- Tenjho Tenge: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Black Cat: site ? temp. / 23 ep. → encontrado 1 temp. / 23 ep.
+- Hakuouki: site ? temp. / 12 ep. → encontrado 3 temp. / 34 ep.
+- Astro Boy: site ? temp. / 193 ep. → encontrado 4 temp. / 307 ep.
+- Speed Racer: site ? temp. / 52 ep. → encontrado 1 temp. / 52 ep.
+- Kimba the White Lion: site ? temp. / 52 ep. → encontrado 2 temp. / 78 ep.
+- Candy Candy: site ? temp. / 115 ep. → encontrado 1 temp. / 115 ep.
+- Heidi, Girl of the Alps: site ? temp. / 52 ep. → encontrado 1 temp. / 52 ep.
+- Anne of Green Gables: site ? temp. / 50 ep. → encontrado 2 temp. / 89 ep.
+- Hamtaro: site ? temp. / 296 ep. → encontrado 2 temp. / 373 ep.
+- Chibi Maruko-chan: site ? temp. / 142 ep. → encontrado 2 temp. / 172 ep. (em exibição)
+- Sazae-san: site ? temp. / 0 ep. → encontrado 1 temp. / 50 ep. (em exibição)
+- Anpanman: site ? temp. / 0 ep. → encontrado 1 temp. / 0 ep. (em exibição)
+- Gensomaden Saiyuki: site ? temp. / 50 ep. → encontrado 5 temp. / 126 ep.
+- Wolf's Rain: site ? temp. / 26 ep. → encontrado 1 temp. / 26 ep.
+- Last Exile: site ? temp. / 26 ep. → encontrado 2 temp. / 47 ep.
+- Princess Principal: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Gleipnir: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- Hunter x Hunter (1999): site ? temp. / 62 ep. → encontrado 1 temp. / 62 ep.
+- Initial D: First Stage: site ? temp. / 26 ep. → encontrado 5 temp. / 81 ep.
+- Prince of Stride: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Little Busters!: site ? temp. / 26 ep. → encontrado 2 temp. / 39 ep.
+- Kanon: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Air: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Rewrite: site ? temp. / 13 ep. → encontrado 2 temp. / 24 ep.
+- Fate/kaleid liner Prisma Illya: site ? temp. / 10 ep. → encontrado 4 temp. / 42 ep. (há temporada anunciada)
+- The Pet Girl of Sakurasou: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep.
+- Sound of the Sky: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Journal with Witch: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- Witch Hat Atelier: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep. (há temporada anunciada)
+- Nippon Sangoku: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Love Through a Prism: site ? temp. / 20 ep. → encontrado 1 temp. / 20 ep.
+- Love Unseen Beneath the Clear Night Sky: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Jaadugar: A Witch in Mongolia: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- The Ramparts of Ice: site ? temp. / 14 ep. → encontrado 2 temp. / 27 ep.
+- Fate/strange Fake: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep. (há temporada anunciada)
+- Smoking Behind the Supermarket with You: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Go For It, Nakamura-kun!!: site ? temp. / 13 ep. → encontrado 1 temp. / 13 ep.
+- Botan Kamiina Fully Blossoms When Drunk: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Sentenced to Be a Hero: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep. (há temporada anunciada)
+- Draw This, Then Die!: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep. (há temporada anunciada)
+- Daemons of the Shadow Realm: site ? temp. / 24 ep. → encontrado 1 temp. / 24 ep. (há temporada anunciada)
+- Black Torch: site ? temp. / 12 ep. → encontrado 1 temp. / 12 ep.
+- Tougen Anki: site ? temp. / 24 ep. → encontrado 2 temp. / 36 ep. (há temporada anunciada)
+
+## Revisar à mão (55)
+- Spy x Family: site ? temp. / 12 ep. → encontrado 3 temp. / 50 ep. (há temporada anunciada). "Spy x Family Part 2" contada como parte, não como temporada
+- Naruto: site 1 temp. / 220 ep. → encontrado 3 temp. / 1013 ep. (há temporada anunciada). a franquia tem outra ficha no site: Naruto Shippuden, Boruto: Naruto Next Generations
+- Naruto Shippuden: site 1 temp. / 500 ep. → encontrado 3 temp. / 1013 ep. (há temporada anunciada). a franquia tem outra ficha no site: Naruto, Boruto: Naruto Next Generations
+- Bleach: site 1 temp. / 366 ep. → encontrado 5 temp. / 416 ep.. a franquia tem outra ficha no site: Bleach: Thousand-Year Blood War
+- Bleach: Thousand-Year Blood War: site ? temp. / 13 ep. → encontrado 5 temp. / 416 ep.. a franquia tem outra ficha no site: Bleach
+- Dragon Ball: site 1 temp. / 153 ep. → encontrado 5 temp. / 666 ep.. a franquia tem outra ficha no site: Dragon Ball Z, Dragon Ball Kai, Dragon Ball GT
+- Dragon Ball Z: site 1 temp. / 291 ep. → encontrado 5 temp. / 666 ep.. a franquia tem outra ficha no site: Dragon Ball, Dragon Ball GT, Dragon Ball Kai
+- Tokyo Ghoul: site ? temp. / 12 ep. → encontrado 4 temp. / 48 ep.. a franquia tem outra ficha no site: Tokyo Ghoul:re
+- Fairy Tail: site 0 temp. / 328 ep. → encontrado 4 temp. / 353 ep.. a franquia tem outra ficha no site: Fairy Tail: Final Series
+- The Seven Deadly Sins: site ? temp. / 24 ep. → encontrado 7 temp. / 136 ep.. a franquia tem outra ficha no site: The Seven Deadly Sins: Wrath of the Gods
+- Re:Zero: site ? temp. / 25 ep. → encontrado 4 temp. / 85 ep. (há temporada anunciada). "Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season Part 2" contada como parte, não como temporada
+- Mobile Suit Gundam: site ? temp. / 43 ep. → encontrado 8 temp. / 295 ep.. a franquia tem outra ficha no site: Mobile Suit Gundam Unicorn
+- Rurouni Kenshin: site ? temp. / 94 ep. → encontrado 1 temp. / 94 ep.. a franquia tem outra ficha no site: Rurouni Kenshin: Trust and Betrayal
+- Clannad: site 1 temp. / 23 ep. → encontrado 2 temp. / 47 ep.. a franquia tem outra ficha no site: Clannad: After Story
+- Clannad: After Story: site 1 temp. / 24 ep. → encontrado 2 temp. / 47 ep.. a franquia tem outra ficha no site: Clannad
+- Dr. Stone: site ? temp. / 24 ep. → encontrado 4 temp. / 94 ep.. "Dr. Stone: New World Part 2" contada como parte, não como temporada; "Dr. Stone: Science Future Part 2" contada como parte, não como temporada; "Dr. Stone: Science Future Part 3" contada como parte, não como temporada
+- Free!: site ? temp. / 12 ep. → encontrado 3 temp. / 37 ep.. a franquia tem outra ficha no site: Free!: Eternal Summer
+- Initial D: site ? temp. / 26 ep. → encontrado 5 temp. / 81 ep.. a franquia tem outra ficha no site: Initial D: First Stage
+- Chihayafuru: site ? temp. / 25 ep. → encontrado 3 temp. / 74 ep.. a franquia tem outra ficha no site: Chihayafuru 2
+- That Time I Got Reincarnated as a Slime: site ? temp. / 24 ep. → encontrado 4 temp. / 96 ep. (há temporada anunciada). "Tensei shitara Slime Datta Ken 2nd Season Part 2" contada como parte, não como temporada
+- Mushoku Tensei: site ? temp. / 11 ep. → encontrado 3 temp. / 61 ep. (há temporada anunciada). "Mushoku Tensei: Isekai Ittara Honki Dasu Part 2" contada como parte, não como temporada; "Mushoku Tensei II: Isekai Ittara Honki Dasu Part 2" contada como parte, não como temporada
+- Super Dimension Fortress Macross: site ? temp. / 36 ep. → encontrado 4 temp. / 136 ep.. a franquia tem outra ficha no site: Macross Frontier
+- Cardcaptor Sakura: site ? temp. / 70 ep. → encontrado 2 temp. / 92 ep.. a franquia tem outra ficha no site: Cardcaptor Sakura: Clear Card
+- Fate/Zero: site ? temp. / 13 ep. → encontrado 5 temp. / 74 ep.. a franquia tem outra ficha no site: Fate/stay night: Unlimited Blade Works
+- Fate/stay night: Unlimited Blade Works: site ? temp. / 12 ep. → encontrado 5 temp. / 74 ep.. a franquia tem outra ficha no site: Fate/Zero
+- Record of Ragnarok: site ? temp. / 12 ep. → encontrado 3 temp. / 42 ep.. "Shuumatsu no Walküre II Part 2" contada como parte, não como temporada
+- Fire Force: site ? temp. / 24 ep. → encontrado 3 temp. / 73 ep.. "Enen no Shouboutai: San no Shou Part 2" contada como parte, não como temporada
+- Ace of Diamond: site ? temp. / 75 ep. → encontrado 4 temp. / 191 ep. (em exibição). "Diamond no Ace: Act II Second Season Part 2" contada como parte, não como temporada
+- Inuyasha: site ? temp. / 167 ep. → encontrado 4 temp. / 241 ep.. a franquia tem outra ficha no site: Inuyasha: The Final Act
+- Toilet-Bound Hanako-kun: site ? temp. / 12 ep. → encontrado 2 temp. / 36 ep.. "Jibaku Shounen Hanako-kun 2 Part 2" contada como parte, não como temporada
+- The Ancient Magus' Bride: site ? temp. / 24 ep. → encontrado 2 temp. / 48 ep.. "Mahoutsukai no Yome Season 2 Part 2" contada como parte, não como temporada
+- Sakamoto Days: site ? temp. / 11 ep. → encontrado 1 temp. / 22 ep. (há temporada anunciada). "Sakamoto Days Part 2" contada como parte, não como temporada
+- Baki: site ? temp. / 26 ep. → encontrado 7 temp. / 151 ep.. "Baki-dou Part 2" contada como parte, não como temporada
+- Kengan Ashura: site ? temp. / 12 ep. → encontrado 2 temp. / 52 ep.. "Kengan Ashura Part 2" contada como parte, não como temporada; "Kengan Ashura Season 2 Part 2" contada como parte, não como temporada
+- Dragon Ball GT: site 1 temp. / 64 ep. → encontrado 5 temp. / 666 ep.. a franquia tem outra ficha no site: Dragon Ball Z, Dragon Ball, Dragon Ball Kai
+- Dragon Ball Kai: site ? temp. / 97 ep. → encontrado 5 temp. / 666 ep.. a franquia tem outra ficha no site: Dragon Ball, Dragon Ball Z, Dragon Ball GT
+- Mobile Suit Gundam Unicorn: site ? temp. / 7 ep. → encontrado 8 temp. / 295 ep.. a franquia tem outra ficha no site: Mobile Suit Gundam
+- Macross Frontier: site ? temp. / 25 ep. → encontrado 4 temp. / 136 ep.. a franquia tem outra ficha no site: Super Dimension Fortress Macross
+- Aldnoah.Zero: site ? temp. / 12 ep. → encontrado 1 temp. / 24 ep.. "Aldnoah.Zero Part 2" contada como parte, não como temporada
+- Moriarty the Patriot: site ? temp. / 11 ep. → encontrado 1 temp. / 24 ep.. "Yuukoku no Moriarty Part 2" contada como parte, não como temporada
+- The Case Study of Vanitas: site ? temp. / 12 ep. → encontrado 1 temp. / 24 ep.. "Vanitas no Karte Part 2" contada como parte, não como temporada
+- Lupin the 3rd Part I: site ? temp. / 23 ep. → encontrado 5 temp. / 306 ep.. "Lupin III: Part 5" contada como parte, não como temporada; "Lupin III: Part 6" contada como parte, não como temporada
+- Ajin: Demi-Human: site ? temp. / 13 ep. → encontrado 1 temp. / 26 ep.. "Ajin Part 2" contada como parte, não como temporada
+- Mission: Yozakura Family: site ? temp. / 27 ep. → encontrado 2 temp. / 39 ep. (em exibição). "Yozakura-san Chi no Daisakusen 2nd Season Part 2" contada como parte, não como temporada
+- Saiyuki: site ? temp. / 50 ep. → encontrado 5 temp. / 126 ep.. a franquia tem outra ficha no site: Gensomaden Saiyuki
+- Rurouni Kenshin: Trust and Betrayal: site ? temp. / 4 ep. → encontrado 1 temp. / 94 ep.. a franquia tem outra ficha no site: Rurouni Kenshin
+- Tokyo Ghoul:re: site ? temp. / 12 ep. → encontrado 4 temp. / 48 ep.. a franquia tem outra ficha no site: Tokyo Ghoul
+- The Seven Deadly Sins: Wrath of the Gods: site ? temp. / 24 ep. → encontrado 7 temp. / 136 ep.. a franquia tem outra ficha no site: The Seven Deadly Sins
+- Fairy Tail: Final Series: site ? temp. / 51 ep. → encontrado 4 temp. / 353 ep.. a franquia tem outra ficha no site: Fairy Tail
+- Boruto: Naruto Next Generations: site ? temp. / 293 ep. → encontrado 3 temp. / 1013 ep. (há temporada anunciada). a franquia tem outra ficha no site: Naruto Shippuden, Naruto
+- Inuyasha: The Final Act: site ? temp. / 26 ep. → encontrado 4 temp. / 241 ep.. a franquia tem outra ficha no site: Inuyasha
+- Chihayafuru 2: site ? temp. / 25 ep. → encontrado 3 temp. / 74 ep.. a franquia tem outra ficha no site: Chihayafuru
+- Free!: Eternal Summer: site ? temp. / 13 ep. → encontrado 3 temp. / 37 ep.. a franquia tem outra ficha no site: Free!
+- Cardcaptor Sakura: Clear Card: site ? temp. / 22 ep. → encontrado 2 temp. / 92 ep.. a franquia tem outra ficha no site: Cardcaptor Sakura
+- Steel Ball Run: JoJo's Bizarre Adventure: site 1 temp. / 6 ep. → encontrado 2 temp. / 202 ep. (em exibição). "JoJo no Kimyou na Bouken Part 6: Stone Ocean Part 3" contada como parte, não como temporada; "JoJo no Kimyou na Bouken Part 6: Stone Ocean Part 2" contada como parte, não como temporada; "JoJo no Kimyou na Bouken Part 6: Stone Ocean" contada como parte, não como temporada; "JoJo no Kimyou na Bouken Part 5: Ougon no Kaze" contada como parte, não como temporada; "JoJo no Kimyou na Bouken Part 4: Diamond wa Kudakenai" contada como parte, não como temporada; "JoJo no Kimyou na Bouken Part 3: Stardust Crusaders - Egypt-hen" contada como parte, não como temporada; "JoJo no Kimyou na Bouken Part 3: Stardust Crusaders" contada como parte, não como temporada
+
+## Não consultados (16)
+- Frieren: Além do Fim da Jornada: sem código do MyAnimeList
+- Hellsing Ultimate: nenhuma série encontrada
+- Monogatari Series: sem código do MyAnimeList
+- Food Wars!: sem código do MyAnimeList
+- JoJo's Bizarre Adventure: nenhuma série encontrada
+- Legend of the Galactic Heroes: nenhuma série encontrada
+- Ushio and Tora: nenhuma série encontrada
+- Patlabor: The Mobile Police: nenhuma série encontrada
+- Gunbuster: nenhuma série encontrada
+- Corpse Party: Tortured Souls: nenhuma série encontrada
+- Tenchi Muyo!: nenhuma série encontrada
+- Oh My Goddess!: nenhuma série encontrada
+- Video Girl Ai: nenhuma série encontrada
+- Bubblegum Crisis: nenhuma série encontrada
+- Space Battleship Yamato: nenhuma série encontrada
+- Charlotte: sem código do MyAnimeList
