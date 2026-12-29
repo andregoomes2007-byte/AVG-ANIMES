@@ -4,6 +4,9 @@ import fs from 'node:fs';
 const BASE = process.env.JIKAN_BASE || 'https://api.tenrai.org/v1';
 const ESPERA = Number(process.env.DELAY_MS ?? 1100);
 const TESTE = process.env.TESTE === 'true';
+// mensal: passa por TODAS as séries, para achar temporada nova nas que estavam finalizadas
+const MENSAL = process.env.MENSAL === 'true';
+const CORTE = '2026-12-28'; // o que estreou antes disso já estava nos números revisados
 // séries em que o número do site ainda não tinha a leva de outubro/2026
 const FALTA = ['Ace of Diamond', 'Mission: Yozakura Family'];
 const NOME = { 'Frieren: Além do Fim da Jornada': 'Sousou no Frieren' };
@@ -36,7 +39,8 @@ const estado = fs.existsSync(ARQ) ? JSON.parse(fs.readFileSync(ARQ, 'utf8')) : {
 const cartoes = new Map(); for (const a of A) if (!a.hid && ids[a.t]?.id) cartoes.set(ids[a.t].id, a.t);
 const mudancas = [], falhas = [];
 
-for (const t of Object.keys(NOVOS)) {
+const lista = MENSAL ? A.filter(x => !x.hid && x.f !== 'Filme').map(x => x.t) : Object.keys(NOVOS);
+for (const t of lista) {
   const a = A.find(x => x.t === t); let raiz = ids[t]?.id || estado[t + '#id'];
   if (!raiz && NOME[t]) { // sem código salvo: procura pelo nome original exato
     const r = (await api(`/anime?q=${encodeURIComponent(NOME[t])}&type=tv`))?.data;
@@ -70,7 +74,7 @@ for (const t of Object.keys(NOVOS)) {
     if (base === undefined) {
       base = n;
       if (!primeira) base = 0; // continuação que apareceu depois
-      else if (FALTA.includes(t) && d.aired?.from >= '2026-10-01') base = 0;
+      else if (d.aired?.from >= CORTE || (FALTA.includes(t) && d.aired?.from >= '2026-10-01')) base = 0;
     }
     if (n > base) {
       ep += n - base;
@@ -84,17 +88,19 @@ for (const t of Object.keys(NOVOS)) {
   if (erro) { falhas.push(`${t}: a consulta falhou`); continue; }
   estado[t] = novo;
   const stt = passando ? 'Em exibição' : 'Finalizado';
-  const marca = passando ? 'exibindo' : anunciado || (primeira && NOVOS[t] === 'anunciado') ? 'anunciado' : NOVOS[t] === 'anunciado' ? 'anunciado' : 'finalizado';
+  const marca = passando ? 'exibindo' : anunciado || NOVOS[t] === 'anunciado' ? 'anunciado' : null;
   if (ep !== (a.ep || 0) || se !== a.se || stt !== a.stt) {
     mudancas.push(`${t}: ${a.se ?? '?'} temp. / ${a.ep ?? '?'} ep. (${a.stt || '?'}) → ${se ?? '?'} temp. / ${ep} ep. (${stt})`);
     CUR[t] = [se ?? 1, ep, stt];
   }
-  NOVOS[t] = marca;
+  // quem terminou sai da lista diária; a verificação mensal traz de volta se surgir temporada
+  if (marca && !NOVOS[t]) mudancas.push(`${t}: entrou na atualização diária (${marca})`);
+  if (marca) NOVOS[t] = marca; else delete NOVOS[t];
 }
 
-const relatorio = `# Atualização diária\n\nConsultados: ${Object.keys(NOVOS).length}\n\n## Mudanças (${mudancas.length})\n${mudancas.map(x => '- ' + x).join('\n')}\n\n## Não consultados (${falhas.length})\n${falhas.map(x => '- ' + x).join('\n')}\n`;
+const relatorio = `# Atualização ${MENSAL ? 'mensal' : 'diária'}\n\nConsultados: ${lista.length}\n\n## Mudanças (${mudancas.length})\n${mudancas.map(x => '- ' + x).join('\n')}\n\n## Não consultados (${falhas.length})\n${falhas.map(x => '- ' + x).join('\n')}\n`;
 console.log(relatorio);
-if (TESTE) { fs.writeFileSync('dados/diario-teste.md', relatorio); process.exit(0); }
+if (TESTE) { fs.writeFileSync((MENSAL ? 'dados/diario-mensal-teste.md' : 'dados/diario-teste.md'), relatorio); process.exit(0); }
 const troca = (nome, obj) => { const re = new RegExp(`^const ${nome}=\\{.*\\};?$`, 'm'); if (!re.test(fonte)) throw new Error('não achei ' + nome); fonte = fonte.replace(re, () => `const ${nome}=${JSON.stringify(obj)};`); };
 const original = fonte;
 troca('CUR', CUR); troca('NOVOS', NOVOS);
@@ -105,4 +111,4 @@ if (fonte !== original) {
   fs.writeFileSync('index.html', fs.readFileSync('index.html', 'utf8').replace(/dados\.js\?v=[^"']*/, 'dados.js?v=' + v));
 }
 fs.writeFileSync(ARQ, JSON.stringify(estado));
-fs.writeFileSync('dados/diario.md', relatorio);
+fs.writeFileSync(MENSAL ? 'dados/diario-mensal.md' : 'dados/diario.md', relatorio);

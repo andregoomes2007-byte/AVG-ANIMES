@@ -1,12 +1,16 @@
-name: Atualização diária
+name: Atualização diária e mensal
 on:
   schedule:
     - cron: '30 10 * * *'   # 07h30 no Recife
+    - cron: '30 11 1 * *'   # mensal: dia 1, 08h30 no Recife (todas as séries)
   workflow_dispatch:
     inputs:
       teste:
         type: boolean
         default: true
+      mensal:
+        type: boolean
+        default: false
 permissions:
   contents: write
   pages: write
@@ -14,7 +18,7 @@ concurrency: diario
 jobs:
   atualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,6 +26,7 @@ jobs:
       - run: node scripts/diario.mjs
         env:
           TESTE: ${{ inputs.teste }}
+          MENSAL: ${{ inputs.mensal || github.event.schedule == '30 11 1 * *' }}
       - name: Salvar e publicar
         env:
           GH_TOKEN: ${{ github.token }}
@@ -30,7 +35,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dados/diario* dados/dados.js index.html
           git diff --cached --quiet && exit 0
-          git commit -m "Atualização diária dos episódios"
+          git commit -m "Atualização automática dos episódios"
           git pull --rebase
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

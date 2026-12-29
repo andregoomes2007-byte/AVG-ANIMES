@@ -1,9 +1,7 @@
-name: Atualização semanal dos dados
+name: Atualização dos dados (manual)
 
 on:
-  schedule:
-    - cron: '0 9 * * 1'        # toda segunda-feira às 06h (horário de Recife)
-  workflow_dispatch:           # também dá para rodar na mão: aba Actions > Run workflow
+  workflow_dispatch:           # só na mão: aba Actions > Run workflow
     inputs:
       gravar:
         description: 'Gravar as mudanças? (desmarque para só simular)'
