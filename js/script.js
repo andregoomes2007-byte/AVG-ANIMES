@@ -137,14 +137,24 @@ const ROWS=[
 ["Romance e dia a dia","",x=>x.a.mr>=7.4&&(x.a.g.includes("Romance")||x.a.g.includes("Slice of Life"))],
 ["Mistério e terror","",x=>x.a.mr>=7.4&&(x.a.g.includes("Suspense")||x.a.g.includes("Terror"))]];
 // recomendações: os seus favoritos, notas altas e assistidos viram "sementes"; os animes mais parecidos com elas sobem
+// a cada segunda-feira o número da semana muda e, com ele, as recomendações
+const semana=()=>{const d=new Date();return Math.floor((Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)+3)/7)};
+const sorte=(n,s)=>{let h=Math.imul(n+1,2654435761)^Math.imul(s+7,1597334677);h=Math.imul(h^(h>>>15),2246822519);return(h^(h>>>13))>>>0};
+const gira=(l,n,s)=>[...l].sort((x,y)=>sorte(x,s)-sorte(y,s)).slice(0,n);
+// anda pela lista em blocos: só repete depois de passar por todos
+const vez=(l,n,w)=>{const o=gira(l,l.length,0);return o.slice(0,n).map((_,k)=>o[(w*n+k)%o.length])};
 function sementes(){const m=new Map(),add=(i,w)=>{if(A[i]&&!A[i].hid)m.set(i,(m.get(i)||0)+w)};
-favs.forEach(i=>add(i,2));Object.keys(rate).forEach(k=>{if(rate[k]>=4)add(+k,rate[k]-2)});seen.forEach(i=>add(i,1));
-return[...m].map(([i,w])=>({i,w})).sort((x,y)=>y.w-x.w).slice(0,10)}
+favs.forEach(i=>add(i,2));Object.keys(rate).forEach(k=>{if(rate[k]>=4)add(+k,rate[k]-2)});seen.forEach(i=>add(i,1));watching.forEach(i=>add(i,1));later.forEach(i=>add(i,.5));
+return[...m].map(([i,w])=>({i,w})).sort((x,y)=>y.w-x.w)}
 function recomendar(){const sem=sementes();if(!sem.length)return null;
-const ja=new Set([...favs,...seen,...watching,...later]),pts=new Map(),porq=[];
-sem.forEach(({i,w},n)=>{const sim=similares(i,60).filter(x=>!ja.has(x.j));sim.forEach(({j,s})=>pts.set(j,(pts.get(j)||0)+s*w));
-if(n<2)porq.push({i,fav:favs.has(i)||(rate[i]||0)>=4,items:sim.slice(0,14).map(x=>x.j)})});
-return{geral:[...pts].sort((x,y)=>y[1]-x[1]).slice(0,12).map(x=>x[0]),porq}}
+const w=semana(),motivo=i=>{const t=A[i].t;return favs.has(i)?`Porque você favoritou ${t}`:seen.has(i)?`Porque você assistiu ${t}`:watching.has(i)?`Porque você está assistindo ${t}`:later.has(i)?`Porque você colocou ${t} na sua lista`:`Porque você deu nota alta a ${t}`},ja=new Set([...favs,...seen,...watching,...later]),pts=new Map(),cache=new Map();
+const sim=i=>{if(!cache.has(i))cache.set(i,similares(i,60).filter(x=>!ja.has(x.j)));return cache.get(i)};
+vez(sem.map(x=>x.i),10,w).forEach(i=>{const p=sem.find(x=>x.i===i).w;sim(i).forEach(({j,s})=>pts.set(j,(pts.get(j)||0)+s*p))});
+const porq=vez(sem.map(x=>x.i),3,w).map(i=>({titulo:motivo(i),items:gira(sim(i).slice(0,36).map(x=>x.j),14,w)}));
+const cg={};sem.forEach(({i,w:p})=>A[i].g.forEach(g=>cg[g]=(cg[g]||0)+p));
+const tops=Object.keys(cg).sort((x,y)=>cg[y]-cg[x]).slice(0,4);
+const generos=vez(tops,2,w).filter((g,k,l)=>l.indexOf(g)===k).map(g=>({nome:g,items:gira(A.map((a,i)=>i).filter(i=>!A[i].hid&&!ja.has(i)&&A[i].mr>=7.2&&A[i].g.includes(g)),18,w)}));
+return{geral:gira([...pts].sort((x,y)=>y[1]-x[1]).slice(0,48).map(x=>x[0]),12,w),porq,generos}}
 // "Ver todos": cada fileira abre a lista completa já filtrada
 const VER={"Continue assistindo":"cont","Mais bem avaliados":"top","Para maratonar rápido":"curtos","Filmes para uma noite":"filmes","Ação e aventura":"acao","Romance e dia a dia":"romance","Mistério e terror":"misterio"};
 const rowHtml=(t,sub,items)=>`<section class="rowsec" data-k="${t.replace(/"/g,"&quot;")}"><div class="rowhead"><h2 class="sec">${t}${sub?` <small>${sub}</small>`:""}</h2><div class="rowtools">${VER[t]?`<button type="button" class="verall" data-ver="${VER[t]}" aria-label="Ver todos: ${t}">Ver todos</button>`:""}<div class="rowarr"><button data-rowprev aria-label="Voltar em ${t}">‹</button><button data-rownext aria-label="Avançar em ${t}">›</button></div></div></div><div class="row">${items.map(cardH).join("")}</div></section>`;
@@ -154,9 +164,11 @@ const all=A.map((a,i)=>({a,i})).filter(x=>!x.a.hid),used=new Set(),out=[],it=l=>
 const cont=[...watching].filter(i=>!A[i].hid).sort((x,y)=>((prog[y]||[0,0])[1])-((prog[x]||[0,0])[1])).slice(0,18);
 if(cont.length){out.push(rowHtml("Continue assistindo","de onde você parou",it(cont)));cont.forEach(i=>used.add(i))}
 const rec=recomendar();
-if(rec){const g=rec.geral.filter(i=>!used.has(i));if(g.length>=4){out.push(rowHtml("Recomendados para você","com base nos seus favoritos e notas",it(g)));g.forEach(i=>used.add(i))}
-rec.porq.forEach(p=>{const l=p.items.filter(i=>!used.has(i));if(l.length>=4){out.push(rowHtml(`Porque você ${p.fav?"curtiu":"assistiu"} ${A[p.i].t}`,"",it(l)));l.forEach(i=>used.add(i))}})}
-ROWS.forEach(([t,sub,f])=>{const r=all.filter(x=>f(x)&&!used.has(x.i)).sort((x,y)=>y.a.mr-x.a.mr).slice(0,18);r.forEach(x=>used.add(x.i));if(r.length)out.push(rowHtml(t,sub,r))});
+if(rec){const g=rec.geral.filter(i=>!used.has(i));if(g.length>=4){out.push(rowHtml("Recomendados para você","com base no que você marcou",it(g)));g.forEach(i=>used.add(i))}
+rec.porq.forEach(p=>{const l=p.items.filter(i=>!used.has(i));if(l.length>=4){out.push(rowHtml(p.titulo,"",it(l)));l.forEach(i=>used.add(i))}});
+rec.generos.forEach(g=>{const l=g.items.filter(i=>!used.has(i));if(l.length>=4){out.push(rowHtml(`Recomendados de ${g.nome}`,"um dos gêneros que você mais vê",it(l)));l.forEach(i=>used.add(i))}})}
+ROWS.forEach(([t,sub,f])=>{const c=all.filter(x=>f(x)&&!used.has(x.i)&&!seen.has(x.i)&&!watching.has(x.i)).sort((x,y)=>y.a.mr-x.a.mr).slice(0,60);
+const r=gira(c.map(x=>x.i),18,semana()).map(i=>({a:A[i],i}));r.forEach(x=>used.add(x.i));if(r.length)out.push(rowHtml(t,sub,r))});
 box.innerHTML=out.join("");
 box.querySelectorAll(".rowsec").forEach(x=>{x.querySelector(".row").scrollLeft=old[x.dataset.k]||0})}
 let FEAT=[],hi=0;
