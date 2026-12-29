@@ -1,0 +1,36 @@
+name: Atualização diária
+on:
+  schedule:
+    - cron: '30 10 * * *'   # 07h30 no Recife
+  workflow_dispatch:
+    inputs:
+      teste:
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  pages: write
+concurrency: diario
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: node scripts/diario.mjs
+        env:
+          TESTE: ${{ inputs.teste }}
+      - name: Salvar e publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/diario* dados/dados.js index.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Atualização diária dos episódios"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
