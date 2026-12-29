@@ -89,6 +89,8 @@ for (const t of lista) {
   estado[t] = novo;
   const stt = passando ? 'Em exibição' : 'Finalizado';
   const marca = passando ? 'exibindo' : anunciado || NOVOS[t] === 'anunciado' ? 'anunciado' : null;
+  // trava: nunca grava menos episódios ou temporadas do que o site já tem
+  ep = Math.max(Number(a.ep) || 0, Number(ep) || 0); if (a.se !== undefined) se = Math.max(a.se, se);
   if (ep !== (a.ep || 0) || se !== a.se || stt !== a.stt) {
     mudancas.push(`${t}: ${a.se ?? '?'} temp. / ${a.ep ?? '?'} ep. (${a.stt || '?'}) → ${se ?? '?'} temp. / ${ep} ep. (${stt})`);
     CUR[t] = [se ?? 1, ep, stt];
