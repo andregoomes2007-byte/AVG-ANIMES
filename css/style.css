@@ -1111,3 +1111,13 @@ html.fx .cover:has(img:not(.ld))::before,html.fx .hero-th:has(img:not(.ld))::bef
 .atiles dt{font-size:12px;opacity:.75}
 .atiles dd{margin:4px 0 0;font-size:22px;font-weight:700;text-align:left}
 .authbox .agb i{height:6px;border-radius:3px}
+
+/* avisos de episódios novos */
+#acc{position:relative}
+#acc.tem::after{content:"";position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:#FFD23F;border:2px solid var(--bg)}
+.aviso{display:flex;gap:10px;width:100%;margin:0 0 8px;padding:8px;text-align:left;background:var(--tag);color:var(--ink);border:1px solid var(--line);border-radius:12px;font:inherit;cursor:pointer}
+.aviso.meu{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.aviso>img,.aviso>span:first-child{width:44px;height:62px;object-fit:cover;border-radius:6px;flex:none}
+.aviso>span:last-child{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
+.aviso small{color:var(--muted)}
+.aviso em{color:#FFD23F;font-style:normal;font-weight:700}

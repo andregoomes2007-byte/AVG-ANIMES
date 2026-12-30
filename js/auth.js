@@ -17,7 +17,23 @@ function open(){ov.classList.add("open")}
 function close(){ov.classList.remove("open")}
 ov.addEventListener("click",function(e){if(e.target===ov||e.target.closest(".close"))close()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
-btn.onclick=function(){user?viewAccount("p"):viewForm("in");open()};
+btn.onclick=function(){user?viewAccount(novosAvisos().length?"a":"p"):viewForm("in");open()};
+
+/* ---------- avisos de episódios novos ---------- */
+var avisos=[];
+function idx(t){return A.findIndex(function(x){return x.t===t&&!x.hid})}
+function meu(v){var i=idx(v.t);return i>=0&&(favs.has(i)||watching.has(i))}
+function chaveAv(v){return v.d+"|"+v.t+"|"+v.ep}
+function vistos(){try{return JSON.parse(localStorage.getItem("avisos_vistos")||"[]")}catch(e){return[]}}
+function novosAvisos(){var s=vistos();return avisos.filter(function(v){return meu(v)&&s.indexOf(chaveAv(v))<0})}
+function paintDot(){var tem=!!user&&novosAvisos().length>0;btn.classList.toggle("tem",tem);btn.title=tem?"Há episódios novos":""}
+function listaAvisos(){
+  var s=vistos(),l=avisos.filter(function(v){return idx(v.t)>=0}).sort(function(x,y){return y.d.localeCompare(x.d)||meu(y)-meu(x)});
+  if(!l.length)return'<p class="note">Nenhum episódio novo nos últimos 30 dias.</p>';
+  return'<p class="note">Últimos 30 dias. Em destaque: seus favoritos e os que você está assistindo.</p>'+l.map(function(v){var i=idx(v.t),a=A[i],src=capaDe(v.t);
+    return'<button type="button" class="aviso'+(meu(v)?" meu":"")+'" data-av="'+i+'">'+(src?'<img src="'+src+'" alt="">':'<span></span>')+'<span><b>'+a.t+'</b><small>'+(v.n>1?v.n+" episódios novos":"1 episódio novo")+" · agora "+v.ep+'</small><small>'+v.d.split("-").reverse().join("/")+(meu(v)&&s.indexOf(chaveAv(v))<0?" · <em>novo</em>":"")+'</small></span></button>'}).join("")}
+function marcarVistos(){try{localStorage.setItem("avisos_vistos",JSON.stringify(avisos.map(chaveAv)))}catch(e){}paintDot()}
+fetch("dados/avisos.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():[]}).then(function(j){avisos=j;paintDot()}).catch(function(){});
 
 function field(id,label,type,ac){return '<label class="af">'+label+'<input id="'+id+'" type="'+type+'" autocomplete="'+ac+'" required></label>'}
 function viewForm(mode){
@@ -73,8 +89,10 @@ function stats(){var sv=[...seen],g={},ser=0,fil=0,eps=0;
 function viewAccount(tab){
   if(tab)tabNow=tab;
   $("at").textContent="Sua conta";var m=md();
-  var head='<div class="atabs"><button type="button" data-tab="p" class="'+(tabNow==="p"?"on":"")+'">Perfil</button><button type="button" data-tab="e" class="'+(tabNow==="e"?"on":"")+'">Estatísticas</button></div>';
+  var head='<div class="atabs"><button type="button" data-tab="p" class="'+(tabNow==="p"?"on":"")+'">Perfil</button><button type="button" data-tab="e" class="'+(tabNow==="e"?"on":"")+'">Estatísticas</button><button type="button" data-tab="a" class="'+(tabNow==="a"?"on":"")+'">Avisos</button></div>';
   if(tabNow==="e"){keep();$("ab").innerHTML=head+stats()}
+  else if(tabNow==="a"){keep();$("ab").innerHTML=head+listaAvisos();marcarVistos();
+    $("ab").querySelectorAll("[data-av]").forEach(function(b){b.onclick=function(){close();openModal(+b.dataset.av)}})}
   else{
     var d=dr||{n:m.display_name||"",b:m.bio||"",f:m.fav_anime||"",c:Number.isInteger(m.name_color)?m.name_color:0};dr=null;csel=d.c||0;
     $("ab").innerHTML=head+'<div class="awho"><span id="avh"></span><div><div class="awn" id="wn"></div><div class="awb" id="wb"></div><div class="fb" id="fb"></div></div></div>'+
@@ -209,11 +227,12 @@ function sync(){
 // percebe quando o site salva uma marcação no aparelho e envia para a conta
 var KEYS={favs:1,seen:1,watching:1,later:1,rate:1,prog:1},orig=Storage.prototype.setItem;
 Storage.prototype.setItem=function(k,v){orig.call(this,k,v);
+  if(k==="favs"||k==="watching")paintDot();
   if(user&&!applying&&KEYS[k]){clearTimeout(timer);timer=setTimeout(sync,1200)}};
 
 sb.auth.onAuthStateChange(function(ev,s){
   var was=user&&user.id;user=s?s.user:null;
-  paintBtn();
+  paintBtn();paintDot();
   try{window.dispatchEvent(new Event("avg-auth"))}catch(e){}
   if(ev==="PASSWORD_RECOVERY")return viewNewPass();
   if(user&&user.id!==was)sync();

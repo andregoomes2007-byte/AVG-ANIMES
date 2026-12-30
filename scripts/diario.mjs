@@ -37,7 +37,7 @@ const ids = JSON.parse(fs.readFileSync('dados/mal-ids.json', 'utf8'));
 const ARQ = 'dados/diario.json';
 const estado = fs.existsSync(ARQ) ? JSON.parse(fs.readFileSync(ARQ, 'utf8')) : {};
 const cartoes = new Map(); for (const a of A) if (!a.hid && ids[a.t]?.id) cartoes.set(ids[a.t].id, a.t);
-const mudancas = [], falhas = [];
+const mudancas = [], falhas = [], saiu = [];
 
 const lista = MENSAL ? A.filter(x => !x.hid && x.f !== 'Filme').map(x => x.t) : Object.keys(NOVOS);
 for (const t of lista) {
@@ -91,6 +91,7 @@ for (const t of lista) {
   const marca = passando ? 'exibindo' : anunciado || NOVOS[t] === 'anunciado' ? 'anunciado' : null;
   // trava: nunca grava menos episódios ou temporadas do que o site já tem
   ep = Math.max(Number(a.ep) || 0, Number(ep) || 0); if (a.se !== undefined) se = Math.max(a.se, se);
+  if (a.ep && ep > a.ep) saiu.push({ t, n: ep - a.ep, ep });
   if (ep !== (a.ep || 0) || se !== a.se || stt !== a.stt) {
     mudancas.push(`${t}: ${a.se ?? '?'} temp. / ${a.ep ?? '?'} ep. (${a.stt || '?'}) → ${se ?? '?'} temp. / ${ep} ep. (${stt})`);
     CUR[t] = [se ?? 1, ep, stt];
@@ -113,4 +114,13 @@ if (fonte !== original) {
   fs.writeFileSync('index.html', fs.readFileSync('index.html', 'utf8').replace(/dados\.js\?v=[^"']*/, 'dados.js?v=' + v));
 }
 fs.writeFileSync(ARQ, JSON.stringify(estado));
+// aba "Avisos" do site: guarda os episódios que saíram nos últimos 30 dias (data do Recife)
+const dia = atras => new Date(Date.now() - 3 * 3600e3 - atras * 864e5).toISOString().slice(0, 10);
+const AVISOS = 'dados/avisos.json';
+let avisos = fs.existsSync(AVISOS) ? JSON.parse(fs.readFileSync(AVISOS, 'utf8')) : [];
+for (const s of saiu) {
+  const ja = avisos.find(x => x.d === dia(0) && x.t === s.t);
+  if (ja) { ja.n += s.n; ja.ep = s.ep; } else avisos.unshift({ d: dia(0), ...s });
+}
+fs.writeFileSync(AVISOS, JSON.stringify(avisos.filter(x => x.d >= dia(30))));
 fs.writeFileSync(MENSAL ? 'dados/diario-mensal.md' : 'dados/diario.md', relatorio);
