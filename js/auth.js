@@ -28,10 +28,12 @@ function vistos(){try{return JSON.parse(localStorage.getItem("avisos_vistos")||"
 function novosAvisos(){var s=vistos();return avisos.filter(function(v){return meu(v)&&s.indexOf(chaveAv(v))<0})}
 function paintDot(){var tem=!!user&&novosAvisos().length>0;btn.classList.toggle("tem",tem);btn.title=tem?"Há episódios novos":""}
 function listaAvisos(){
-  var s=vistos(),l=avisos.filter(function(v){return idx(v.t)>=0}).sort(function(x,y){return y.d.localeCompare(x.d)||meu(y)-meu(x)});
-  if(!l.length)return'<p class="note">Nenhum episódio novo nos últimos 30 dias.</p>';
-  return'<p class="note">Últimos 30 dias. Em destaque: seus favoritos e os que você está assistindo.</p>'+l.map(function(v){var i=idx(v.t),a=A[i],src=capaDe(v.t);
-    return'<button type="button" class="aviso'+(meu(v)?" meu":"")+'" data-av="'+i+'">'+(src?'<img src="'+src+'" alt="">':'<span></span>')+'<span><b>'+a.t+'</b><small>'+(v.n>1?v.n+" episódios novos":"1 episódio novo")+" · agora "+v.ep+'</small><small>'+v.d.split("-").reverse().join("/")+(meu(v)&&s.indexOf(chaveAv(v))<0?" · <em>novo</em>":"")+'</small></span></button>'}).join("")}
+  var s=vistos(),l=avisos.filter(function(v){return v.site||idx(v.t)>=0}).sort(function(x,y){return y.d.localeCompare(x.d)||meu(y)-meu(x)});
+  if(!l.length)return'<p class="note">Nenhum aviso por enquanto.</p>';
+  return l.map(function(v){var data=v.d.split("-").reverse().join("/");
+    if(v.site)return'<div class="aviso"><span class="ico">✦</span><span><i class="tipo site">Atualização do site</i><b>'+v.site+'</b><small>'+data+'</small></span></div>';
+    var i=idx(v.t),a=A[i],src=capaDe(v.t);
+    return'<button type="button" class="aviso'+(meu(v)?" meu":"")+'" data-av="'+i+'">'+(src?'<img src="'+src+'" alt="">':'<span class="ico">▶</span>')+'<span><i class="tipo">Novos episódios</i><b>'+a.t+'</b><small>'+(v.n>1?v.n+" episódios novos":"1 episódio novo")+" · agora "+v.ep+'</small><small>'+data+(meu(v)&&s.indexOf(chaveAv(v))<0?" · <em>novo</em>":"")+'</small></span></button>'}).join("")}
 function marcarVistos(){try{localStorage.setItem("avisos_vistos",JSON.stringify(avisos.map(chaveAv)))}catch(e){}paintDot()}
 fetch("dados/avisos.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():[]}).then(function(j){avisos=j;paintDot()}).catch(function(){});
 
@@ -75,9 +77,7 @@ function cropSquare(file,cb,fail){
     c.getContext("2d").drawImage(bm,(bm.width-n)/2,(bm.height-n)/2,n,n,0,0,256,256);c.toBlob(function(b){b?cb(b):fail()},"image/jpeg",.85)}).catch(fail)}
 function keep(){if($("adn"))dr={n:$("adn").value,b:$("abio").value,f:$("afa").value,c:csel}}
 function upd(data,okMsg){return sb.auth.updateUser({data:data}).then(function(x){if(x.error){msg("Não foi possível salvar.");return}user=x.data.user;paintBtn();viewAccount();msg(okMsg,1)})}
-function badge(t,el){el.textContent="";var a=A.find(function(x){return x.t===t});if(!a)return;
-  var k=document.createElement("span");k.className="avt";k.textContent=a.k||"★";k.style.background="linear-gradient(135deg,"+a.c[0]+","+a.c[1]+")";
-  el.appendChild(k);el.appendChild(document.createTextNode(a.t))}
+function badge(t,el){el.textContent=A.some(function(x){return x.t===t})?t:""}
 function stats(){var sv=[...seen],g={},ser=0,fil=0,eps=0;
   sv.forEach(function(i){var a=A[i];if(!a)return;a.f==="Filme"?fil++:ser++;(a.g||[]).forEach(function(x){g[x]=(g[x]||0)+1});if(a.f!=="Filme"&&typeof a.ep==="number")eps+=a.ep});
   var rs=Object.values(rate).map(Number).filter(Boolean),avg=rs.length?(rs.reduce(function(x,y){return x+y},0)/rs.length).toFixed(1).replace(".",",")+" de 5":"-";
@@ -97,8 +97,8 @@ function viewAccount(tab){
     var d=dr||{n:m.display_name||"",b:m.bio||"",f:m.fav_anime||"",c:Number.isInteger(m.name_color)?m.name_color:0};dr=null;csel=d.c||0;
     $("ab").innerHTML=head+'<div class="awho"><span id="avh"></span><div><div class="awn" id="wn"></div><div class="awb" id="wb"></div><div class="fb" id="fb"></div></div></div>'+
     '<h3 class="sh">Foto</h3>'+
-    '<p class="alk"><button class="lnk" id="apic" type="button">Enviar foto</button><button class="lnk" id="arm" type="button">Remover foto</button><input id="afile" type="file" accept="image/jpeg,image/png,image/webp" hidden></p>'+
-    '<div class="pre" id="pre"></div><label class="af">Ou a capa de qualquer anime<input id="aav" list="adl" maxlength="80" placeholder="Digite para buscar" autocomplete="off"></label>'+
+    '<p class="alk"><button class="fbtn alt" id="apic" type="button">Enviar foto</button><button class="fbtn alt" id="arm" type="button">Remover foto</button><input id="afile" type="file" accept="image/jpeg,image/png,image/webp" hidden></p>'+
+    '<div class="pre curto" id="pre"></div><input id="aav" class="abusca" list="adl" maxlength="80" placeholder="Buscar capa de outro anime" aria-label="Buscar capa de outro anime" autocomplete="off">'+
     '<h3 class="sh">Visual</h3><p class="note">Cor do nome</p><div class="ncs" id="ncs" role="group" aria-label="Cor do nome"></div>'+
     '<h3 class="sh">Sobre você</h3>'+
     '<label class="af">Nome de exibição<input id="adn" maxlength="30" autocomplete="nickname"></label>'+
@@ -114,6 +114,8 @@ function viewAccount(tab){
       var cs=capaSrc(t);if(cs){var im=document.createElement("img");im.src=cs;im.alt="";b.appendChild(im)}else b.textContent=t.charAt(0);
       b.onclick=function(){usarCapa(t)};$("pre").appendChild(b)});
     function usarCapa(t){keep();sb.storage.from("avatars").remove([user.id+"/avatar.jpg"]).then(function(){upd({avatar_anime:t,avatar_url:null,avatar_preset:null},"Avatar atualizado!")})}
+    var mais=document.createElement("button");mais.type="button";mais.className="fbtn alt";mais.textContent="Ver mais";$("pre").appendChild(mais);
+    mais.onclick=function(){this.textContent=$("pre").classList.toggle("curto")?"Ver mais":"Ver menos"};
     $("aav").onchange=function(){if(capaDe(this.value))usarCapa(this.value)};
     NC.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.className="nc"+(i===csel?" on":"");b.setAttribute("aria-label",i?"Cor "+i:"Cor padrão");if(c)b.style.background=c;else b.textContent="A";
       b.onclick=function(){csel=i;$("wn").style.color=c;document.querySelectorAll(".nc").forEach(function(x,j){x.classList.toggle("on",j===i)})};$("ncs").appendChild(b)});
