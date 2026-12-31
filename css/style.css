@@ -62,7 +62,6 @@ dt{color:var(--muted)}dd{margin:0;font-weight:500}
 
 .badge{display:none;position:absolute;left:10px;top:10px;background:#16A34A;color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;z-index:2;pointer-events:none}
 
-.seen .cover svg{filter:saturate(.3) brightness(.75)}
 .fav.seenb{margin-right:8px;border-color:#16A34A}
 .fav.seenb.on{background:#16A34A;color:#fff}
 .eye{display:grid;place-items:center;padding:0}
@@ -80,7 +79,6 @@ dt{color:var(--muted)}dd{margin:0;font-weight:500}
 .overlay{background:rgba(0,0,0,.8)}
 .cover img,.mhead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mhead img{object-position:center 25%}
-.seen .cover img{filter:saturate(.3) brightness(.75)}
 .btnlink{display:inline-block;margin-top:6px;padding:10px 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none}
 .note{color:var(--muted);font-size:13px}
 .mtabs{overflow-x:auto}.mtab{white-space:nowrap}
@@ -1132,3 +1130,6 @@ div.aviso{cursor:default}
 .pre{align-items:center}
 .pre .fbtn{grid-column:span 3;margin:0;white-space:nowrap;justify-self:start}
 .authbox input.abusca{display:block;width:100%;box-sizing:border-box;margin:8px 0 14px;padding:8px 14px;font:inherit;font-size:14px;border-radius:999px;border:1px solid var(--line);background:var(--tag);color:var(--ink)}
+/* já assistido: capa colorida, só o tracinho no canto inferior esquerdo */
+.cardw.seen .cover::after{content:"✓";inset:auto auto 4px 7px;background:none;transform:none;transition:none;color:#34D399;font:900 24px/1 sans-serif;text-shadow:0 0 3px #000,0 1px 6px #000;z-index:3}
+.cardw.seen .cover:has(small)::after{bottom:22px}
