@@ -1130,6 +1130,3 @@ div.aviso{cursor:default}
 .pre{align-items:center}
 .pre .fbtn{grid-column:span 3;margin:0;white-space:nowrap;justify-self:start}
 .authbox input.abusca{display:block;width:100%;box-sizing:border-box;margin:8px 0 14px;padding:8px 14px;font:inherit;font-size:14px;border-radius:999px;border:1px solid var(--line);background:var(--tag);color:var(--ink)}
-/* já assistido: capa colorida, só o tracinho no canto inferior esquerdo */
-.cardw.seen .cover::after{content:"✓";inset:auto auto 4px 7px;background:none;transform:none;transition:none;color:#34D399;font:900 24px/1 sans-serif;text-shadow:0 0 3px #000,0 1px 6px #000;z-index:3}
-.cardw.seen .cover:has(small)::after{bottom:22px}
