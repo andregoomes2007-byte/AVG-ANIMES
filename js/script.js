@@ -17,7 +17,7 @@ let datas={};try{datas=JSON.parse(localStorage.getItem("datas")||"{}")}catch(e){
 const saveDatas=()=>{try{localStorage.setItem("datas",JSON.stringify(datas))}catch(e){}};
 const hoje=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const dataBR=d=>d.split("-").reverse().join("/");
-function terminouEm(i,denovo){if(datas[i]&&(denovo||!datas[i].f)){datas[i]={i:datas[i].i,f:hoje()};saveDatas()}}
+function terminouEm(i,denovo){if(datas[i]&&(denovo||!datas[i].f)){const d=datas[i],h=d.h||[];if(d.f&&d.f.slice(0,4)!==hoje().slice(0,4))h.push(d.f);datas[i]={i:d.i,f:hoje(),h};saveDatas()}}
 // um anime não fica "assistido" e "assistindo" ao mesmo tempo
 function comecarAssistir(i){if(seen.has(i)){seen.delete(i);saveSeen()}watching.add(i);dropLater(i);saveWatch();if(!datas[i]){datas[i]={i:hoje()};saveDatas()}}
 function terminouDeAssistir(i){if(watching.delete(i))saveWatch();if(prog[i]){delete prog[i];saveProg()}}
@@ -244,7 +244,7 @@ const m=e.target.closest("[data-m]");if(m){mtab=m.dataset.m;drawModal();return}
 const st=e.target.closest("[data-star]");if(st){const n=+st.dataset.star;rate[cur]===n?rate[cur]=n-.5:rate[cur]===n-.5?delete rate[cur]:rate[cur]=n;saveRate();drawModal();renderGrid();return}
 if(e.target.closest("[data-epp]")){setEp(cur,epAtual(cur)+1);drawModal();renderGrid();return}
 if(e.target.closest("[data-epm]")){setEp(cur,epAtual(cur)-1);drawModal();renderGrid();return}
-if(e.target.closest("[data-rever]")){datas[cur]={i:hoje()};saveDatas();if(prog[cur]){delete prog[cur];saveProg()}comecarAssistir(cur);drawModal();renderTabs();renderGrid();updateProg();return}
+if(e.target.closest("[data-rever]")){const d=datas[cur]||{};datas[cur]={i:hoje(),h:(d.h||[]).concat(d.f||[])};saveDatas();if(prog[cur]){delete prog[cur];saveProg()}comecarAssistir(cur);drawModal();renderTabs();renderGrid();updateProg();return}
 if(e.target.closest("[data-epdone]")){terminouEm(cur,true);watching.delete(cur);saveWatch();if(!seen.has(cur))toggleSeen(cur);drawModal();renderTabs();renderGrid();return}
 const sh=e.target.closest("[data-share]");if(sh){compartilhar(cur,sh);return}
 if(e.target.closest("[data-latermodal]")){toggleLater(cur);drawModal();return}

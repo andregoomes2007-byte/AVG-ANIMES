@@ -90,7 +90,9 @@ function viewAccount(tab){
   if(tab)tabNow=tab;
   $("at").textContent="Sua conta";var m=md();
   var head='<div class="atabs"><button type="button" data-tab="p" class="'+(tabNow==="p"?"on":"")+'">Perfil</button><button type="button" data-tab="e" class="'+(tabNow==="e"?"on":"")+'">Estatísticas</button><button type="button" data-tab="a" class="'+(tabNow==="a"?"on":"")+'">Avisos</button></div>';
-  if(tabNow==="e"){keep();$("ab").innerHTML=head+stats()}
+  if(tabNow==="e"){keep();$("ab").innerHTML=head+retro()+stats();
+    $("ab").querySelectorAll("[data-ano]").forEach(function(b){b.onclick=function(){retroAno=retroAno===b.dataset.ano?null:b.dataset.ano;viewAccount("e")}});
+    var rb=$("ab").querySelector("[data-retro]");if(rb)rb.onclick=function(){retroAberta=!retroAberta;retroAno=null;viewAccount("e")}}
   else if(tabNow==="a"){keep();$("ab").innerHTML=head+listaAvisos();marcarVistos();
     $("ab").querySelectorAll("[data-av]").forEach(function(b){b.onclick=function(){close();openModal(+b.dataset.av)}})}
   else{
@@ -192,6 +194,41 @@ function mergeMap(srv,base,loc,isProg){
   return S;
 }
 function norm(d){return JSON.stringify({f:[...d.favs].sort(),s:[...d.seen].sort(),w:[...d.watching].sort(),l:[...d.later].sort(),r:d.rate,p:d.prog,d:d.datas})}
+// uma única vez por conta: datas de 2026 (inventadas, a pedido) para o que já estava assistido, umas 3 por mês
+function datas2026(res){
+  if(res.datas._2026||!res.seen.length)return;
+  var l=res.seen.filter(function(i){return A[i]&&!res.datas[i]}).sort(function(x,y){return(x*7919)%1009-(y*7919)%1009});
+  function dia(m,d){return"2026-"+("0"+m).slice(-2)+"-"+("0"+d).slice(-2)}
+  l.forEach(function(i,k){
+    var m=Math.floor(k*12/l.length)+1,no=l.filter(function(_,j){return Math.floor(j*12/l.length)+1===m}).indexOf(i),d=2+(no*9)%24;
+    res.datas[i]={i:dia(m,d),f:dia(m,A[i].f==="Filme"?d:Math.min(28,d+6))};
+  });
+  res.datas._2026={n:l.length};
+}
+
+/* ---------- retrospectiva do ano ---------- */
+var retroAberta=false,retroAno=null,MESES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+function retro(){
+  var por={};Object.keys(datas).forEach(function(k){var d=datas[k];if(!A[k])return;
+    // d.h guarda os anos anteriores de quem foi reassistido, para o ano antigo não mudar
+    (d.h||[]).concat(d.f&&seen.has(+k)?[d.f]:[]).forEach(function(f){var y=f.slice(0,4),l=por[y]=por[y]||[];if(!l.some(function(x){return x.i===+k}))l.push({a:A[k],i:+k,f:f})})});
+  var anos=Object.keys(por).sort().reverse();if(!anos.length)return"";
+  var topo='<div class="retrotopo"><button type="button" class="fbtn alt" data-retro>Retrospectiva '+(retroAberta?"▴":"▾")+'</button>'+
+    (retroAberta?anos.slice().reverse().map(function(a){return'<button type="button" class="fbtn '+(a===retroAno?"":"alt")+'" data-ano="'+a+'">'+a+'</button>'}).join(""):"")+'</div>';
+  if(!retroAberta||!por[retroAno])return topo;
+  var ano=retroAno,l=por[ano];
+  var filmes=l.filter(function(x){return x.a.f==="Filme"}),series=l.length-filmes.length,eps=0,g={},m=MESES.map(function(){return 0});
+  l.forEach(function(x){if(x.a.f!=="Filme")eps+=Number(x.a.ep)||0;(x.a.g||[]).forEach(function(n){g[n]=(g[n]||0)+1});m[+x.f.slice(5,7)-1]++});
+  var gen=Object.keys(g).sort(function(a,b){return g[b]-g[a]})[0]||"-",max=Math.max.apply(null,m);
+  var top=l.slice().sort(function(x,y){return(rate[y.i]||0)-(rate[x.i]||0)||(y.a.mr||0)-(x.a.mr||0)}).slice(0,3);
+  function n(v,t){return'<div><b>'+v+'</b><small>'+t+'</small></div>'}
+  return topo+'<section class="retro"><h3>Retrospectiva '+ano+'</h3>'+
+    '<div class="rnum">'+n(series,series===1?"série":"séries")+n(filmes.length,filmes.length===1?"filme":"filmes")+n(eps,"episódios")+'</div>'+
+    '<div class="rnum duas">'+n(gen,"gênero mais assistido")+n(MESES[m.indexOf(max)],"mês que mais assistiu")+'</div>'+
+    '<div class="rbar">'+m.map(function(v,k){return'<span><i style="height:'+Math.round(v/max*46)+'px"></i>'+MESES[k][0]+'</span>'}).join("")+'</div>'+
+    '<small>Seus destaques</small><div class="rtop">'+top.map(function(x){var s=capaDe(x.a.t);return'<figure>'+(s?'<img src="'+s+'" alt="">':'')+'<figcaption>'+x.a.t+'</figcaption></figure>'}).join("")+'</div></section>';
+}
+
 var busy=false,again=false;
 function sync(){
   if(!user)return;
@@ -204,6 +241,7 @@ function sync(){
     res.rate=mergeMap(srv.rate,base.rate,loc.rate,false);
     res.prog=mergeMap(srv.prog,base.prog,loc.prog,true);
     res.datas=mergeMap(srv.datas,base.datas,loc.datas,false);
+    datas2026(res);
     // regras: assistido e assistindo nunca juntos; quem está assistido ou assistindo sai de "mais tarde"
     var sn=new Set(res.seen);
     res.watching=res.watching.filter(function(i){return!sn.has(i)});
