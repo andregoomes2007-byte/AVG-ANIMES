@@ -206,6 +206,13 @@ function datas2026(res){
   res.datas._2026={n:l.length};
 }
 
+// uma única vez: quem já estava em "assistindo" antes das datas ganha "Começou em" 31/12/2026
+function comecouSemData(res){
+  if(res.datas._2026w||!res.watching.length)return;
+  res.watching.forEach(function(i){if(!res.datas[i])res.datas[i]={i:"2026-12-31"}});
+  res.datas._2026w={n:res.watching.length};
+}
+
 /* ---------- retrospectiva do ano ---------- */
 var retroAberta=false,retroAno=null,MESES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
 function retro(){
@@ -241,7 +248,7 @@ function sync(){
     res.rate=mergeMap(srv.rate,base.rate,loc.rate,false);
     res.prog=mergeMap(srv.prog,base.prog,loc.prog,true);
     res.datas=mergeMap(srv.datas,base.datas,loc.datas,false);
-    datas2026(res);
+    datas2026(res);comecouSemData(res);
     // regras: assistido e assistindo nunca juntos; quem está assistido ou assistindo sai de "mais tarde"
     var sn=new Set(res.seen);
     res.watching=res.watching.filter(function(i){return!sn.has(i)});
