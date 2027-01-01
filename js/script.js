@@ -118,7 +118,7 @@ drawNav();
 const col={Todos:"#FFD23F",Favoritos:"#FF8FB1",Assistidos:"#34D399",Assistindo:"#FBBF24",[LT]:"#60A5FA"},cnt={Favoritos:favs.size,Assistidos:seen.size,Assistindo:watching.size,[LT]:later.size};
 // se um gênero foi escolhido na janela de gêneros, ele aparece como mais uma aba selecionada
 const all=tabs.includes(tab)?tabs:tabs.concat(tab);
-$("tabs").innerHTML=all.map(n=>`<button class="tab" role="tab" aria-selected="${n===tab}" data-t="${n}" style="--c:${col[n]||(PAL[n]?PAL[n][0]:"#FFD23F")}"><i></i>${n}${cnt[n]!==undefined?" ("+cnt[n]+")":""}</button>`).join("");
+$("tabs").innerHTML=all.map(n=>`<button class="tab" role="tab" aria-selected="${n===tab}" data-t="${n}" style="--c:${col[n]||(PAL[n]?PAL[n][0]:"#FFD23F")}"><i></i>${n}${cnt[n]!==undefined?" ("+cnt[n]+")":""}${!tabs.includes(n)?'<b class="tabx" aria-label="Sair do gênero">×</b>':""}</button>`).join("");
 }
 function renderGrid(anim){syncFilters();const showF=tab==="Todos"&&!query.trim()&&!fmt&&!yr&&!extraOn();$("feat").hidden=!showF;if(showF)renderRow();$("grid").classList.toggle("anim",!!anim);
 const r=list();
@@ -235,7 +235,7 @@ function closeModal(){$("ov").classList.remove("open");hashAnime(null)}
 
 let _qt;$("q").addEventListener("input",e=>{const antes=query.trim();query=e.target.value;lim=60;clearTimeout(_qt);_qt=setTimeout(()=>renderGrid(1),140);if(!antes&&query.trim()&&scrollY>40)scrollTo({top:0,behavior:"smooth"})});
 $("brand").onclick=()=>{document.querySelector('[data-nav="home"]').click();scrollTo({top:0,behavior:"smooth"})};
-$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;tab=b.dataset.t;lim=60;renderTabs();renderGrid(1)});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;tab=e.target.closest(".tabx")?"Todos":b.dataset.t;lim=60;renderTabs();renderGrid(1)});
 $("grid").addEventListener("click",e=>{if(e.target.closest("[data-more]")){lim+=60;renderGrid(0);return}const s=e.target.closest("[data-seen]");if(s)return toggleSeen(+s.dataset.seen);const lb=e.target.closest("[data-later]");if(lb)return toggleLater(+lb.dataset.later);const c=e.target.closest("[data-i]");if(c)openModal(+c.dataset.i)});
 $("ov").addEventListener("click",e=>{
 if(e.target===$("ov")||e.target.closest(".close"))return closeModal();
