@@ -170,7 +170,7 @@ function submit(mode){
 // Ao sincronizar, só o que MUDOU neste aparelho desde essa foto (marcou, desmarcou, mudou nota ou episódio)
 // é aplicado em cima do que está na conta. Assim, o que você desmarca some em todos os aparelhos
 // e o que outro aparelho marcou no meio tempo não se perde.
-function snap(){return{favs:[...favs],seen:[...seen],watching:[...watching],later:[...later],rate:rate,prog:prog}}
+function snap(){return{favs:[...favs],seen:[...seen],watching:[...watching],later:[...later],rate:rate,prog:prog,datas:datas}}
 function baseKey(){return"avg_sync_base_"+user.id}
 function loadBase(){try{return JSON.parse(localStorage.getItem(baseKey())||"{}")||{}}catch(e){return{}}}
 function saveBase(d){try{localStorage.setItem(baseKey(),JSON.stringify(d))}catch(e){}}
@@ -191,7 +191,7 @@ function mergeMap(srv,base,loc,isProg){
   Object.keys(base).forEach(function(k){if(!(k in loc))delete S[k]});
   return S;
 }
-function norm(d){return JSON.stringify({f:[...d.favs].sort(),s:[...d.seen].sort(),w:[...d.watching].sort(),l:[...d.later].sort(),r:d.rate,p:d.prog})}
+function norm(d){return JSON.stringify({f:[...d.favs].sort(),s:[...d.seen].sort(),w:[...d.watching].sort(),l:[...d.later].sort(),r:d.rate,p:d.prog,d:d.datas})}
 var busy=false,again=false;
 function sync(){
   if(!user)return;
@@ -203,6 +203,7 @@ function sync(){
     ["favs","seen","watching","later"].forEach(function(k){res[k]=mergeList(srv[k],base[k],loc[k])});
     res.rate=mergeMap(srv.rate,base.rate,loc.rate,false);
     res.prog=mergeMap(srv.prog,base.prog,loc.prog,true);
+    res.datas=mergeMap(srv.datas,base.datas,loc.datas,false);
     // regras: assistido e assistindo nunca juntos; quem está assistido ou assistindo sai de "mais tarde"
     var sn=new Set(res.seen);
     res.watching=res.watching.filter(function(i){return!sn.has(i)});
@@ -218,6 +219,7 @@ function sync(){
       Object.keys(rate).forEach(function(k){delete rate[k]});Object.assign(rate,res.rate);
       Object.keys(prog).forEach(function(k){delete prog[k]});Object.assign(prog,res.prog);
       saveFavs();saveSeen();saveWatch();saveLater();saveRate();saveProg();
+      Object.keys(datas).forEach(function(k){delete datas[k]});Object.assign(datas,res.datas);saveDatas();
       applying=false;
       renderTabs();renderGrid(1);updateProg();
     }
@@ -227,7 +229,7 @@ function sync(){
   }).catch(function(){}).then(function(){busy=false;if(again){again=false;sync()}});
 }
 // percebe quando o site salva uma marcação no aparelho e envia para a conta
-var KEYS={favs:1,seen:1,watching:1,later:1,rate:1,prog:1},orig=Storage.prototype.setItem;
+var KEYS={favs:1,seen:1,watching:1,later:1,rate:1,prog:1,datas:1},orig=Storage.prototype.setItem;
 Storage.prototype.setItem=function(k,v){orig.call(this,k,v);
   if(k==="favs"||k==="watching")paintDot();
   if(user&&!applying&&KEYS[k]){clearTimeout(timer);timer=setTimeout(sync,1200)}};

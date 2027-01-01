@@ -12,8 +12,14 @@ const saveWatch=()=>{try{localStorage.setItem("watching",JSON.stringify([...watc
 // episódio em que você parou: prog[posição]=[episódio, momento]
 let prog={};try{prog=JSON.parse(localStorage.getItem("prog")||"{}")}catch(e){}
 const saveProg=()=>{try{localStorage.setItem("prog",JSON.stringify(prog))}catch(e){}};
+// datas: quando marcou "assistindo" (i) e quando terminou (f); aparecem na Ficha
+let datas={};try{datas=JSON.parse(localStorage.getItem("datas")||"{}")}catch(e){}
+const saveDatas=()=>{try{localStorage.setItem("datas",JSON.stringify(datas))}catch(e){}};
+const hoje=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const dataBR=d=>d.split("-").reverse().join("/");
+function terminouEm(i,denovo){if(datas[i]&&(denovo||!datas[i].f)){datas[i]={i:datas[i].i,f:hoje()};saveDatas()}}
 // um anime não fica "assistido" e "assistindo" ao mesmo tempo
-function comecarAssistir(i){if(seen.has(i)){seen.delete(i);saveSeen()}watching.add(i);dropLater(i);saveWatch()}
+function comecarAssistir(i){if(seen.has(i)){seen.delete(i);saveSeen()}watching.add(i);dropLater(i);saveWatch();if(!datas[i]){datas[i]={i:hoje()};saveDatas()}}
 function terminouDeAssistir(i){if(watching.delete(i))saveWatch();if(prog[i]){delete prog[i];saveProg()}}
 // limpeza de dados antigos: quem já está em assistidos não fica em assistindo nem guarda o episódio
 (function(){let w=false,p=false;[...watching].forEach(i=>{if(seen.has(i)){watching.delete(i);w=true}});if(w)saveWatch();Object.keys(prog).forEach(k=>{if(seen.has(+k)){delete prog[k];p=true}});if(p)saveProg()})();
@@ -128,7 +134,7 @@ function syncLater(i){document.querySelectorAll(`[data-later="${i}"]`).forEach(b
 function toggleLater(i){later.has(i)?later.delete(i):later.add(i);saveLater();syncLater(i);renderTabs();if(tab===LT)renderGrid()}
 // quem já foi assistido ou está sendo assistido sai da lista de "mais tarde"
 function dropLater(i){if(later.delete(i)){saveLater();syncLater(i)}}
-function toggleSeen(i){const eraAssistindo=watching.has(i);seen.has(i)?seen.delete(i):seen.add(i);if(seen.has(i)){dropLater(i);terminouDeAssistir(i)}saveSeen();document.querySelectorAll(`[data-w="${i}"]`).forEach(w=>{w.classList.toggle("seen",seen.has(i));const ey=w.querySelector(".eye");ey.setAttribute("aria-pressed",seen.has(i));ey.classList.remove("pop");void ey.offsetWidth;ey.classList.add("pop")});renderTabs();updateProg();if(eraAssistindo||tab==="Assistidos"||tab===LT||tab==="Assistindo")renderGrid()}
+function toggleSeen(i){const eraAssistindo=watching.has(i);seen.has(i)?seen.delete(i):seen.add(i);if(seen.has(i)){dropLater(i);terminouDeAssistir(i);terminouEm(i,eraAssistindo)}saveSeen();document.querySelectorAll(`[data-w="${i}"]`).forEach(w=>{w.classList.toggle("seen",seen.has(i));const ey=w.querySelector(".eye");ey.setAttribute("aria-pressed",seen.has(i));ey.classList.remove("pop");void ey.offsetWidth;ey.classList.add("pop")});renderTabs();updateProg();if(eraAssistindo||tab==="Assistidos"||tab===LT||tab==="Assistindo")renderGrid()}
 const ROWS=[
 ["Mais bem avaliados","entre os mais populares",x=>x.a.mr&&x.a.mp&&x.a.mp<4000],
 ["Para maratonar rápido","séries com até 13 episódios",x=>x.a.f!=="Filme"&&x.a.ep>=1&&x.a.ep<=13&&x.a.mr>=7.7],
@@ -215,6 +221,8 @@ const stepper=watching.has(cur)&&!seen.has(cur)&&a.f!=="Filme"?`<div class="epbo
 const mal=`https://myanimelist.net/search/all?q=${encodeURIComponent(a.t)}`;
 const tags=`<div class="tags">${a.g.map(g=>`<span>${g}</span>`).join("")}</div>`;
 const rows=[["Ano",a.y],["Estúdio",a.s],["Episódios",epTxt(a)],["Temporadas",a.se?`${a.se} ${a.se===1?"temporada":"temporadas"}`:""],["Situação",a.stt||""],["Duração por episódio",a.du||""],["Formato",a.f],["Nota no MyAnimeList",a.mr?"★ "+a.mr:""],["Ranking no MAL",a.mk?"#"+a.mk:""],["Popularidade",a.mp?"#"+a.mp:""]].filter(r=>r[1]);
+const dt=datas[cur];
+if(dt){rows.push(["Começou em",dataBR(dt.i)]);if(dt.f&&seen.has(cur))rows.push(["Terminou em",`${dataBR(dt.f)}<br><button type="button" class="rever" data-rever>rever do zero</button>`])}
 const body={
 sinopse:a.sin?`${tags}<p>${a.sin}</p><p><b>Clima:</b> ${a.vibe}</p>`:a.syn?`${tags}<p>${a.syn}</p>${a.tr?"":`<a class="btnlink" href="https://translate.google.com/?sl=en&tl=pt&op=translate&text=${encodeURIComponent(a.syn.replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">"))}" target="_blank" rel="noopener">Traduzir para português</a>`}`:`${tags}<p>Este título ainda não tem sinopse escrita aqui. <a href="${mal}" target="_blank" rel="noopener" style="color:var(--accent)">Ver sinopse no MyAnimeList</a></p>`,
 similar:mtab==="similar"?similarHtml(cur):"",
@@ -236,7 +244,8 @@ const m=e.target.closest("[data-m]");if(m){mtab=m.dataset.m;drawModal();return}
 const st=e.target.closest("[data-star]");if(st){const n=+st.dataset.star;rate[cur]===n?rate[cur]=n-.5:rate[cur]===n-.5?delete rate[cur]:rate[cur]=n;saveRate();drawModal();renderGrid();return}
 if(e.target.closest("[data-epp]")){setEp(cur,epAtual(cur)+1);drawModal();renderGrid();return}
 if(e.target.closest("[data-epm]")){setEp(cur,epAtual(cur)-1);drawModal();renderGrid();return}
-if(e.target.closest("[data-epdone]")){watching.delete(cur);saveWatch();if(!seen.has(cur))toggleSeen(cur);drawModal();renderTabs();renderGrid();return}
+if(e.target.closest("[data-rever]")){datas[cur]={i:hoje()};saveDatas();if(prog[cur]){delete prog[cur];saveProg()}comecarAssistir(cur);drawModal();renderTabs();renderGrid();updateProg();return}
+if(e.target.closest("[data-epdone]")){terminouEm(cur,true);watching.delete(cur);saveWatch();if(!seen.has(cur))toggleSeen(cur);drawModal();renderTabs();renderGrid();return}
 const sh=e.target.closest("[data-share]");if(sh){compartilhar(cur,sh);return}
 if(e.target.closest("[data-latermodal]")){toggleLater(cur);drawModal();return}
 if(e.target.closest("[data-watching]")){if(watching.has(cur)){watching.delete(cur);saveWatch()}else comecarAssistir(cur);drawModal();renderTabs();renderGrid();updateProg();return}

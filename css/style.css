@@ -1130,3 +1130,6 @@ div.aviso{cursor:default}
 .pre{align-items:center}
 .pre .fbtn{grid-column:span 3;margin:0;white-space:nowrap;justify-self:start}
 .authbox input.abusca{display:block;width:100%;box-sizing:border-box;margin:8px 0 14px;padding:8px 14px;font:inherit;font-size:14px;border-radius:999px;border:1px solid var(--line);background:var(--tag);color:var(--ink)}
+
+/* Ficha: link discreto para recomeçar as datas */
+.rever{background:none;border:0;padding:4px 0 0;color:var(--accent);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
